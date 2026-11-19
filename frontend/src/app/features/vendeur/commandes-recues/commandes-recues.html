@@ -1,0 +1,162 @@
+<section aria-labelledby="titre-commandes-recues">
+  <header class="entete-page">
+    <div><p class="surtitre">SUIVI DES VENTES</p>
+    <h2 id="titre-commandes-recues">Commandes reçues</h2>
+    <p>Espace vendeur — commandes de votre dépôt.</p>
+
+    </div><a class="bouton clair" routerLink="/connexion">Mon compte</a>
+  </header>
+
+  <form
+    (submit)="$event.preventDefault(); appliquerFiltre()"
+    class="filtres"
+  >
+    <div class="champ-filtre"><label for="statut-commandes">Statut</label>
+
+    <select id="statut-commandes" [formControl]="filtre" aria-describedby="aide-filtre-statut">
+      <option value="">Tous les statuts</option>
+
+      @for (option of statuts; track option.valeur) {
+      <option [value]="option.valeur">
+        {{ option.libelle }}
+      </option>
+      }
+    </select>
+    <p class="aide" id="aide-filtre-statut">Choisissez un statut puis appliquez le filtre.</p></div>
+
+    <button type="submit" [disabled]="chargement()">
+      Appliquer le filtre
+    </button>
+
+    <button
+      type="button"
+      class="secondaire"
+      [disabled]="chargement()"
+      (click)="actualiser()"
+    >
+      Actualiser la liste
+    </button>
+  </form>
+
+  <p class="precision">
+    Filtre appliqué :
+    {{
+    statutApplique() === ''
+    ? 'Tous les statuts'
+    : libelleStatut($any(statutApplique()))
+    }}.
+    Dates affichées en UTC.
+  </p>
+
+  <div class="zone-resultats" [attr.aria-busy]="chargement()">
+    @if (chargement()) {
+    <p role="status">Chargement des commandes reçues…</p>
+    } @else if (erreur()) {
+    <div class="message erreur">
+      <p role="alert">{{ erreur() }}</p>
+
+      <button type="button" (click)="reessayer()">
+        Réessayer
+      </button>
+    </div>
+    } @else if (page(); as resultat) {
+    <header class="entete-liste"><h3>Liste des commandes</h3><p class="compteur" role="status">{{ resultat.count }} commande(s) pour ce filtre</p></header>
+
+    @if (resultat.results.length === 0) {
+    <p class="message vide">
+      Aucune commande ne correspond au filtre appliqué.
+    </p>
+    } @else {
+    <div class="liste">
+      @for (commande of resultat.results; track commande.id) {
+      <article class="commande" [attr.data-commande-id]="commande.id">
+        <header class="entete-commande">
+          <h3>{{ commande.numero_commande }}</h3>
+          <span class="statut" [attr.data-statut]="commande.statut">
+                  {{ libelleStatut(commande.statut) }}
+                </span>
+        </header>
+
+        <dl>
+          <div>
+            <dt>Date</dt>
+            <dd>
+              {{
+              commande.date_commande
+              | date: 'dd/MM/yyyy HH:mm' : 'UTC'
+              }}
+              UTC
+            </dd>
+          </div>
+          <div>
+            <dt>Client</dt>
+            <dd>{{ commande.client.nom }}</dd>
+          </div>
+          <div>
+            <dt>E-mail du client</dt>
+            <dd>{{ commande.client.email }}</dd>
+          </div>
+          <div>
+            <dt>Téléphone du compte client</dt>
+            <dd>{{ commande.client.telephone }}</dd>
+          </div>
+          <div>
+            <dt>Destinataire</dt>
+            <dd>{{ commande.nom_destinataire }}</dd>
+          </div>
+          <div>
+            <dt>Contact pour la commande</dt>
+            <dd>{{ commande.telephone_contact }}</dd>
+          </div>
+          <div>
+            <dt>Réception</dt>
+            <dd>
+              {{
+              commande.mode_reception === 'RETRAIT_DEPOT'
+              ? 'Retrait au dépôt'
+              : 'Livraison'
+              }}
+            </dd>
+          </div>
+          <div>
+            <dt>Total enregistré</dt>
+            <dd class="total">{{ commande.total }}</dd>
+          </div>
+        </dl>
+
+        <a class="bouton lien-detail"
+          [routerLink]="['/vendeur/commandes', commande.id]"
+          [attr.aria-label]="
+                  'Voir le détail vendeur de la commande ' +
+                  commande.numero_commande
+                "
+        >
+          Voir le détail
+        </a>
+      </article>
+      }
+    </div>
+    }
+
+    <nav class="pagination" aria-label="Pages des commandes reçues">
+      <button
+        type="button"
+        [disabled]="!resultat.previous"
+        (click)="precedente()"
+      >
+        Précédente
+      </button>
+
+      <span>Page {{ pageCourante() }}</span>
+
+      <button
+        type="button"
+        [disabled]="!resultat.next"
+        (click)="suivante()"
+      >
+        Suivante
+      </button>
+    </nav>
+    }
+  </div>
+</section>

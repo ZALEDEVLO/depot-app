@@ -1,0 +1,100 @@
+<section aria-labelledby="titre-produits-vendeur">
+  <header class="entete">
+    <div>
+      <p class="surtitre">GESTION DU CATALOGUE</p>
+      <h2 id="titre-produits-vendeur">Mes produits</h2>
+      <p class="introduction">Gérez votre catalogue et retrouvez chaque fiche produit.</p>
+    </div>
+    <a class="bouton ajout" routerLink="/vendeur/produits/nouveau">
+      <svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Ajouter un produit
+    </a>
+  </header>
+
+  <form class="filtres" (submit)="$event.preventDefault(); appliquerFiltres()" aria-label="Filtres des produits">
+    <div class="recherche-ligne">
+      <div class="champ">
+        <label for="recherche-produits">Nom ou référence</label>
+        <input id="recherche-produits" type="search" placeholder="Rechercher dans vos produits…" [formControl]="recherche" />
+      </div>
+      <div class="champ">
+        <label for="categorie-produits">Catégorie</label>
+        <select id="categorie-produits" [formControl]="categorie">
+          <option value="">Toutes les catégories</option>
+          @for (option of categories(); track option.id) {
+            <option [value]="option.id">{{ option.nom }}{{ option.active ? '' : ' — inactive' }}</option>
+          }
+        </select>
+      </div>
+      <button class="appliquer" type="submit" [disabled]="chargement()">Appliquer les filtres</button>
+    </div>
+    <div class="barre-filtres">
+      <label class="case"><input type="checkbox" [formControl]="inclureArchives" />Inclure les produits archivés</label>
+      <div class="actions">
+        <button type="button" class="secondaire" [disabled]="chargement()" (click)="reinitialiser()">Réinitialiser</button>
+        <button type="button" class="secondaire" [disabled]="chargement()" (click)="actualiser()">Actualiser</button>
+      </div>
+    </div>
+    @if (chargementCategories()) { <p class="aide" role="status">Chargement des catégories…</p> }
+    @if (erreurCategories()) {
+      <div class="erreur" role="alert"><p>{{ erreurCategories() }}</p>
+        <button type="button" class="secondaire" (click)="chargerCategories()">Réessayer les catégories</button>
+      </div>
+    }
+  </form>
+
+  <p class="resume-filtres">Filtres appliqués : recherche « {{ filtresAppliques().search || 'Toutes' }} »,
+    catégorie « {{ nomCategorieAppliquee() }} », archives {{ filtresAppliques().inclure_archives ? 'incluses' : 'exclues' }}.</p>
+
+  <div class="resultats" [attr.aria-busy]="chargement()">
+    @if (chargement()) {
+      <p class="etat" role="status">Chargement des produits…</p>
+    } @else if (erreur()) {
+      <div class="etat erreur" role="alert"><p>{{ erreur() }}</p><button type="button" (click)="actualiser()">Réessayer</button></div>
+    } @else if (page(); as resultat) {
+      <div class="entete-liste"><div><h3>Liste des produits</h3><p class="aide">Photos, disponibilité et publication</p></div>
+        <p class="compteur" role="status">{{ resultat.count }} produit(s) pour ces filtres</p>
+      </div>
+      @if (resultat.results.length > 0) {
+        <div class="table-conteneur" tabindex="0" role="region" aria-label="Liste des produits, défilement horizontal si nécessaire">
+          <table>
+            <caption class="discret">Produits de la page {{ pageCourante() }} correspondant aux filtres appliqués</caption>
+            <thead><tr><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col" class="nombre">Prix</th>
+              <th scope="col" class="nombre">Stock</th><th scope="col">Publication</th><th scope="col">Archivage</th><th scope="col">Action</th></tr></thead>
+            <tbody>
+              @for (produit of resultat.results; track produit.id) {
+                <tr [class.archive]="produit.archive">
+                  <th scope="row"><div class="identite-produit">
+                    <span class="vignette">
+                      @if (imageProduit(produit); as photo) {
+                        <img [src]="photo" [alt]="'Photo de ' + produit.nom" loading="lazy" width="64" height="64"
+                          (error)="signalerImageIndisponible(produit)" />
+                      } @else {
+                        <span class="sans-photo" role="img" aria-label="Sans photo"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9" /></svg></span>
+                      }
+                    </span>
+                    <div><h4 class="nom-produit">{{ produit.nom }}</h4><p class="reference">{{ produit.reference }}</p></div>
+                  </div></th>
+                  <td>{{ produit.categorie_nom }}</td>
+                  <td class="nombre prix">{{ produit.prix }}</td>
+                  <td class="nombre"><span class="stock">{{ produit.stock }}</span><span class="unite">{{ produit.unite_vente }}</span></td>
+                  <td><span class="badge" [class.publie]="produit.publie">{{ produit.publie ? 'Publié' : 'Non publié' }}</span></td>
+                  <td><span class="badge" [class.archive-badge]="produit.archive">{{ produit.archive ? 'Archivé' : 'Non archivé' }}</span></td>
+                  <td><a class="voir" [routerLink]="['/vendeur/produits', produit.id]" [attr.aria-label]="'Voir la fiche produit de ' + produit.nom">Voir</a></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <div class="etat"><h4>Aucun résultat</h4><p>Aucun produit ne correspond aux filtres appliqués.</p><p class="aide">Essayez une autre recherche ou réinitialisez les filtres.</p></div>
+      }
+      <nav class="pagination" aria-label="Pages des produits vendeur">
+        <span class="aide">Page {{ pageCourante() }}</span>
+        <div class="actions">
+          <button type="button" class="secondaire" [disabled]="!resultat.previous" (click)="precedente()">Précédente</button>
+          <button type="button" class="secondaire" [disabled]="!resultat.next" (click)="suivante()">Suivante</button>
+        </div>
+      </nav>
+    }
+  </div>
+</section>

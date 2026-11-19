@@ -1,0 +1,49 @@
+<section aria-labelledby="titre-fiche-client">
+  <header class="bandeau">
+    <div>
+      <p class="surtitre">ESPACE VENDEUR</p>
+      <h2 id="titre-fiche-client">Fiche client</h2>
+      <p class="sous-titre">Coordonnées et informations du profil client.</p>
+    </div>
+    <span class="badge-lecture">Consultation uniquement</span>
+  </header>
+
+  <nav class="outils" aria-label="Navigation de la fiche client">
+    <a routerLink="/vendeur/clients">Retour à Mes clients</a>
+    <button type="button" [disabled]="chargement() || !identifiantValide()" (click)="actualiser()">Actualiser la fiche</button>
+  </nav>
+
+  <div [attr.aria-busy]="chargement()">
+    @if (chargement()) {
+      <p class="message chargement" role="status">Chargement de la fiche client…</p>
+    } @else if (erreur()) {
+      <p class="message erreur" role="alert">{{ erreur() }}</p>
+    } @else if (client(); as contenu) {
+      <article class="carte" aria-labelledby="nom-client">
+        <div class="identite">
+          <p class="surtitre-carte">PROFIL CLIENT</p>
+          <h3 id="nom-client">{{ contenu.nom }}</h3>
+        </div>
+        <div class="grille-fiche">
+          <section class="bloc coordonnees" aria-labelledby="titre-coordonnees">
+            <h4 id="titre-coordonnees">Coordonnées</h4>
+            <dl>
+              <div><dt>E-mail</dt><dd>{{ contenu.email }}</dd></div>
+              <div><dt>Téléphone</dt><dd class="telephone">{{ contenu.telephone }}</dd></div>
+              <div><dt>Adresse</dt><dd class="texte">{{ contenu.adresse || 'Non renseignée' }}</dd></div>
+            </dl>
+          </section>
+          <section class="bloc profil" aria-labelledby="titre-profil">
+            <h4 id="titre-profil">Informations du profil</h4>
+            <dl>
+              <div><dt>Compte utilisateur</dt><dd><span class="statut-compte" [class.inactif]="!contenu.compte_actif">{{ contenu.compte_actif ? 'Actif' : 'Inactif' }}</span></dd></div>
+              <div><dt>Création du profil client</dt><dd class="date">{{ contenu.cree_le | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC</dd></div>
+              <div><dt>Modification du profil client</dt><dd class="date">{{ contenu.modifie_le | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC</dd></div>
+            </dl>
+          </section>
+        </div>
+        <p class="note-lecture">Cette fiche est disponible en consultation uniquement.</p>
+      </article>
+    }
+  </div>
+</section>

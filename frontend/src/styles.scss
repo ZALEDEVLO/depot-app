@@ -1,0 +1,72 @@
+/* Identite commune du lot design. Aucune dependance externe. */
+:root {
+  color-scheme: light;
+  --depot-primary: #164e3c;
+  --depot-primary-dark: #0f3d2f;
+  --depot-primary-soft: #d9ebd9;
+  --depot-background: #f4f7f4;
+  --depot-surface: #ffffff;
+  --depot-text: #17392d;
+  --depot-muted: #526e5f;
+  --depot-border: #e2ebe5;
+  --depot-danger: #c53030;
+  --depot-radius: 1rem;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--depot-text);
+  background: var(--depot-background);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 0; background: var(--depot-background); -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font: inherit; }
+button:not(:disabled), select:not(:disabled) { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--depot-primary-dark); text-underline-offset: .2em; }
+img { max-width: 100%; }
+button, input, select, textarea, a { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+button, input, select, textarea { scroll-margin-bottom: 7rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* Composants visuels de la structure, limites a app-root. */
+app-root .icone{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+app-root .logo{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:.85rem;background:var(--depot-primary);color:white;flex-shrink:0}
+app-root .identite{display:flex;align-items:center;gap:.7rem}
+app-root .avatar{display:grid;place-items:center;border-radius:50%;width:2.3rem;height:2.3rem;background:var(--depot-primary-soft);color:var(--depot-primary-dark);font-size:.8rem;font-weight:700;flex-shrink:0}
+app-root .deconnexion,app-root .bouton-icone{background:white;border:1px solid var(--depot-border);border-radius:.6rem;min-height:2.75rem;padding:.5rem .7rem;color:var(--depot-primary-dark);font:inherit}
+
+/* Mise en page partagee, strictement sous la racine Angular. */
+app-root {
+.symboles{position:absolute;width:0;height:0;overflow:hidden}.evitement{position:fixed;top:-5rem;left:1rem;z-index:100;background:white;padding:1rem}.evitement:focus{top:1rem}.app-shell{min-height:100dvh}.shell-vendeur{display:grid;grid-template-columns:16rem minmax(0,1fr);grid-template-rows:auto 1fr}.sidebar{grid-column:1;grid-row:1/3;position:sticky;top:0;height:100dvh;background:white;border-right:1px solid var(--depot-border);padding:1.5rem 1rem;display:flex;flex-direction:column;z-index:30}.marque{display:flex;align-items:center;gap:.75rem}.marque h1{font-size:1.5rem;margin:0;letter-spacing:-.04em}.marque p{font-size:.78rem;color:var(--depot-muted);margin:.25rem 0 0}.rubrique{font-size:.67rem;font-weight:700;letter-spacing:.12em;color:var(--depot-muted);margin:2.4rem .75rem 1rem}.navigation-vendeur{display:grid;gap:.4rem}.navigation-vendeur a,.lien-compte,.ajouter-produit{display:flex;align-items:center;gap:.75rem;min-height:2.9rem;padding:.7rem .85rem;text-decoration:none;border-radius:.65rem}.navigation-vendeur a{color:var(--depot-muted);font-weight:600;font-size:.9rem}.navigation-vendeur a:hover,.navigation-vendeur a.actif{background:var(--depot-primary-soft);color:var(--depot-primary-dark)}.ajouter-produit{margin-top:1.5rem;background:var(--depot-primary);color:white;justify-content:center;font-weight:600;font-size:.85rem}.ajouter-produit:hover{background:var(--depot-primary-dark)}.bas-sidebar{margin-top:auto;padding-top:2rem}.bas-sidebar p{font-size:.75rem;line-height:1.6;color:var(--depot-muted);padding:0 .85rem}.topbar,.barre-client{display:flex;align-items:center;justify-content:space-between;gap:1rem;background:white;border-bottom:1px solid var(--depot-border);min-height:5.5rem;padding:1rem 1.8rem}.topbar{grid-column:2;grid-row:1}.titre-page p{margin:0 0 .35rem;font-size:.75rem;color:var(--depot-muted)}.titre-page strong{font-size:1.15rem}.nom-compte{font-size:.85rem}.deconnexion{font-size:.78rem}.workspace{padding:1.5rem;min-width:0}.shell-vendeur .workspace{grid-column:2;grid-row:2}.client-desktop{display:flex;gap:.3rem}.client-desktop a{padding:.65rem;text-decoration:none;border-radius:.6rem;font-size:.85rem}.client-desktop a.actif{background:var(--depot-primary-soft)}.client-bottom,.ouverture,.fermeture,.voile{display:none}.message-global{padding:1rem;background:#fff0f0;color:#8a1a1a;border-radius:.6rem}.barre-client .lien-compte{font-size:.85rem}@media(max-width:900px){.nom-compte{display:none}.topbar,.barre-client{padding:1rem}.client-desktop{display:none}.shell-client .workspace{padding:.75rem .25rem calc(6rem + env(safe-area-inset-bottom,0px))}.client-bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--depot-border);background:white;padding:.35rem .35rem calc(.35rem + env(safe-area-inset-bottom,0px))}.client-bottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:3.5rem;text-decoration:none;color:var(--depot-muted);font-size:.67rem;border-radius:.7rem}.client-bottom a.actif{color:var(--depot-primary-dark);background:var(--depot-primary-soft)}.barre-client .identite .avatar{display:none}}@media(max-width:760px){.shell-vendeur{display:block}.sidebar{position:fixed;left:0;top:0;width:min(18rem,86vw);height:100dvh;transform:translateX(-105%);visibility:hidden;overflow-y:auto}.sidebar.ouverte{transform:translateX(0);visibility:visible}.ouverture,.fermeture{display:grid;place-items:center}.fermeture{margin-left:auto}.voile{display:block;position:fixed;inset:0;z-index:25;border:0;background:#10251bb3;width:100%;height:100%}.topbar{gap:.6rem}.titre-page{flex:1;min-width:0}.titre-page strong{font-size:.95rem}.topbar .avatar{display:none}.topbar .deconnexion{max-width:6.5rem}.workspace{padding:.75rem .25rem}.barre-client{gap:.5rem}.marque{gap:.5rem}.marque h1{font-size:1.3rem}.marque p{font-size:.68rem}}
+
+}
+
+/* Connexion seule : fond vert et carte centree. */
+app-root .app-shell:has(.vue-connexion) {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #e3f0e7 0%, #f3f8f3 55%, #f8faf7 100%);
+}
+
+app-root .app-shell:has(.vue-connexion) > .workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1rem, 5vw, 2rem);
+}
+
+app-root .workspace:has(.vue-connexion) > app-connexion {
+  width: 100%;
+  max-width: 27rem;
+  min-width: 0;
+  margin: auto;
+}
+
+app-root .workspace .vue-connexion {
+  margin: 0;
+  background: #fff;
+}

@@ -1,0 +1,62 @@
+﻿# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+!.env.template
+.django-secret-key
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Bases locales et donnees televersees
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+/backend/media/
+/backend/staticfiles/
+
+# Dependances et sorties frontend
+node_modules/
+.angular/
+coverage/
+/frontend/dist/
+/frontend/out-tsc/
+
+# Sauvegardes et archives locales
+.sauvegardes/
+*.bak
+*.zip
+*.7z
+*.tar
+*.tar.gz
+
+# Android : configuration locale, compilation et signature
+.gradle/
+local.properties
+**/build/
+*.jks
+*.keystore
+keystore.properties
+key.properties
+*.apk
+*.aab
+
+# Fichiers temporaires
+*.log
+.DS_Store
+Thumbs.db
+
+# Configuration locale des editeurs
+.idea/

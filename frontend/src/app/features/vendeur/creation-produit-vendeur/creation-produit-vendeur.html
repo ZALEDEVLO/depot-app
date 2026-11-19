@@ -1,0 +1,204 @@
+<section aria-labelledby="titre-creation-produit">
+  <header class="entete">
+    <div><p class="surtitre">GESTION DU CATALOGUE</p><h2 id="titre-creation-produit">Ajouter un produit</h2><p class="introduction">Préparez une nouvelle fiche pour votre catalogue.</p></div>
+    <nav class="actions" aria-label="Navigation création produit">
+      <a class="bouton clair" routerLink="/vendeur/produits">Mes produits</a>
+      <a class="bouton contour" routerLink="/vendeur/categories">Mes catégories</a>
+    </nav>
+  </header>
+  @if (produitCree(); as produit) {
+    <section class="carte resultat" aria-labelledby="titre-produit-cree">
+      <div class="succes message" role="status"><h3 id="titre-produit-cree">Le produit « {{ produit.nom }} » a été créé.</h3><p>Les valeurs ci-dessous sont celles renvoyées par le serveur.</p></div>
+      <dl class="resume">
+        <div><dt>Référence</dt><dd>{{ produit.reference }}</dd></div>
+        <div><dt>Stock enregistré</dt><dd>{{ produit.stock }} {{ produit.unite_vente }}</dd></div>
+        <div><dt>Publication</dt><dd>{{ produit.publie ? 'Publié' : 'Non publié' }}</dd></div>
+      </dl>
+      <p class="aide">Ouvrez la fiche pour gérer les images et la publication du produit.</p>
+      <a class="bouton" [routerLink]="['/vendeur/produits', produit.id]">Voir la fiche du produit créé</a>
+    </section>
+  } @else {
+    <aside class="conseil"><span class="badge">Création non publiée</span><p>Le produit sera créé non publié. Les images et la publication seront gérées séparément.</p></aside>
+    @if (chargementCategories()) { <p class="message attente" role="status">Chargement des catégories…</p> }
+    @if (erreurCategories()) {
+      <p class="erreur message" role="alert">{{ erreurCategories() }}</p>
+      <button class="secondaire" type="button" [disabled]="chargementCategories() || envoi()" (click)="chargerCategories()">Réessayer les catégories</button>
+    }
+    @if (!chargementCategories() && !erreurCategories() && categories().length === 0) {
+      <div class="avertissement message"><p>Aucune catégorie active disponible. Créez une catégorie avant d’ajouter un produit.</p><a routerLink="/vendeur/categories">Gérer les catégories</a></div>
+    }
+    @if (verificationNecessaire()) {
+      <div class="avertissement message" role="alert"><p>Le résultat de la création n’a pas pu être confirmé. Aucun nouvel envoi n’est autorisé depuis ce formulaire. Consultez Mes produits et recherchez la référence saisie avant de recommencer une création.</p><a routerLink="/vendeur/produits">Vérifier la liste des produits</a></div>
+    }
+    <form [formGroup]="formulaire" (submit)="$event.preventDefault(); enregistrer()" [attr.aria-busy]="envoi()" novalidate>
+      <div class="grille-formulaire">
+        <fieldset class="carte" data-groupe="identite">
+          <legend>Informations générales</legend><p class="consigne aide">Identifiez votre produit et choisissez sa catégorie.</p>
+          <div class="champs">
+<div class="champ large">
+            <label for="creation-categorie">Catégorie active *</label>
+            <select [attr.aria-invalid]="formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid"
+              [attr.aria-describedby]="'aide-creation-categorie' + (formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid ? ' erreur-creation-categorie' : '')" aria-required="true" id="creation-categorie" formControlName="categorie_id">
+            <option value="">Choisir une catégorie</option>
+
+            @for (categorie of categories(); track categorie.id) {
+              <option [value]="categorie.id">
+                {{ categorie.nom }}
+              </option>
+            }
+          </select>
+            <p class="aide" id="aide-creation-categorie">Choisissez une catégorie active pour ce produit.</p>
+            @if (formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid) {
+              <p class="erreur-champ" id="erreur-creation-categorie">Valeur invalide pour : Catégorie active.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-reference">Référence *</label>
+            <input [attr.aria-invalid]="formulaire.controls.reference.touched && formulaire.controls.reference.invalid"
+              [attr.aria-describedby]="'aide-creation-reference' + (formulaire.controls.reference.touched && formulaire.controls.reference.invalid ? ' erreur-creation-reference' : '')" aria-required="true"
+            id="creation-reference"
+            type="text"
+            maxlength="50"
+            formControlName="reference"
+          />
+            <p class="aide" id="aide-creation-reference">Obligatoire, 50 caractères maximum.</p>
+            @if (formulaire.controls.reference.touched && formulaire.controls.reference.invalid) {
+              <p class="erreur-champ" id="erreur-creation-reference">Valeur invalide pour : Référence.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-nom">Nom *</label>
+            <input [attr.aria-invalid]="formulaire.controls.nom.touched && formulaire.controls.nom.invalid"
+              [attr.aria-describedby]="'aide-creation-nom' + (formulaire.controls.nom.touched && formulaire.controls.nom.invalid ? ' erreur-creation-nom' : '')" aria-required="true"
+            id="creation-nom"
+            type="text"
+            maxlength="150"
+            formControlName="nom"
+          />
+            <p class="aide" id="aide-creation-nom">Obligatoire, 150 caractères maximum.</p>
+            @if (formulaire.controls.nom.touched && formulaire.controls.nom.invalid) {
+              <p class="erreur-champ" id="erreur-creation-nom">Valeur invalide pour : Nom.</p>
+            }
+          </div>
+<div class="champ large">
+            <label for="creation-description">Description</label>
+            <textarea [attr.aria-invalid]="formulaire.controls.description.touched && formulaire.controls.description.invalid"
+              [attr.aria-describedby]="'aide-creation-description' + (formulaire.controls.description.touched && formulaire.controls.description.invalid ? ' erreur-creation-description' : '')"
+            id="creation-description"
+            rows="4"
+            formControlName="description"
+          ></textarea>
+            <p class="aide" id="aide-creation-description">Facultative. Décrivez les caractéristiques utiles du produit.</p>
+            @if (formulaire.controls.description.touched && formulaire.controls.description.invalid) {
+              <p class="erreur-champ" id="erreur-creation-description">Valeur invalide pour : Description.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-unite">Unité de vente *</label>
+            <input [attr.aria-invalid]="formulaire.controls.unite_vente.touched && formulaire.controls.unite_vente.invalid"
+              [attr.aria-describedby]="'aide-creation-unite' + (formulaire.controls.unite_vente.touched && formulaire.controls.unite_vente.invalid ? ' erreur-creation-unite' : '')" aria-required="true"
+            id="creation-unite"
+            type="text"
+            maxlength="30"
+            formControlName="unite_vente"
+          />
+            <p class="aide" id="aide-creation-unite">Obligatoire, 30 caractères maximum.</p>
+            @if (formulaire.controls.unite_vente.touched && formulaire.controls.unite_vente.invalid) {
+              <p class="erreur-champ" id="erreur-creation-unite">Valeur invalide pour : Unité de vente.</p>
+            }
+          </div>
+          </div>
+        </fieldset>
+        <div class="colonne-droite">
+          <fieldset class="carte" data-groupe="vente">
+            <legend>Prix et règles de vente</legend><p class="consigne aide">Définissez le prix et les quantités acceptées.</p>
+            <div class="champs">
+<div class="champ">
+            <label for="creation-prix">Prix *</label>
+            <input [attr.aria-invalid]="formulaire.controls.prix.touched && formulaire.controls.prix.invalid"
+              [attr.aria-describedby]="'aide-creation-prix' + (formulaire.controls.prix.touched && formulaire.controls.prix.invalid ? ' erreur-creation-prix' : '')" aria-required="true"
+            id="creation-prix"
+            type="text"
+            inputmode="decimal"
+            formControlName="prix"
+          />
+            <p class="aide" id="aide-creation-prix">Positif ou nul, au maximum 10 chiffres entiers et 2 décimales.</p>
+            @if (formulaire.controls.prix.touched && formulaire.controls.prix.invalid) {
+              <p class="erreur-champ" id="erreur-creation-prix">Valeur invalide pour : Prix.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-minimum">Quantité minimale *</label>
+            <input [attr.aria-invalid]="formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid"
+              [attr.aria-describedby]="'aide-creation-minimum' + (formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid ? ' erreur-creation-minimum' : '')" aria-required="true"
+            id="creation-minimum"
+            type="text"
+            inputmode="decimal"
+            formControlName="quantite_minimale"
+          />
+            <p class="aide" id="aide-creation-minimum">Strictement positive, au maximum 9 chiffres entiers et 3 décimales.</p>
+            @if (formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid) {
+              <p class="erreur-champ" id="erreur-creation-minimum">Valeur invalide pour : Quantité minimale.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-pas">Pas de quantité *</label>
+            <input [attr.aria-invalid]="formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid"
+              [attr.aria-describedby]="'aide-creation-pas' + (formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid ? ' erreur-creation-pas' : '')" aria-required="true"
+            id="creation-pas"
+            type="text"
+            inputmode="decimal"
+            formControlName="pas_quantite"
+          />
+            <p class="aide" id="aide-creation-pas">Strictement positif, au maximum 9 chiffres entiers et 3 décimales.</p>
+            @if (formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid) {
+              <p class="erreur-champ" id="erreur-creation-pas">Valeur invalide pour : Pas de quantité.</p>
+            }
+          </div>
+<div class="champ">
+            <label for="creation-seuil">Seuil d’alerte stock *</label>
+            <input [attr.aria-invalid]="formulaire.controls.seuil_alerte_stock.touched && formulaire.controls.seuil_alerte_stock.invalid"
+              [attr.aria-describedby]="'aide-creation-seuil' + (formulaire.controls.seuil_alerte_stock.touched && formulaire.controls.seuil_alerte_stock.invalid ? ' erreur-creation-seuil' : '')" aria-required="true"
+            id="creation-seuil"
+            type="text"
+            inputmode="decimal"
+            formControlName="seuil_alerte_stock"
+          />
+            <p class="aide" id="aide-creation-seuil">Positif ou nul, au maximum 9 chiffres entiers et 3 décimales.</p>
+            @if (formulaire.controls.seuil_alerte_stock.touched && formulaire.controls.seuil_alerte_stock.invalid) {
+              <p class="erreur-champ" id="erreur-creation-seuil">Valeur invalide pour : Seuil d’alerte stock.</p>
+            }
+          </div>
+            </div>
+          </fieldset>
+          <fieldset class="carte stock-initial" data-groupe="stock">
+            <legend>Stock initial</legend><p class="consigne aide">Renseignez le stock de départ. Les ajustements ultérieurs se feront depuis la fiche produit.</p>
+<div class="champ">
+            <label for="creation-stock">Stock initial *</label>
+            <input [attr.aria-invalid]="formulaire.controls.stock_initial.touched && formulaire.controls.stock_initial.invalid"
+              [attr.aria-describedby]="'aide-creation-stock' + (formulaire.controls.stock_initial.touched && formulaire.controls.stock_initial.invalid ? ' erreur-creation-stock' : '')" aria-required="true"
+            id="creation-stock"
+            type="text"
+            inputmode="decimal"
+            formControlName="stock_initial"
+          />
+            <p class="aide" id="aide-creation-stock">Quantité disponible à la création. Zéro est accepté.</p>
+            @if (formulaire.controls.stock_initial.touched && formulaire.controls.stock_initial.invalid) {
+              <p class="erreur-champ" id="erreur-creation-stock">Valeur invalide pour : Stock initial.</p>
+            }
+          </div>
+          </fieldset>
+        </div>
+      </div>
+      <div class="regles aide"><p>* Champs obligatoires dans ce formulaire. Prix : au maximum 10 chiffres avant le séparateur et 2 après. Quantités : au maximum 9 chiffres avant et 3 après. Le point ou la virgule est accepté.</p><p>Le prix, le stock initial et le seuil peuvent être nuls. La quantité minimale et le pas doivent être strictement positifs.</p></div>
+      @if (validationDemandee() && formulaire.invalid) {
+        <p class="erreur message" role="alert">Vérifiez les champs obligatoires, les longueurs et les nombres. Aucun prix ou quantité négatif n’est accepté. La quantité minimale et le pas ne peuvent pas être nuls.</p>
+      }
+      @if (erreur()) { <p class="erreur message" role="alert">{{ erreur() }}</p> }
+      @if (envoi()) { <p class="message attente" role="status">Création du produit en cours…</p> }
+      <footer class="carte pied-formulaire"><p>Vérifiez les informations avant de créer le produit.</p>
+        <button type="submit" [disabled]="envoi() || chargementCategories() || !!erreurCategories() || categories().length === 0 || verificationNecessaire()">Créer le produit</button>
+      </footer>
+    </form>
+  }
+</section>

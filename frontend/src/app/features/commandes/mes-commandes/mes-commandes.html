@@ -1,0 +1,50 @@
+<section aria-labelledby="titre-mes-commandes">
+  <header class="entete">
+    <div><h2 id="titre-mes-commandes" class="visuellement-masque">Mes commandes</h2><p>Retrouvez vos commandes</p></div>
+    <button class="actualiser" type="button" [disabled]="chargement()" (click)="actualiser()" aria-label="Actualiser mes commandes" title="Actualiser mes commandes">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>
+    </button>
+  </header>
+  <div [attr.aria-busy]="chargement()">
+    @if (chargement()) {
+      <p class="message chargement" role="status">Chargement de vos commandes…</p>
+    } @else if (erreur()) {
+      <div class="message erreur"><p role="alert">{{ erreur() }}</p><button type="button" (click)="reessayer()">Réessayer</button></div>
+    } @else if (page(); as resultat) {
+      <p class="compteur" role="status">{{ resultat.count }} commande(s)</p>
+      @if (resultat.results.length === 0) {
+        <div class="message vide">
+          <h3>Aucune commande à afficher</h3>
+          <p>Les commandes enregistrées avec votre compte apparaîtront ici.</p>
+          <a routerLink="/catalogue">Consulter le catalogue</a>
+        </div>
+      } @else {
+        <div class="liste">
+          @for (commande of resultat.results; track commande.id) {
+            <article class="commande">
+              <header class="entete-commande">
+                <h3>{{ commande.numero_commande }}</h3>
+                <span class="statut" [attr.data-statut]="commande.statut">{{ libelleStatut(commande.statut) }}</span>
+              </header>
+              <p class="reception">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  @if (commande.mode_reception === 'RETRAIT_DEPOT') {
+                    <path d="M3 10h18L19 3H5L3 10ZM5 10v11h14V10M9 21v-7h6v7M3 10a3 3 0 0 0 4 2 3 3 0 0 0 5 0 3 3 0 0 0 5 0 3 3 0 0 0 4-2"/>
+                  } @else { <path d="M3 5h11v12H3V5ZM14 9h4l3 4v4h-7M6 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM18 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/> }
+                </svg>
+                {{ libelleReception(commande.mode_reception) }}
+              </p>
+              <p class="total">Total : <strong>{{ commande.total }}</strong></p>
+              <a class="voir-detail" [routerLink]="['/commandes', commande.id]" [attr.aria-label]="'Voir le détail de la commande ' + commande.numero_commande">Voir le détail</a>
+            </article>
+          }
+        </div>
+      }
+      <nav class="pagination" aria-label="Pages de mes commandes">
+        <button type="button" [disabled]="!resultat.previous" (click)="precedente()">Précédente</button>
+        <span>Page {{ pageCourante() }}</span>
+        <button type="button" [disabled]="!resultat.next" (click)="suivante()">Suivante</button>
+      </nav>
+    }
+  </div>
+</section>

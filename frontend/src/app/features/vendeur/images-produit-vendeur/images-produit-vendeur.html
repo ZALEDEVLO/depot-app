@@ -1,0 +1,55 @@
+<section class="panneau" aria-labelledby="titre-images-produit">
+  <header class="entete-images"><div><p class="surtitre">GALERIE DU PRODUIT</p><h4 id="titre-images-produit">Images du produit</h4></div>
+    <button class="secondaire" type="button" [disabled]="enCours()" (click)="recharger()">Recharger les photos</button>
+  </header>
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+  @if (enCours()) { <p role="status">Opération en cours…</p> }
+  @if (verificationNecessaire()) { <p class="avertissement" role="alert">Le résultat doit être vérifié. Rechargez les photos avant tout nouvel envoi.</p> }
+  <div class="mise-en-page-images">
+    <div class="images">
+      @for (image of produit().images; track image.id) {
+        <figure>
+          <div class="cadre-photo"><img [src]="image.image" [alt]="image.texte_alternatif || produit().nom" loading="lazy" /></div>
+          <figcaption><span class="badge" [class.principale]="image.est_principale">{{ image.est_principale ? 'Image principale' : 'Image secondaire' }}</span></figcaption>
+          @if (!produit().archive) {
+            @if (!image.est_principale) {
+              <button class="secondaire" type="button" [disabled]="bloque()" (click)="definirPrincipale(image.id)">Définir comme image principale</button>
+            }
+            <button class="danger" type="button" [disabled]="bloque() || (produit().publie && produit().images.length === 1)"
+              (click)="demanderSuppression(image.id)">Supprimer cette photo</button>
+            @if (suppressionDemandee() === image.id) {
+              <div class="confirmation" role="group" aria-label="Confirmation de suppression">
+                <p>Supprimer définitivement cette photo ?</p>
+                <button class="danger" type="button" [disabled]="bloque()" (click)="confirmerSuppression()">Confirmer la suppression</button>
+                <button class="secondaire" type="button" [disabled]="enCours()" (click)="suppressionDemandee.set(null)">Annuler</button>
+              </div>
+            }
+          }
+        </figure>
+      } @empty { <div class="vide"><p>Aucune image enregistrée.</p><p>Les photos ajoutées apparaîtront ici.</p></div> }
+    </div>
+    @if (produit().archive) {
+      <p class="avertissement">Les photos d’un produit archivé sont consultables, mais ne peuvent pas être modifiées.</p>
+    } @else {
+      <div class="zone-ajout">
+        @if (produit().publie && produit().images.length === 1) {
+          <p class="avertissement">Un produit publié doit garder une photo. Ajoutez la nouvelle avant de supprimer l’ancienne.</p>
+        }
+        <form (submit)="$event.preventDefault(); ajouter()" [attr.aria-busy]="enCours()">
+          <fieldset [disabled]="bloque()">
+            <legend>Ajouter une photo à ce produit</legend>
+            <p class="aide">JPEG, PNG ou WebP. Taille maximale : 5 Mio. La première photo devient principale.</p>
+            <label for="photo-produit">Fichier image</label>
+            <input #champFichier id="photo-produit" type="file" accept="image/jpeg,image/png,image/webp" (change)="selectionner($event)" />
+            @if (fichier(); as selection) { <p class="selection">Fichier sélectionné : {{ selection.name }}</p> }
+            <label for="texte-photo-produit">Description de l’image, facultative</label>
+            <input id="texte-photo-produit" type="text" maxlength="150" [value]="texteAlternatif()" (input)="saisirTexte($event)" />
+            <p class="aide">Cette photo sera rattachée à : {{ produit().nom }}.</p>
+            <button type="submit" [disabled]="bloque() || !fichier()">Ajouter la photo</button>
+          </fieldset>
+        </form>
+      </div>
+    }
+  </div>
+</section>

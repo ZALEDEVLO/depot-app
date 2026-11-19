@@ -1,0 +1,80 @@
+:host{display:block;min-width:0;max-width:32rem;margin:0 auto;color:var(--mobile-text,#17392d);--vert:var(--mobile-primary,#164e3c)}
+*,*::before,*::after{box-sizing:border-box}
+.haut-page-commande{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.lien-retour-panier{color:var(--vert);font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.actualiser-btn{background:transparent;border:0;color:var(--vert);font-size:.8rem;cursor:pointer;text-decoration:underline}
+.bandeau-retrait-vert{display:flex;align-items:center;gap:.85rem;background:#d9ebd9;border-radius:.75rem;padding:.75rem 1rem;margin:.75rem 0}
+.icone-retrait-depot{display:grid;place-items:center;width:2.25rem;height:2.25rem;color:var(--vert)}
+.icone-retrait-depot svg{width:1.75rem;height:1.75rem;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.separateur-retrait{width:1.5px;height:1.75rem;background:#164e3c40}
+.texte-retrait{font-size:1.05rem;font-weight:700;color:var(--vert)}
+.instruction-retrait{margin:.5rem 0 1rem;font-size:.92rem;color:var(--mobile-text,#17392d);line-height:1.4}
+.carte{background:#fff;border:1px solid var(--mobile-border,#e2ebe5);border-radius:1rem;padding:1.15rem;margin-bottom:1rem;box-shadow:0 2px 8px #17392d0a}
+.titre-carte{margin:0 0 .85rem;font-size:1.25rem;font-weight:700;color:var(--mobile-text,#17392d)}
+fieldset{margin:0;padding:0;border:0}
+.groupe-champ{margin-bottom:.85rem}
+label{display:block;margin-bottom:.35rem;font-size:.95rem;font-weight:600;color:var(--mobile-text,#17392d)}
+input,textarea{width:100%;padding:.75rem .85rem;border:1px solid #d5e0d8;border-radius:.6rem;background:#fff;color:var(--mobile-text,#17392d);font:inherit;font-size:.95rem;outline:none}
+input::placeholder,textarea::placeholder{color:#8da195}
+input:focus,textarea:focus{border-color:var(--vert)}
+textarea{resize:vertical;min-height:4.5rem}
+.indication-obligatoire{margin:.5rem 0 .75rem;font-size:.8rem;color:var(--mobile-muted,#526e5f)}
+.erreur-champ{margin:.3rem 0 0;font-size:.8rem;color:#8a1a1a}
+.liste-recap{display:grid;gap:.65rem}
+.ligne-article-recap{display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.95rem}
+.total-article,.total-recap-ligne strong{font-weight:700;color:var(--mobile-text,#17392d)}
+.separateur-recap,.separateur-succes{height:1px;background:var(--mobile-border,#e2ebe5);margin:.85rem 0}
+.total-recap-ligne{display:flex;align-items:center;justify-content:space-between;font-size:1.15rem;color:var(--mobile-text,#17392d)}
+.texte-avant-confirmer{text-align:center;font-size:.88rem;color:var(--mobile-text,#17392d);margin:1rem 0 .75rem}
+.bouton-primaire-validation{width:100%;min-height:3.25rem;padding:.85rem;border:0;border-radius:.75rem;background:var(--vert);color:#fff;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 2px 6px #164e3c33}
+.bouton-primaire-validation:disabled{opacity:.5;cursor:not-allowed}
+.bouton-modifier-coordonnees{width:100%;margin-top:.65rem;min-height:2.85rem;padding:.6rem;border:1.5px solid var(--vert);border-radius:.75rem;background:#fff;color:var(--vert);font:inherit;font-size:.95rem;font-weight:700;cursor:pointer}
+.bas-liens-panier{text-align:center;margin:.85rem 0 1.5rem}
+.lien-modifier-panier,.lien-succes-catalogue{color:var(--vert);font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.vue-succes{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:.5rem}
+.cercle-succes{display:grid;place-items:center;width:4.75rem;height:4.75rem;border-radius:50%;background:#ccebd6;color:var(--vert);margin-bottom:1.25rem}
+.cercle-succes svg{width:2.5rem;height:2.5rem;fill:none;stroke:var(--vert);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.titre-succes{margin:0 0 .5rem;font-size:1.35rem;font-weight:800;color:var(--mobile-text,#17392d);max-width:18rem;line-height:1.3}
+.sous-titre-succes{margin:0 0 1.25rem;font-size:.92rem;color:var(--mobile-muted,#526e5f);line-height:1.4}
+.carte-succes{width:100%;text-align:left;margin-bottom:1rem}
+.entete-succes-carte{display:flex;align-items:center;justify-content:space-between;margin-bottom:.65rem}
+.numero-commande-titre{font-size:1.15rem;font-weight:700;color:var(--mobile-text,#17392d)}
+.badge-en-attente{padding:.35rem .85rem;border-radius:999px;background:var(--mobile-pending-bg,#fee8b0);color:var(--mobile-pending-text,#8e5b0b);font-size:.85rem;font-weight:600}
+.ligne-mode-retrait{display:flex;align-items:center;gap:.5rem;font-size:.95rem;font-weight:600;color:var(--mobile-text,#17392d);margin-bottom:.75rem}
+.ligne-mode-retrait svg{width:1.35rem;height:1.35rem;stroke:var(--vert);stroke-width:1.8;fill:none}
+.ligne-total-succes{display:flex;align-items:center;justify-content:space-between;font-size:1.15rem;color:var(--mobile-text,#17392d)}
+.ligne-total-succes strong{font-size:1.25rem;font-weight:800}
+.nb-articles-succes{margin:.3rem 0 0;font-size:.85rem;color:var(--mobile-muted,#526e5f)}
+.bandeau-succes-info{width:100%;padding:.85rem 1rem;border-radius:.75rem;background:#d9ebd9;color:var(--vert);font-size:.9rem;font-weight:600;text-align:center;margin-bottom:1rem;line-height:1.4}
+.bandeau-succes-info p{margin:0}
+.actions-succes{display:flex;flex-direction:column;gap:.65rem;width:100%}
+.bouton-succes-primaire{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.85rem;border-radius:.75rem;background:var(--vert);color:#fff;text-decoration:none;font-size:1.05rem;font-weight:700;box-shadow:0 2px 6px #164e3c33}
+.bouton-succes-secondaire{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.85rem;border:1.5px solid var(--vert);border-radius:.75rem;background:#fff;color:var(--vert);text-decoration:none;font-size:1.05rem;font-weight:700}
+.lien-succes-catalogue{display:block;margin-top:.4rem}
+.message{padding:1rem;border-radius:.75rem;font-size:.85rem;line-height:1.5;margin-bottom:1rem}
+.erreur{background:#fff0f0;color:#8a1a1a}
+.avertissement{background:#fff5dc;color:#654900}
+.visuellement-masque{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1675c5;outline-offset:3px}
+
+/* Commande enregistree : numero et statut sans debordement. */
+.vue-succes .carte-succes {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.entete-succes-carte {
+  flex-wrap: wrap;
+  gap: .45rem .65rem;
+}
+
+.entete-succes-carte .numero-commande-titre {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.entete-succes-carte .badge-en-attente {
+  flex: 0 0 auto;
+  max-width: 100%;
+}

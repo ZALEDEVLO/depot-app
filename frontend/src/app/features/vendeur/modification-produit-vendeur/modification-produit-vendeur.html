@@ -1,0 +1,99 @@
+<section aria-labelledby="titre-modification-produit">
+  <header class="entete">
+    <div><p class="surtitre">GESTION DU CATALOGUE</p><h2 id="titre-modification-produit">Modifier le produit</h2><p class="introduction">Mettez à jour les informations de votre produit.</p></div>
+    <a class="bouton clair" routerLink="/vendeur/produits">Retour à Mes produits</a>
+  </header>
+  <div class="outils">
+    <button class="secondaire" type="button" [disabled]="chargement() || envoi() || !identifiantValide()" (click)="recharger()" aria-describedby="aide-rechargement">Recharger et abandonner la saisie</button>
+    <p id="aide-rechargement" class="aide">Cette action remplace votre saisie par les valeurs enregistrées sur le serveur.</p>
+  </div>
+  @if (chargement()) {
+    <p class="carte chargement" role="status">Chargement du produit et des catégories…</p>
+  } @else if (erreurChargement()) {
+    <p class="message erreur" role="alert">{{ erreurChargement() }}</p>
+  } @else if (produit(); as contenu) {
+    <article aria-labelledby="nom-produit-modifie">
+      <section class="carte resume" aria-label="Valeurs actuellement enregistrées">
+        <div class="titre-resume"><div><p class="surtitre">PRODUIT ENREGISTRÉ</p><h3 id="nom-produit-modifie">{{ contenu.nom }}</h3></div>
+          <a class="bouton secondaire" [routerLink]="['/vendeur/produits', contenu.id]">Retour à la fiche produit</a>
+        </div>
+        <dl class="indicateurs">
+          <div><dt>Référence enregistrée</dt><dd>{{ contenu.reference }}</dd></div>
+          <div><dt>Stock enregistré</dt><dd>{{ contenu.stock }} {{ contenu.unite_vente }}</dd></div>
+          <div><dt>Publication</dt><dd><span class="badge" [class.publie]="contenu.publie">{{ contenu.publie ? 'Publié' : 'Non publié' }}</span></dd></div>
+          <div><dt>Archivage</dt><dd><span class="badge" [class.archive]="contenu.archive">{{ contenu.archive ? 'Archivé' : 'Non archivé' }}</span></dd></div>
+        </dl>
+      </section>
+      @if (contenu.archive) {
+        <p class="message avertissement" role="alert">Ce produit est archivé et ne peut pas être modifié.</p>
+      } @else {
+        <p class="perimetre">Ce formulaire ne modifie ni le stock, ni les images, ni les états de publication et d’archivage. Retrouvez ces opérations dans la fiche produit.</p>
+        @if (!categorieCouranteActive()) {
+          <p class="message avertissement">La catégorie actuelle est inactive ou indisponible dans la liste. Vous pouvez la conserver pour modifier les autres informations. Pour changer de catégorie, choisissez une catégorie active.</p>
+        }
+        @if (verificationNecessaire()) {
+          <p class="message avertissement" role="alert">Le résultat de l’enregistrement doit être vérifié. Aucun nouvel envoi n’est autorisé pour le moment. Rechargez le produit pour consulter les valeurs du serveur. Le rechargement abandonnera votre saisie actuelle.</p>
+        }
+        @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+        <form [formGroup]="formulaire" (submit)="$event.preventDefault(); enregistrer()" [attr.aria-busy]="envoi()" novalidate>
+          <div class="blocs-formulaire">
+            @for (groupe of ['identite', 'vente']; track groupe) {
+              <fieldset class="carte bloc" [attr.data-groupe]="groupe">
+                <legend>{{ groupe === 'identite' ? 'Informations générales' : 'Prix et quantités' }}</legend>
+                <p class="aide consigne">{{ groupe === 'identite' ? 'Identifiez le produit et décrivez-le pour vos clients.' : 'Définissez le prix, les règles de vente et le seuil d’alerte.' }}</p>
+                <div class="champs">
+                  @if (groupe === 'identite') {
+                    <div class="champ large">
+                      <label for="modification-categorie">Catégorie</label>
+                      <select id="modification-categorie" formControlName="categorie_id" aria-required="true"
+                        [attr.aria-invalid]="formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid"
+                        [attr.aria-describedby]="formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid ? 'erreur-categorie' : null">
+                        @if (!categorieCouranteActive()) {
+                          <option [value]="contenu.categorie_id">{{ contenu.categorie_nom }} — catégorie actuelle</option>
+                        }
+                        @for (categorie of categoriesActives(); track categorie.id) {
+                          <option [value]="categorie.id">{{ categorie.nom }}</option>
+                        }
+                      </select>
+                      @if (formulaire.controls.categorie_id.touched && formulaire.controls.categorie_id.invalid) {
+                        <p class="erreur-champ" id="erreur-categorie">Choisissez une catégorie.</p>
+                      }
+                    </div>
+                  }
+                  @for (champ of champs; track champ.cle) {
+                    @if ((groupe === 'vente') === !!champ.decimal) {
+                      <div class="champ" [class.large]="champ.multiligne">
+                        <label [for]="'modification-' + champ.cle">{{ champ.libelle }}</label>
+                        @if (champ.multiligne) {
+                          <textarea [id]="'modification-' + champ.cle" [formControlName]="champ.cle" rows="5"
+                            [attr.aria-describedby]="'aide-' + champ.cle + (formulaire.controls[champ.cle].touched && formulaire.controls[champ.cle].invalid ? ' erreur-' + champ.cle : '')"
+                            [attr.aria-invalid]="formulaire.controls[champ.cle].touched && formulaire.controls[champ.cle].invalid"></textarea>
+                        } @else {
+                          <input [id]="'modification-' + champ.cle" [formControlName]="champ.cle" type="text"
+                            [attr.inputmode]="champ.decimal ? 'decimal' : 'text'" [attr.maxlength]="champ.longueurMax ?? null"
+                            aria-required="true" [attr.aria-invalid]="formulaire.controls[champ.cle].touched && formulaire.controls[champ.cle].invalid"
+                            [attr.aria-describedby]="'aide-' + champ.cle + (formulaire.controls[champ.cle].touched && formulaire.controls[champ.cle].invalid ? ' erreur-' + champ.cle : '')" />
+                        }
+                        <p [id]="'aide-' + champ.cle" class="aide">{{ champ.aide }}</p>
+                        @if (formulaire.controls[champ.cle].touched && formulaire.controls[champ.cle].invalid) {
+                          <p class="erreur-champ" [id]="'erreur-' + champ.cle">Valeur invalide pour : {{ champ.libelle }}.</p>
+                        }
+                      </div>
+                    }
+                  }
+                </div>
+                @if (groupe === 'vente') { <p class="aide decimaux">Le point ou la virgule est accepté pour les décimaux.</p> }
+              </fieldset>
+            }
+          </div>
+          @if (erreurEnregistrement()) { <p class="message erreur" role="alert">{{ erreurEnregistrement() }}</p> }
+          @if (envoi()) { <p class="message attente" role="status">Enregistrement en cours…</p> }
+          <footer class="carte actions-formulaire">
+            <p>Vérifiez vos informations avant d’enregistrer.</p>
+            <button type="submit" [disabled]="envoi() || verificationNecessaire()">Enregistrer les modifications</button>
+          </footer>
+        </form>
+      }
+    </article>
+  }
+</section>

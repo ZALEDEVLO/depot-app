@@ -1,0 +1,46 @@
+:host { display: block; min-width: 0; color: #17392d; }
+*, *::before, *::after { box-sizing: border-box; }
+.entete-page, .entete-commande, .entete-liste { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.entete-page { padding: 1.25rem 1.4rem; margin-bottom: 1rem; border-radius: .85rem; background: #145e48; color: white; }
+.surtitre { margin: 0 0 .45rem; font-size: .65rem; font-weight: 700; letter-spacing: .1em; color: #c9e3d7; }
+h2 { margin: 0; font-size: 1.5rem; }
+.entete-page div > p:not(.surtitre) { margin: .6rem 0 0; color: #e2eee7; font-size: .8rem; line-height: 1.6; }
+h3 { margin: 0; font-size: 1rem; }
+.filtres { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem; padding: 1.1rem 1.2rem; margin: 0; background: white; border: 1px solid #dce7e0; border-radius: .85rem; }
+.champ-filtre { flex: 1 1 18rem; min-width: 0; }
+label { display: block; font-size: .78rem; font-weight: 600; margin-bottom: .45rem; }
+select { width: 100%; min-height: 2.75rem; padding: .65rem; border: 1px solid #bccfc2; border-radius: .5rem; background: white; color: #17392d; font: inherit; font-size: .85rem; }
+.aide { margin: .4rem 0 0; font-size: .7rem; line-height: 1.5; color: #587164; }
+button, .bouton { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .65rem .85rem; border: 1px solid #146449; border-radius: .5rem; background: #146449; color: white; font: inherit; font-size: .78rem; text-decoration: none; cursor: pointer; }
+.secondaire { background: white; color: #145e48; border-color: #bccfc2; }
+.clair { background: white; color: #145e48; border-color: white; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+a { color: #145e48; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+.precision { font-size: .75rem; color: #587164; line-height: 1.6; margin: .7rem 0 1rem; }
+.entete-liste { margin-bottom: .8rem; }
+.compteur { margin: 0; padding: .4rem .7rem; border-radius: 2rem; background: #eaf3ed; color: #486354; font-size: .72rem; }
+.liste { display: grid; gap: 1rem; }
+.commande { min-width: 0; padding: 1.2rem; border: 1px solid #dce7e0; border-radius: .85rem; background: white; overflow-wrap: anywhere; }
+.entete-commande { padding-bottom: .85rem; border-bottom: 1px solid #e6eee8; align-items: flex-start; }
+.entete-commande h3 { font-size: 1.05rem; line-height: 1.5; }
+.statut { display: inline-block; padding: .4rem .65rem; background: #eef2ef; color: #52665b; border-radius: 2rem; font-size: .7rem; }
+.statut[data-statut="EN_ATTENTE"] { background: #fff3d8; color: #75500a; }
+.statut[data-statut="CONFIRMEE"], .statut[data-statut="PRETE"] { background: #e5f4e9; color: #21613a; }
+.statut[data-statut="EN_PREPARATION"], .statut[data-statut="EXPEDIEE"] { background: #eaf1fc; color: #28558b; }
+.statut[data-statut="TERMINEE"] { background: #dceee6; color: #184d37; }
+.statut[data-statut="REFUSEE"], .statut[data-statut="ANNULEE"] { background: #fff0f0; color: #8a2c2c; }
+dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+dl div { min-width: 0; }
+dt { color: #587164; font-size: .72rem; line-height: 1.5; }
+dd { margin: .4rem 0 0; font-size: .83rem; line-height: 1.5; overflow-wrap: anywhere; }
+.total { font-weight: 700; color: #145e48; font-size: 1rem; }
+.lien-detail { margin-top: .2rem; }
+.message { padding: 1rem; border-radius: .6rem; font-size: .8rem; line-height: 1.6; }
+.erreur { background: #fff0f0; color: #8a1a1a; }
+.vide { background: white; color: #587164; border: 1px dashed #bccfc2; text-align: center; padding: 2rem; }
+.pagination { display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+.pagination button { background: white; color: #145e48; border-color: #bccfc2; }
+.pagination span { font-size: .8rem; color: #587164; }
+@media (max-width: 1100px) { dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { dl { grid-template-columns: 1fr; } .entete-page, .commande, .filtres { padding: 1rem; } .filtres button { width: 100%; } .pagination { justify-content: center; } }

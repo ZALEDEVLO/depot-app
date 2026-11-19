@@ -1,0 +1,8 @@
+@if (visuel(); as image) {
+  <img [src]="image.url" [alt]="'Photo actuelle du produit : ' + image.alternatif" title="Photo actuelle du produit, à titre d’illustration" loading="lazy" decoding="async" (error)="imageEnErreur(image.url)" />
+} @else {
+  <span class="remplacement" role="img" [attr.aria-label]="'Photo indisponible pour ' + nomProduit">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9"/></svg>
+    <span>Photo indisponible</span>
+  </span>
+}

@@ -1,0 +1,47 @@
+<section class="panneau" aria-labelledby="titre-stock-produit">
+  <p class="surtitre">INVENTAIRE</p>
+  <h4 id="titre-stock-produit">Ajuster le stock</h4>
+  <p class="stock-actuel">Stock affiché : {{ produit().stock }} {{ produit().unite_vente }}.</p>
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+  @if (enCours()) { <p role="status">Opération en cours…</p> }
+  @if (verificationNecessaire()) {
+    <p role="alert">Le résultat doit être vérifié. Aucun nouvel ajustement n’est autorisé avant rechargement du stock.</p>
+  }
+  <button type="button" class="secondaire petit" [disabled]="enCours()" (click)="recharger()">Recharger le stock</button>
+
+  @if (produit().archive) {
+    <p>Le stock d’un produit archivé ne peut pas être ajusté.</p>
+  } @else {
+    <form (submit)="$event.preventDefault(); preparer()" [attr.aria-busy]="enCours()" novalidate>
+      <fieldset [disabled]="bloque()">
+        <legend>Ajustement manuel pour {{ produit().nom }}</legend>
+        <div class="champs">
+        <div><label for="sens-ajustement-stock">Opération</label>
+        <select id="sens-ajustement-stock" [value]="sens()" (change)="choisirSens($event)">
+          <option value="ajouter">Ajouter au stock</option>
+          <option value="retirer">Retirer du stock</option>
+        </select></div>
+        <div><label for="quantite-ajustement-stock">Quantité en {{ produit().unite_vente }}</label>
+        <input id="quantite-ajustement-stock" type="text" inputmode="decimal" autocomplete="off"
+          [value]="quantite()" (input)="saisirQuantite($event)" aria-describedby="aide-stock" /></div></div>
+        <p id="aide-stock">Quantité strictement positive, sans signe. Jusqu’à 9 chiffres entiers et 3 décimales. Point ou virgule accepté.</p>
+        <button type="submit" [disabled]="bloque()">Vérifier l’ajustement</button>
+      </fieldset>
+    </form>
+
+    @if (preparation(); as confirmation) {
+      <div class="confirmation" role="group" aria-labelledby="titre-confirmation-stock">
+        <h5 id="titre-confirmation-stock">Confirmer l’ajustement</h5>
+        <dl>
+          <dt>Stock affiché avant l’opération</dt><dd>{{ confirmation.avant }} {{ produit().unite_vente }}</dd>
+          <dt>Variation envoyée</dt><dd>{{ confirmation.variation }} {{ produit().unite_vente }}</dd>
+          <dt>Stock résultant estimé</dt><dd>{{ confirmation.apres }} {{ produit().unite_vente }}</dd>
+        </dl>
+        <p>Cette estimation utilise le stock affiché. Le stock réel peut changer entre-temps : le serveur décide du résultat définitif.</p>
+        <button type="button" [disabled]="bloque()" (click)="confirmer()">Confirmer l’ajustement du stock</button>
+        <button type="button" [disabled]="enCours()" (click)="annuler()">Annuler</button>
+      </div>
+    }
+  }
+</section>

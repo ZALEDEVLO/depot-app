@@ -1,0 +1,353 @@
+<section aria-labelledby="titre-categories">
+      <header class="entete">
+        <p class="surtitre">ORGANISATION DU CATALOGUE</p>
+        <h2 id="titre-categories">Mes catégories</h2>
+
+        <p>
+          Création, modification, activation et désactivation
+          des catégories du dépôt.
+        </p>
+
+        <div class="actions">
+          <button
+            type="button"
+            [disabled]="
+              chargement() ||
+              envoi() ||
+              verificationNecessaire() ||
+              confirmation() !== null
+            "
+            (click)="nouvelleCategorie()"
+          >
+            Ajouter une catégorie
+          </button>
+
+          <button
+            type="button"
+            class="secondaire"
+            [disabled]="chargement() || envoi()"
+            (click)="actualiser()"
+          >
+            Actualiser la liste
+          </button>
+        </div>
+      </header>
+
+      @if (information()) {
+        <p class="succes message" role="status">
+          {{ information() }}
+        </p>
+      }
+
+      @if (verificationNecessaire()) {
+        <p class="avertissement message" role="alert">
+          Le résultat de l’opération doit être vérifié.
+          Aucun nouvel envoi n’est autorisé pour le moment.
+          Actualisez la liste et vérifiez les données du serveur
+          avant de commencer une nouvelle opération.
+        </p>
+      }
+
+      @if (formulaireOuvert()) {
+        <section class="carte formulaire-categorie" aria-labelledby="titre-formulaire">
+          <p class="surtitre">INFORMATIONS DE LA CATÉGORIE</p>
+          <h3 id="titre-formulaire">
+            {{
+              editionId()
+                ? 'Modifier la catégorie'
+                : 'Ajouter une catégorie'
+            }}
+          </h3>
+
+          @if (!editionId()) {
+            <p>La nouvelle catégorie sera créée active.</p>
+          }
+
+          <form
+            [formGroup]="formulaire"
+            [attr.aria-busy]="envoi()"
+            novalidate
+            (submit)="$event.preventDefault(); enregistrer()"
+          >
+            <div class="champs-formulaire">
+              <div class="champ"><label for="nom-categorie">Nom, obligatoire</label>
+
+            <input
+              id="nom-categorie"
+              type="text"
+              maxlength="100"
+              formControlName="nom"
+              aria-describedby="aide-nom-categorie erreur-nom-categorie"
+              aria-required="true"
+              [attr.aria-invalid]="formulaire.controls.nom.touched && formulaire.controls.nom.invalid"
+            />
+
+            <p id="aide-nom-categorie" class="aide">Obligatoire, 100 caractères maximum.</p>
+            <div id="erreur-nom-categorie" class="erreur-champ">
+              @if (
+                formulaire.controls.nom.touched &&
+                formulaire.controls.nom.invalid
+              ) {
+                <p>
+                  Le nom est obligatoire et limité à 100 caractères.
+                </p>
+              }
+            </div></div>
+              <div class="champ"><label for="ordre-categorie">
+              Ordre d’affichage
+            </label>
+
+            <input
+              id="ordre-categorie"
+              type="number"
+              min="0"
+              step="1"
+              formControlName="ordre_affichage"
+              aria-describedby="aide-ordre-categorie erreur-ordre-categorie"
+              aria-required="true"
+              [attr.aria-invalid]="formulaire.controls.ordre_affichage.touched && formulaire.controls.ordre_affichage.invalid"
+            />
+
+            <p id="aide-ordre-categorie" class="aide">Entier positif ou nul.</p>
+            <div id="erreur-ordre-categorie" class="erreur-champ">
+              @if (
+                formulaire.controls.ordre_affichage.touched &&
+                formulaire.controls.ordre_affichage.invalid
+              ) {
+                <p>L’ordre doit être un entier positif ou nul.</p>
+              }
+            </div></div>
+              <div class="champ description-champ"><label for="description-categorie">Description</label>
+
+            <textarea
+              id="description-categorie"
+              rows="4"
+              formControlName="description"
+              aria-describedby="aide-description-categorie"
+            ></textarea>
+            <p id="aide-description-categorie" class="aide">Facultative. Présentez les produits regroupés dans cette catégorie.</p></div>
+            </div>
+
+            @if (erreurFormulaire()) {
+              <p class="erreur message" role="alert">
+                {{ erreurFormulaire() }}
+              </p>
+            }
+
+            @if (envoi()) {
+              <p role="status">Enregistrement en cours…</p>
+            }
+
+            <div class="actions">
+              <button
+                type="submit"
+                [disabled]="
+                  envoi() ||
+                  chargement() ||
+                  verificationNecessaire() ||
+                  confirmation() !== null
+                "
+              >
+                {{
+                  editionId()
+                    ? 'Enregistrer les modifications'
+                    : 'Créer la catégorie'
+                }}
+              </button>
+
+              <button
+                type="button"
+                class="secondaire"
+                [disabled]="envoi()"
+                (click)="fermerFormulaire()"
+              >
+                Fermer le formulaire
+              </button>
+            </div>
+          </form>
+        </section>
+      }
+
+      <div class="zone-liste" [attr.aria-busy]="chargement()">
+        @if (chargement()) {
+          <p role="status">Chargement des catégories…</p>
+        } @else if (erreurListe()) {
+          <p class="erreur message" role="alert">
+            {{ erreurListe() }}
+          </p>
+
+          <button
+            type="button"
+            [disabled]="envoi()"
+            (click)="actualiser()"
+          >
+            Réessayer
+          </button>
+        } @else if (page(); as resultat) {
+          <header class="entete-liste"><div><h3>Liste des catégories</h3><p>Consultez les catégories et gérez leur disponibilité.</p></div><p class="compteur" role="status">{{ resultat.count }} catégorie(s)</p></header>
+
+          <div class="liste-categories">
+          @for (categorie of resultat.results; track categorie.id) {
+            <article class="carte categorie" [attr.data-categorie-id]="categorie.id">
+              <h3>{{ categorie.nom }}</h3>
+
+              <dl>
+                <div>
+                  <dt>État</dt>
+                  <dd class="etat-categorie" [class.active]="categorie.active" [class.inactive]="!categorie.active">
+                    {{ categorie.active ? 'Active' : 'Inactive' }}
+                  </dd>
+                </div>
+
+                <div>
+                  <dt>Ordre d’affichage</dt>
+                  <dd>{{ categorie.ordre_affichage }}</dd>
+                </div>
+              </dl>
+
+              <p class="texte">
+                {{ categorie.description || 'Aucune description.' }}
+              </p>
+
+              <div class="actions">
+                <button
+                  type="button"
+                  class="secondaire"
+                  [disabled]="
+                    envoi() ||
+                    verificationNecessaire() ||
+                    confirmation() !== null
+                  "
+                  (click)="modifierCategorie(categorie)"
+                >
+                  Modifier
+                </button>
+
+                <button
+                  type="button"
+                  class="secondaire"
+                  [disabled]="
+                    envoi() ||
+                    verificationNecessaire() ||
+                    formulaireOuvert() ||
+                    confirmation() !== null
+                  "
+                  [class.danger]="categorie.active"
+                  (click)="demanderChangementEtat(categorie)"
+                >
+                  {{ categorie.active ? 'Désactiver' : 'Activer' }}
+                </button>
+              </div>
+
+              @if (confirmation(); as action) {
+                @if (action.id === categorie.id) {
+                  <section
+                    class="confirmation"
+                    [attr.aria-labelledby]="
+                      'titre-confirmation-' + categorie.id
+                    "
+                  >
+                    <h4 [id]="'titre-confirmation-' + categorie.id">
+                      {{
+                        action.activation
+                          ? 'Confirmer l’activation'
+                          : 'Confirmer la désactivation'
+                      }}
+                    </h4>
+
+                    <p>
+                      Catégorie concernée : {{ action.nom }}
+                    </p>
+
+                    @if (action.activation) {
+                      <p>
+                        Cette catégorie pourra être utilisée pour
+                        de nouveaux produits.
+                        Ses produits déjà publiés et non archivés
+                        pourront réapparaître dans le catalogue client.
+                        Cette action ne publie pas les produits
+                        actuellement non publiés.
+                      </p>
+                    } @else {
+                      <p>
+                        Les produits de cette catégorie ne seront plus
+                        visibles dans le catalogue client.
+                        Cette action ne supprime pas les produits
+                        et ne modifie pas leur état de publication.
+                      </p>
+                    }
+
+                    @if (erreurAction()) {
+                      <p class="erreur message" role="alert">
+                        {{ erreurAction() }}
+                      </p>
+                    }
+
+                    @if (envoi()) {
+                      <p role="status">
+                        Changement d’état en cours…
+                      </p>
+                    }
+
+                    <div class="actions">
+                      <button
+                        type="button"
+                        [disabled]="envoi() || verificationNecessaire()"
+                        [class.danger]="!action.activation"
+                        (click)="confirmerChangementEtat()"
+                      >
+                        {{
+                          action.activation
+                            ? 'Confirmer l’activation'
+                            : 'Confirmer la désactivation'
+                        }}
+                      </button>
+
+                      <button
+                        type="button"
+                        class="secondaire"
+                        [disabled]="envoi()"
+                        (click)="annulerChangementEtat()"
+                      >
+                        Annuler
+                      </button>
+                    </div>
+                  </section>
+                }
+              }
+            </article>
+          } @empty {
+            <p class="vide">Aucune catégorie enregistrée.</p>
+          }
+          </div>
+
+          <nav class="actions pagination" aria-label="Pages des catégories">
+            <button
+              type="button"
+              [disabled]="
+                !resultat.previous ||
+                envoi() ||
+                confirmation() !== null
+              "
+              (click)="precedente()"
+            >
+              Précédente
+            </button>
+
+            <span>Page {{ pageCourante() }}</span>
+
+            <button
+              type="button"
+              [disabled]="
+                !resultat.next ||
+                envoi() ||
+                confirmation() !== null
+              "
+              (click)="suivante()"
+            >
+              Suivante
+            </button>
+          </nav>
+        }
+      </div>
+    </section>

@@ -1,0 +1,52 @@
+:host { display: block; min-width: 0; color: #17392d; }
+*, *::before, *::after { box-sizing: border-box; }
+.entete, .actions, .pied-formulaire { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.entete { padding: 1.25rem 1.4rem; margin-bottom: 1rem; border-radius: .85rem; background: #145e48; color: white; }
+.surtitre { margin: 0 0 .45rem; font-size: .65rem; font-weight: 700; letter-spacing: .1em; color: #c9e3d7; }
+h2 { margin: 0; font-size: 1.5rem; }
+.introduction { margin: .5rem 0 0; font-size: .8rem; color: #e2eee7; }
+.actions { justify-content: flex-start; gap: .6rem; }
+.carte { padding: 1.2rem; border: 1px solid #dce7e0; border-radius: .85rem; background: white; min-width: 0; margin: 0; }
+.conseil { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; padding: .9rem 1rem; margin-bottom: 1rem; border: 1px solid #d4e5d9; border-radius: .65rem; background: #edf6f0; }
+.conseil p { margin: 0; font-size: .8rem; line-height: 1.6; flex: 1 1 18rem; }
+.badge { background: white; border-radius: 2rem; padding: .4rem .6rem; font-size: .7rem; }
+.grille-formulaire { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.colonne-droite { display: grid; gap: 1rem; min-width: 0; }
+legend { padding: 0 .4rem; margin-left: -.4rem; font-size: 1rem; font-weight: 700; }
+.champs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.champ { min-width: 0; }
+.large { grid-column: 1 / -1; }
+label { display: block; font-size: .8rem; font-weight: 600; margin: 0 0 .5rem; }
+input, select, textarea { width: 100%; min-height: 2.75rem; padding: .65rem; border: 1px solid #bccfc2; border-radius: .5rem; background: white; color: #17392d; font: inherit; font-size: .85rem; }
+textarea { resize: vertical; }
+[aria-invalid="true"] { border-color: #a83333; }
+input:disabled, select:disabled, textarea:disabled { background: #f0f4f1; color: #62786b; }
+.aide { margin: .4rem 0 0; color: #587164; font-size: .72rem; line-height: 1.5; }
+.consigne { margin: 0 0 1rem; }
+.stock-initial { border-top: 3px solid #a9ceba; }
+.regles { padding: .5rem .1rem; }
+.message { padding: 1rem; margin: 1rem 0; border-radius: .6rem; font-size: .8rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message p { margin: .4rem 0; }
+.erreur { background: #fff0f0; color: #8a1a1a; }
+.erreur-champ { color: #8a1a1a; font-size: .75rem; line-height: 1.5; margin: .4rem 0 0; }
+.avertissement { background: #fff5df; color: #77500b; }
+.succes { background: #e8f5ee; color: #135c46; }
+.attente { background: #eef5f0; }
+.pied-formulaire { margin-top: .8rem; }
+.pied-formulaire p { font-size: .8rem; color: #587164; margin: 0; }
+button, .bouton { display: inline-flex; align-items: center; justify-content: center; padding: .65rem .9rem; min-height: 2.75rem; border: 1px solid #146449; border-radius: .5rem; background: #146449; color: white; font: inherit; font-size: .78rem; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.secondaire { background: white; color: #145e48; border-color: #bccfc2; }
+.clair { background: white; color: #145e48; border-color: white; }
+.contour { background: transparent; color: white; border-color: #9bbfb0; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+a { color: #145e48; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+.resultat h3 { margin: .2rem 0; font-size: 1.1rem; }
+.resultat .message { margin-top: 0; }
+.resultat .bouton { margin-top: 1rem; }
+.resume { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.resume div { background: #f5f8f5; padding: .8rem; border-radius: .5rem; }
+dt { font-size: .72rem; color: #587164; }
+dd { margin: .5rem 0 0; font-size: .85rem; font-weight: 600; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .grille-formulaire { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .champs, .resume { grid-template-columns: 1fr; } .entete, .carte { padding: 1rem; } .pied-formulaire button { width: 100%; } }

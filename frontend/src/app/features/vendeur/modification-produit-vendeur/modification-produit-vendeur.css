@@ -1,0 +1,95 @@
+﻿:host {
+  display: block;
+  max-width: 58rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: Arial, sans-serif;
+  color: #172b3a;
+}
+
+.carte {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid #d7e0e7;
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.4rem;
+}
+
+input,
+select,
+textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #687987;
+  border-radius: 0.3rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.6rem;
+  font: inherit;
+  border: 1px solid #135c46;
+  border-radius: 0.3rem;
+  background: #135c46;
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+a {
+  color: #135c46;
+}
+
+.aide {
+  margin-top: 0.4rem;
+  color: #435767;
+}
+
+.message {
+  padding: 1rem;
+  white-space: pre-wrap;
+}
+
+.erreur {
+  background: #fff0f0;
+  color: #8a1a1a;
+}
+
+.erreur-champ {
+  color: #8a1a1a;
+}
+
+.avertissement {
+  background: #fff5dc;
+  color: #654900;
+}
+
+.succes {
+  background: #e8f5ee;
+  color: #135c46;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #1675c5;
+  outline-offset: 3px;
+}

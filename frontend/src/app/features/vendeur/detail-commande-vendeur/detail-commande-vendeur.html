@@ -1,0 +1,126 @@
+<section aria-label="Traitement d’une commande vendeur">
+  <div class="outils">
+    <nav aria-label="Navigation du détail vendeur">
+      <a routerLink="/vendeur/commandes">Commandes reçues</a>
+      <a routerLink="/connexion">Mon compte</a>
+    </nav>
+    <button type="button" class="secondaire" [disabled]="chargement() || envoi()" (click)="actualiser()">
+      Actualiser le détail
+    </button>
+  </div>
+  @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (chargement()) { <p role="status">Chargement de la commande…</p> }
+  @if (envoi()) { <p role="status">Traitement de votre demande…</p> }
+
+  @if (commande(); as contenu) {
+    @if (verificationNecessaire()) {
+      <p class="message avertissement">Les informations affichées correspondent au dernier état connu.
+        Actualisez le détail pour vérifier l’état actuel.</p>
+    }
+    <div class="contenu-commande">
+    <section class="carte articles" aria-labelledby="titre-articles-vendeur">
+      <h3 id="titre-articles-vendeur">Articles commandés</h3>
+      @for (article of contenu.articles; track article.id) {
+        <article class="ligne-article">
+          <h4>{{ article.nom_produit }}</h4><p>Référence : {{ article.reference_produit }}</p>
+          <dl>
+            <div><dt>Quantité</dt><dd>{{ article.quantite }} {{ article.unite_vente }}</dd></div>
+            <div><dt>Prix unitaire enregistré</dt><dd>{{ article.prix_unitaire }}</dd></div>
+            <div><dt>Total de la ligne</dt><dd>{{ article.total_ligne }}</dd></div>
+          </dl>
+        </article>
+      } @empty { <p>Aucun article renvoyé par le serveur.</p> }
+    </section>
+    <section class="carte montants" aria-labelledby="titre-total-vendeur">
+      <h3 id="titre-total-vendeur">Montants enregistrés</h3>
+      <dl>
+        <div><dt>Sous-total</dt><dd>{{ contenu.sous_total }}</dd></div>
+        <div><dt>Frais de livraison</dt><dd>{{ contenu.frais_livraison }}</dd></div>
+        <div><dt>Total</dt><dd class="total">{{ contenu.total }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="carte traitement" aria-labelledby="titre-traitement">
+      <h3 id="titre-traitement">Traiter la commande</h3>
+      <div class="contexte-traitement">
+        <p class="numero-commande">{{ contenu.numero_commande }}</p>
+        <p class="statut" [attr.data-statut]="contenu.statut">Statut : {{ libelleStatut(contenu.statut) }}</p>
+        <p>Réception : {{ contenu.mode_reception === 'RETRAIT_DEPOT' ? 'Retrait au dépôt' : 'Livraison' }}</p>
+      </div>
+      @if (contenu.motif_refus_annulation) {
+        <div class="motif-enregistre"><h4>Motif enregistré</h4><p class="texte">{{ contenu.motif_refus_annulation }}</p></div>
+      }
+      @if (peutAgir()) {
+        @if (confirmation(); as choix) {
+          <div class="confirmation" aria-live="polite">
+            @switch (choix.action) {
+              @case ('confirmer') {
+                <p>Confirmez-vous la commande {{ contenu.numero_commande }} ?</p>
+                <p>Le serveur vérifiera les disponibilités et diminuera le stock si la confirmation réussit.</p>
+              }
+              @case ('refuser') {
+                <p>Confirmez-vous le refus de la commande {{ contenu.numero_commande }} ?</p>
+              }
+              @case ('annuler') {
+                <p>Confirmez-vous l’annulation de la commande {{ contenu.numero_commande }} ?</p>
+                @if (choix.statut === 'CONFIRMEE') {
+                  <p>Si l’annulation est acceptée, le serveur restituera au stock les quantités de cette commande confirmée.</p>
+                } @else {
+                  <p>Cette commande est en attente : son annulation n’ajoute aucune quantité au stock.</p>
+                }
+              }
+              @case ('preparer') {
+                <p>Commencer la préparation de {{ contenu.numero_commande }} ?</p>
+                <p>Cette étape ne diminue pas de nouveau le stock. L’annulation vendeur n’est plus proposée après cette transition.</p>
+              }
+              @case ('prete') {
+                <p>Marquer {{ contenu.numero_commande }} comme prête pour le retrait au dépôt ?</p>
+              }
+              @case ('terminer') {
+                <p>Confirmez-vous que {{ contenu.numero_commande }} a été remise au destinataire ?</p>
+                <p>Le retrait sera terminé. Cette étape ne diminue pas de nouveau le stock.</p>
+              }
+            }
+            @if (choix.action === 'refuser' || choix.action === 'annuler') {
+              <h4>Motif qui sera envoyé</h4><p class="texte">{{ choix.motif }}</p>
+            }
+            <div class="actions">
+              <button type="button" [class.danger]="choix.action === 'refuser' || choix.action === 'annuler'" (click)="executerAction()">{{ libelleConfirmation(choix.action) }}</button>
+              <button type="button" class="secondaire" (click)="revenir()">Revenir sans envoyer</button>
+            </div>
+          </div>
+        } @else {
+          <p>Choisissez une action, puis validez la confirmation. Les droits et transitions sont vérifiés par le serveur.</p>
+          @if (motifDisponible()) {
+            <label for="motif-refus">Motif, obligatoire pour refuser ou annuler</label>
+            <textarea id="motif-refus" rows="4" maxlength="2000" [formControl]="motif" aria-describedby="aide-motif-refus erreur-motif-refus" [attr.aria-invalid]="motif.touched && motif.invalid"></textarea>
+            <p id="aide-motif-refus" class="aide">Le motif est requis pour refuser ou annuler, avec une limite de 2000 caractères.</p>
+            <div id="erreur-motif-refus" class="erreur-champ">
+              @if (motif.touched && motif.invalid) {
+                @if (motif.hasError('required')) {
+                  @if (actionMotif() === 'annuler') { <p>Un motif est obligatoire pour annuler.</p> }
+                  @else { <p>Un motif est obligatoire pour refuser.</p> }
+                } @else { <p>Le motif est limité à 2000 caractères.</p> }
+              }
+            </div>
+          }
+          <div class="actions">
+            @for (action of actionsDisponibles(); track action) {
+              <button type="button" [class.secondaire]="action === 'refuser' || action === 'annuler'" [class.danger]="action === 'refuser' || action === 'annuler'" (click)="preparer(action)">
+                {{ libelleAction(action) }}
+              </button>
+            }
+          </div>
+        }
+    } @else if (!chargement() && !envoi() && !verificationNecessaire()) {
+      @if (contenu.statut === 'TERMINEE' || contenu.statut === 'REFUSEE' || contenu.statut === 'ANNULEE') {
+        <p>Aucune nouvelle action vendeur n’est proposée pour cette commande clôturée.</p>
+      } @else {
+        <p>Aucune transition supplémentaire n’est proposée pour ce statut et ce mode de réception. Les étapes de retrait au dépôt ne s’appliquent pas à la livraison.</p>
+      }
+    }
+    </section>
+    </div>
+  }
+</section>

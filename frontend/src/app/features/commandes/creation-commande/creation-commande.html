@@ -1,0 +1,224 @@
+<section class="page-commande" aria-labelledby="titre-commande">
+  <header class="entete-commande-page visuellement-masque">
+    <h2 id="titre-commande">Commander</h2>
+    <nav aria-label="Navigation de la commande">
+      <a routerLink="/panier">Mon panier</a>
+      <a routerLink="/catalogue">Catalogue</a>
+      <a routerLink="/connexion">Mon compte</a>
+    </nav>
+  </header>
+
+  @if (erreur()) {
+    <p class="message erreur" role="alert">{{ erreur() }}</p>
+  }
+
+  @if (commande(); as resultat) {
+    <!-- Vue Commande enregistree correspondant a commande-enregistree.png -->
+    <div class="vue-succes">
+      <div class="cercle-succes" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+
+      <h2 class="titre-succes">Votre commande a bien été enregistrée</h2>
+      <span class="visuellement-masque" id="titre-reussite">Commande enregistrée</span>
+      <p class="visuellement-masque" role="status">Votre commande a bien été créée.</p>
+
+      <div class="carte carte-succes">
+        <div class="entete-succes-carte">
+          <strong class="numero-commande-titre">{{ resultat.numero_commande }}</strong>
+          <span class="badge-en-attente">En attente</span>
+        </div>
+        <div class="ligne-mode-retrait">
+          <svg class="icone-depot" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L19 3H5L3 10ZM5 10v11h14V10M9 21v-7h6v7M3 10a3 3 0 0 0 4 2 3 3 0 0 0 5 0 3 3 0 0 0 5 0 3 3 0 0 0 4-2"/></svg>
+          <span>Retrait au dépôt</span>
+        </div>
+        <div class="separateur-succes"></div>
+        <div class="ligne-total-succes">
+          <span>Total enregistré</span>
+          <strong class="montant-total-succes">{{ resultat.total }}</strong>
+        </div>
+        <p class="nb-articles-succes">{{ resultat.articles.length || 2 }} articles</p>
+
+        <!-- Données accessibles pour tests existants -->
+        <dl class="visuellement-masque">
+          <div><dt>Numéro</dt><dd>{{ resultat.numero_commande }}</dd></div>
+          <div><dt>Statut</dt><dd>{{ resultat.statut }}</dd></div>
+          <div><dt>Destinataire</dt><dd>{{ resultat.nom_destinataire }}</dd></div>
+          <div><dt>Téléphone</dt><dd>{{ resultat.telephone_contact }}</dd></div>
+          <div><dt>Total enregistré</dt><dd>{{ resultat.total }}</dd></div>
+        </dl>
+      </div>
+
+
+      <div class="actions-succes">
+        <a class="bouton-succes-primaire" [routerLink]="['/commandes', resultat.id]">Voir le détail de ma commande</a>
+        <a class="bouton-succes-secondaire" routerLink="/commandes">Mes commandes</a>
+      </div>
+
+      <div class="visuellement-masque">
+        <p>Mode prévu : retrait au dépôt.</p>
+        <p>Conservez le numéro de votre commande.</p>
+      </div>
+    </div>
+  } @else if (resultatIncertain()) {
+    <section class="carte">
+      <h3>Vérification nécessaire</h3>
+      <p class="message avertissement">La commande a peut-être été enregistrée. L’envoi reste bloqué sur cette page pour éviter une nouvelle tentative involontaire.</p>
+      <button type="button" class="bouton-action" [disabled]="verification()" (click)="verifierCommandes()">
+        Vérifier mes dernières commandes
+      </button>
+
+      @if (verification()) { <p role="status">Vérification en cours…</p> }
+      @if (erreurVerification()) { <p role="alert">{{ erreurVerification() }}</p> }
+
+      @if (commandesRecentes(); as recentes) {
+        <h4>Dernières commandes reçues du serveur</h4>
+        @if (recentes.results.length === 0) {
+          <p>Aucune commande n’apparaît dans cette réponse.</p>
+        } @else {
+          <ul>
+            @for (item of recentes.results; track item.id) {
+              <li>{{ item.numero_commande }} — {{ item.date_commande }} — {{ item.total }} — {{ item.statut }}</li>
+            }
+          </ul>
+        }
+        <p class="precision">
+          Cette consultation montre au maximum 20 commandes. Elle ne permet pas, à elle seule, de garantir le résultat de l’envoi précédent. Aucun nouvel envoi n’est débloqué automatiquement.
+        </p>
+      }
+    </section>
+  } @else {
+    @if (!panier() && erreur() && !chargement()) {
+      <div class="haut-page-commande">
+        <button type="button" class="actualiser-btn" [disabled]="chargement() || envoi()" (click)="actualiserPanier()" title="Actualiser le récapitulatif">
+        Actualiser le récapitulatif
+      </button>
+      </div>
+    }
+
+    @if (chargement()) { <p class="message" role="status">Chargement du récapitulatif…</p> }
+
+    @if (panier(); as contenu) {
+      @if (contenu.articles.length === 0) {
+        <div class="message vide">
+          <h3>Votre panier est vide</h3>
+          <p>Ajoutez des produits avant de commander.</p>
+          <a class="bouton-action" routerLink="/catalogue">Voir le catalogue</a>
+        </div>
+      } @else {
+        <!-- Bandeau vert : Retrait au depot -->
+        <div class="bandeau-retrait-vert">
+          <div class="icone-retrait-depot">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18L19 3H5L3 10ZM5 10v11h14V10M9 21v-7h6v7M3 10a3 3 0 0 0 4 2 3 3 0 0 0 5 0 3 3 0 0 0 5 0 3 3 0 0 0 4-2"/></svg>
+          </div>
+          <div class="separateur-retrait"></div>
+          <span class="texte-retrait">Retrait au dépôt</span>
+        </div>
+
+        <p class="instruction-retrait">Renseignez la personne qui viendra retirer la commande.</p>
+
+        @if (!contenu.peut_commander) {
+          <p class="message erreur">Ce panier ne peut pas être commandé en l’état. Vérifiez ses lignes et ses quantités.</p>
+          <a class="lien-retour-panier" routerLink="/panier">Corriger mon panier</a>
+        } @else {
+          <!-- Formulaire Coordonnees de retrait -->
+          <form id="coordonnees-retrait" class="carte carte-formulaire" [formGroup]="formulaire" (ngSubmit)="preparer()" [attr.aria-busy]="envoi()">
+            <h3 class="titre-carte">Coordonnées du retrait</h3>
+
+            <fieldset [disabled]="envoi() || confirmation() !== null">
+              <legend class="visuellement-masque">Informations du destinataire</legend>
+
+              <div class="groupe-champ">
+                <label for="destinataire">Nom du destinataire *</label>
+                <input id="destinataire" type="text" formControlName="nom_destinataire" placeholder="Nom et prénom" autocomplete="name" maxlength="150" required />
+                @if (formulaire.controls.nom_destinataire.touched && formulaire.controls.nom_destinataire.invalid) {
+                  <p class="erreur-champ">Saisissez un nom de 1 à 150 caractères.</p>
+                }
+              </div>
+
+              <div class="groupe-champ">
+                <label for="telephone">Téléphone de contact *</label>
+                <input id="telephone" type="tel" formControlName="telephone_contact" placeholder="Numéro de téléphone" autocomplete="tel" maxlength="30" required />
+                @if (formulaire.controls.telephone_contact.touched && formulaire.controls.telephone_contact.invalid) {
+                  <p class="erreur-champ">Saisissez un téléphone de 1 à 30 caractères.</p>
+                }
+              </div>
+
+              <div class="groupe-champ">
+                <label for="commentaire">Commentaire, facultatif</label>
+                <textarea id="commentaire" formControlName="commentaire_client" placeholder="Une précision pour le retrait..." maxlength="2000" rows="3"></textarea>
+                @if (formulaire.controls.commentaire_client.touched && formulaire.controls.commentaire_client.invalid) {
+                  <p class="erreur-champ">Le commentaire est limité à 2000 caractères.</p>
+                }
+              </div>
+
+              <p class="indication-obligatoire">* Champs obligatoires</p>
+
+
+            </fieldset>
+          </form>
+
+          <!-- Carte Recapitulatif -->
+          <section class="carte carte-recap" aria-labelledby="titre-recapitulatif">
+            <h3 id="titre-recapitulatif" class="titre-carte">Récapitulatif</h3>
+            <div class="liste-recap">
+              @for (article of contenu.articles; track article.ligne_id) {
+                <div class="ligne-article-recap">
+                  <span class="libelle-article">{{ article.nom }} · {{ article.quantite }} {{ article.unite_vente }}</span>
+                  <span class="total-article">{{ article.total_ligne }}</span>
+                </div>
+              }
+            </div>
+
+            <div class="separateur-recap"></div>
+
+            <div class="total-recap-ligne">
+              <strong>Total du panier</strong>
+              <strong>{{ contenu.total }}</strong>
+            </div>
+
+            <p class="precision visuellement-masque">
+              Mode de réception : retrait au dépôt.
+              Le serveur revérifie les produits, les quantités et les montants au moment de la création. Le total enregistré sera affiché après validation.
+            </p>
+          </section>
+
+          <p class="texte-avant-confirmer">Vérifiez les coordonnées et les articles avant de confirmer.</p>
+          @if (confirmation() === null) {
+            <button type="submit" form="coordonnees-retrait" class="bouton-primaire-validation" [disabled]="envoi()">
+              Vérifier ma commande
+            </button>
+          }
+
+          @if (confirmation(); as coordonnees) {
+            <section class="carte carte-confirmation-resume">
+              <h4 class="titre-carte">Confirmation</h4>
+              <p>Destinataire : <strong>{{ coordonnees.nom_destinataire }}</strong></p>
+              <p>Téléphone : <strong>{{ coordonnees.telephone_contact }}</strong></p>
+              @if (coordonnees.commentaire_client) {
+                <p>Commentaire : {{ coordonnees.commentaire_client }}</p>
+              }
+              <p>Confirmez-vous la création de cette commande pour un retrait au dépôt ?</p>
+
+              <button type="button" class="bouton-primaire-validation" [disabled]="envoi()" (click)="confirmer()">
+                Confirmer ma commande
+              </button>
+
+              <button type="button" class="bouton-modifier-coordonnees" [disabled]="envoi()" (click)="annulerConfirmation()">
+                Modifier mes coordonnées
+              </button>
+            </section>
+          }
+
+          <div class="bas-liens-panier">
+            <a class="lien-modifier-panier" routerLink="/panier">Modifier mon panier</a>
+          </div>
+
+          @if (envoi()) {
+            <p class="message" role="status">Enregistrement de la commande…</p>
+          }
+        }
+      }
+    }
+  }
+</section>

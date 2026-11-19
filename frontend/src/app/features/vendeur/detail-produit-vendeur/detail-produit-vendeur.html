@@ -1,0 +1,63 @@
+<section aria-labelledby="titre-fiche-produit">
+  <header class="entete">
+    <div><p class="surtitre">CATALOGUE DU DÉPÔT</p><h2 id="titre-fiche-produit">Fiche produit vendeur</h2></div>
+    <div class="actions">
+      <a class="bouton clair" routerLink="/vendeur/produits">Retour à Mes produits</a>
+      <button class="clair" type="button" [disabled]="chargement() || !identifiantValide()" (click)="actualiser()">Actualiser la fiche</button>
+    </div>
+  </header>
+  @if (chargement()) {
+    <p class="carte etat" role="status">Chargement de la fiche produit…</p>
+  } @else if (erreur()) {
+    <p class="carte erreur" role="alert">{{ erreur() }}</p>
+  } @else if (produit(); as contenu) {
+    <article class="carte resume" aria-labelledby="nom-produit">
+      <div class="apercu">
+        @if (photoPrincipale(); as photo) {
+          @if (photoErreurUrl() !== photo.image) {
+            <img class="photo-principale" [src]="photo.image" [alt]="photo.texte_alternatif || contenu.nom"
+              width="320" height="260" (error)="photoErreurUrl.set(photo.image)" />
+          } @else { <p class="sans-photo">Aperçu indisponible</p> }
+        } @else {
+          <div class="sans-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9" /></svg><span>Aucune photo pour ce produit</span></div>
+        }
+      </div>
+      <div class="informations">
+        <div class="titre-produit"><div><p class="reference">{{ contenu.reference }}</p><h3 id="nom-produit">{{ contenu.nom }}</h3><p class="categorie">{{ contenu.categorie_nom }}</p></div>
+          @if (!contenu.archive) { <a class="bouton secondaire" [routerLink]="['/vendeur/produits', contenu.id, 'modifier']">Modifier le produit</a> }
+        </div>
+        <div class="etats"><span class="badge" [class.publie]="contenu.publie">{{ contenu.publie ? 'Publié' : 'Non publié' }}</span>
+          <span class="badge" [class.archive]="contenu.archive">{{ contenu.archive ? 'Archivé' : 'Non archivé' }}</span></div>
+        <dl class="indicateurs">
+          <div><dt>Prix</dt><dd class="kpi-prix">{{ contenu.prix }}</dd></div>
+          <div><dt>Stock</dt><dd class="kpi-stock">{{ contenu.stock }}</dd></div>
+          <div><dt>Unité de vente</dt><dd>{{ contenu.unite_vente }}</dd></div>
+        </dl>
+        <p class="note">Les informations affichées proviennent du serveur. Les opérations sont regroupées ci-dessous.</p>
+      </div>
+    </article>
+
+    <section class="carte" aria-labelledby="titre-informations-produit">
+      <h3 id="titre-informations-produit">Informations du produit</h3>
+      <dl class="details">
+        <div><dt>Référence</dt><dd>{{ contenu.reference }}</dd></div>
+        <div><dt>Catégorie</dt><dd>{{ contenu.categorie_nom }}</dd></div>
+        <div><dt>Quantité minimale</dt><dd>{{ contenu.quantite_minimale }}</dd></div>
+        <div><dt>Pas de quantité</dt><dd>{{ contenu.pas_quantite }}</dd></div>
+        <div><dt>Seuil d’alerte stock</dt><dd>{{ contenu.seuil_alerte_stock }}</dd></div>
+        <div><dt>Publication</dt><dd>{{ contenu.publie ? 'Publié' : 'Non publié' }}</dd></div>
+        <div><dt>Archivage</dt><dd>{{ contenu.archive ? 'Archivé' : 'Non archivé' }}</dd></div>
+        <div><dt>Création</dt><dd>{{ contenu.cree_le | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC</dd></div>
+        <div><dt>Dernière modification</dt><dd>{{ contenu.modifie_le | date: 'dd/MM/yyyy HH:mm' : 'UTC' }} UTC</dd></div>
+      </dl>
+      <div class="description"><h4>Description</h4><p class="texte">{{ contenu.description || 'Aucune description renseignée.' }}</p></div>
+    </section>
+
+    @if (contenu.archive) { <p class="avertissement" role="status">Ce produit est archivé et ne peut pas être modifié.</p> }
+    <div class="gestion">
+      <app-publication-produit-vendeur [produit]="contenu" (actualise)="produit.set($event)" />
+      <app-stock-produit-vendeur [produit]="contenu" (actualise)="produit.set($event)" />
+    </div>
+    <app-images-produit-vendeur [produit]="contenu" (actualise)="produit.set($event)" />
+  }
+</section>

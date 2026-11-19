@@ -1,0 +1,62 @@
+<section aria-labelledby="titre-invitation" [class.inscription-client]="!vendeur">
+  <h2 id="titre-invitation">{{ vendeur ? 'Inviter un client' : 'Créer mon compte' }}</h2>
+  @if (erreur()) { <p class="erreur" role="alert">{{ erreur() }}</p> }
+  @if (information()) { <p role="status">{{ information() }}</p> }
+  @if (vendeur) {
+    <p><a routerLink="/vendeur/clients">Retour à Mes clients</a></p>
+    @if (utilisateur()?.role !== 'VENDEUR') {
+      <p>Connectez-vous avec un compte vendeur actif pour inviter un client.</p>
+    } @else {
+      <form [formGroup]="formulaireVendeur" (ngSubmit)="creerInvitation()" novalidate>
+        <fieldset [disabled]="enCours()">
+          <label for="invite-email">E-mail du client</label>
+          <input id="invite-email" type="email" autocomplete="off" formControlName="email" required />
+          @if (formulaireVendeur.controls.email.touched && formulaireVendeur.controls.email.invalid) {
+            <p class="erreur">Saisissez une adresse e-mail valide.</p>
+          }
+          <button type="submit">{{ enCours() ? 'Création…' : 'Générer le lien' }}</button>
+        </fieldset>
+      </form>
+      @if (lien()) {
+        <label for="invite-lien">Lien privé à transmettre au client</label>
+        <input id="invite-lien" readonly [value]="lien()" />
+        <button type="button" (click)="copier()">Copier le lien</button>
+      }
+    }
+  } @else {
+
+    @if (compteCree()) {
+      <p role="status">Votre compte est créé. Vous pouvez maintenant vous connecter.</p>
+    } @else if (utilisateur()) {
+      <p>Ouvrez votre invitation dans une fenêtre privée pour créer un autre compte.</p>
+    } @else if (!aUnLien) {
+      <p>Pour créer un compte, demandez un lien d’invitation à votre dépôt, puis ouvrez ce lien.</p>
+    } @else if (invitation(); as invite) {
+      <dl class="identite-invitation"><div><dt>Dépôt</dt><dd>{{ invite.nom_depot }}</dd></div><div><dt>E-mail invité</dt><dd>{{ invite.email }}</dd></div></dl>
+      @if (!resultatIncertain()) {
+        <form [formGroup]="formulaireClient" (ngSubmit)="inscrire()" novalidate>
+          <fieldset [disabled]="enCours()">
+            <label for="inscription-nom">Nom complet</label>
+            <input id="inscription-nom" autocomplete="name" formControlName="nom" maxlength="150" required />
+            <label for="inscription-telephone">Téléphone</label>
+            <input id="inscription-telephone" type="tel" autocomplete="tel" formControlName="telephone" maxlength="30" required />
+            <label for="inscription-adresse">Adresse (facultative)</label>
+            <textarea id="inscription-adresse" autocomplete="street-address" formControlName="adresse"></textarea>
+            <label for="inscription-mdp">Mot de passe</label>
+            <input id="inscription-mdp" type="password" autocomplete="new-password" formControlName="mot_de_passe" maxlength="1024" required />
+            <label for="inscription-confirmation">Confirmer le mot de passe</label>
+            <input id="inscription-confirmation" type="password" autocomplete="new-password" formControlName="confirmation_mot_de_passe" maxlength="1024" required />
+            <button type="submit">{{ enCours() ? 'Création…' : 'Créer mon compte' }}</button>
+          </fieldset>
+        </form>
+      }
+    } @else if (enCours()) {
+      <p role="status">Vérification de l’invitation…</p>
+    } @else {
+      <button type="button" (click)="verifier()">Revérifier le lien</button>
+    }
+  }
+  @if (!vendeur) {
+    <p class="retour-connexion"><a routerLink="/connexion">Aller à la connexion</a></p>
+  }
+</section>

@@ -1,0 +1,50 @@
+<section class="panneau" aria-labelledby="titre-publication-produit">
+  <p class="surtitre">VISIBILITÉ DU PRODUIT</p>
+  <h4 id="titre-publication-produit">Publication et archivage</h4>
+  <p>État : {{ produit().archive ? 'Archivé' : (produit().publie ? 'Publié' : 'Non publié') }}.</p>
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+  @if (enCours()) { <p role="status">Opération en cours…</p> }
+  @if (verificationNecessaire()) {
+    <p role="alert">Le résultat doit être vérifié. Aucun nouvel envoi n’est autorisé avant rechargement de l’état.</p>
+  }
+  <button type="button" class="secondaire petit" [disabled]="enCours()" (click)="recharger()">Recharger l’état du produit</button>
+
+  @if (produit().archive) {
+    <p>Ce produit est archivé. Aucune action de publication ou de désarchivage n’est proposée ici.</p>
+  } @else {
+    <div role="group" aria-label="Actions de publication du produit">
+      @if (produit().publie) {
+        <button type="button" [disabled]="bloque()" (click)="demander('masquer')">Masquer le produit</button>
+      } @else {
+        <button type="button" [disabled]="bloque() || produit().images.length === 0" (click)="demander('publier')">Publier le produit</button>
+        @if (produit().images.length === 0) {
+          <p>Ajoutez au moins une photo dans la section Images du produit avant de publier.</p>
+        }
+      }
+      <button type="button" class="danger" [disabled]="bloque()" (click)="demander('archiver')">Archiver le produit</button>
+    </div>
+    <p>Le serveur vérifie les conditions et les droits avant d’accepter l’action.</p>
+  }
+
+  @if (confirmation(); as demande) {
+    <div class="confirmation" role="group" aria-labelledby="titre-confirmation-publication">
+      <h5 id="titre-confirmation-publication">{{ libelle(demande.action) }} : confirmation</h5>
+      <p>Produit concerné : {{ produit().nom }} — {{ produit().reference }}.</p>
+      @switch (demande.action) {
+        @case ('publier') {
+          <p>Demander la publication de ce produit ? Son affichage côté client dépend aussi des autres conditions du catalogue.</p>
+        }
+        @case ('masquer') {
+          <p>Retirer ce produit du catalogue publié ? Vous pourrez demander sa publication de nouveau si les conditions sont remplies.</p>
+        }
+        @case ('archiver') {
+          <p>Archiver ce produit ? Il sera non publié et les modifications de ses informations, de son stock et de ses images seront bloquées.</p>
+          <p>Attention : aucun désarchivage n’est disponible dans cette interface. Le produit n’est pas supprimé.</p>
+        }
+      }
+      <button type="button" [class.danger]="demande.action === 'archiver'" [disabled]="bloque()" (click)="confirmer()">Confirmer : {{ libelle(demande.action) }}</button>
+      <button type="button" [disabled]="enCours()" (click)="annuler()">Annuler</button>
+    </div>
+  }
+</section>

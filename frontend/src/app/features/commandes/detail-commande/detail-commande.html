@@ -1,0 +1,85 @@
+<section class="fiche" aria-labelledby="titre-detail">
+  <header class="entete">
+    <h2 id="titre-detail" class="visuellement-masque">Ma commande</h2>
+  
+    @if (commande(); as contenu) {
+      <div class="numero-statut">
+        <h3 id="numero-commande">{{ contenu.numero_commande }}</h3>
+        <span class="statut" [attr.data-statut]="contenu.statut" [attr.aria-label]="'Statut : ' + libelleStatut(contenu.statut)">{{ libelleStatut(contenu.statut) }}</span>
+      </div>
+    }
+  </header>
+  @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
+  @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
+  @if (chargement()) { <p role="status">Chargement de la commande…</p> }
+  @if (envoi()) { <p role="status">Demande d’annulation en cours…</p> }
+  @if (commande(); as contenu) {
+    @if (verificationNecessaire()) {
+      <p class="message avertissement">Le détail affiché correspond à la dernière réponse connue. Actualisez pour vérifier le statut actuel.</p>
+    }
+    
+    
+    <section class="carte articles" aria-labelledby="titre-articles">
+      <h3 id="titre-articles">Articles commandés</h3>
+      @for (article of contenu.articles; track article.id) {
+        <article class="article">
+          <app-photo-produit-commande [produitId]="article.produit_id" [nomProduit]="article.nom_produit" />
+          <div class="designation">
+            <h4>{{ article.nom_produit }}</h4>
+            <p class="prix-ligne">{{ article.quantite }} {{ article.unite_vente }} × {{ article.prix_unitaire }}</p>
+            <span class="visuellement-masque">Référence : {{ article.reference_produit }}</span>
+          </div>
+          <p class="total-ligne"><span class="visuellement-masque">Total de la ligne : </span>{{ article.total_ligne }}</p>
+        </article>
+      } @empty { <p>Aucun article n’a été renvoyé pour cette commande.</p> }
+    </section>
+    <section class="carte montants" aria-labelledby="titre-montants">
+      <h3 id="titre-montants">Montants enregistrés</h3>
+      <dl>
+        <div><dt>Sous-total</dt><dd>{{ contenu.sous_total }}</dd></div>
+        <div><dt>Frais de livraison</dt><dd>{{ contenu.frais_livraison }}</dd></div>
+        <div class="grand-total"><dt>Total</dt><dd class="total">{{ contenu.total }}</dd></div>
+      </dl>
+    </section>
+  }
+  <button type="button" class="actualiser" [disabled]="chargement() || envoi()" (click)="actualiser()">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>Actualiser le détail
+  </button>
+  @if (commande(); as contenu) {
+    @if (contenu.motif_refus_annulation) {
+      <p class="texte motif-enregistre" aria-label="Motif enregistré">{{ contenu.motif_refus_annulation }}</p>
+    }
+    @if (peutAnnuler()) {
+      <details class="annulation">
+        <summary>
+          <svg class="icone-annuler" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>
+          Annuler la commande
+        </summary>
+        <div class="contenu-annulation" role="group" aria-labelledby="titre-annulation">
+          <h3 id="titre-annulation">Demande d’annulation</h3>
+          <p>La commande est actuellement en attente. Le serveur vérifiera à nouveau son statut.</p>
+          <form [formGroup]="formulaire" (ngSubmit)="preparerAnnulation()">
+            <fieldset [disabled]="confirmation() || envoi()">
+              <legend class="visuellement-masque">Motif de la demande d’annulation</legend>
+              <label for="motif">Motif, facultatif</label>
+              <textarea id="motif" formControlName="motif" maxlength="2000" rows="3" aria-describedby="erreur-motif" [attr.aria-invalid]="formulaire.controls.motif.touched && formulaire.controls.motif.invalid"></textarea>
+              <div id="erreur-motif" class="erreur-champ">
+                @if (formulaire.controls.motif.touched && formulaire.controls.motif.invalid) { <p>Le motif est limité à 2000 caractères.</p> }
+              </div>
+              <button type="submit" class="danger">Demander l’annulation</button>
+            </fieldset>
+          </form>
+          @if (confirmation()) {
+            <div class="confirmation" aria-live="polite">
+              <p>Confirmez-vous l’annulation de la commande {{ contenu.numero_commande }} ?</p>
+              <div class="actions">
+                <button type="button" class="danger" (click)="confirmerAnnulation()">Confirmer l’annulation</button>
+                <button type="button" class="secondaire" (click)="revenir()">Conserver la commande</button>
+              </div>
+            </div>
+          }
+        </div>
+      </details>
+    }
+  }
+</section>

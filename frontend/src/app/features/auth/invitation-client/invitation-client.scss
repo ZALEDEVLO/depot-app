@@ -1,0 +1,22 @@
+:host { display: block; max-width: 34rem; margin: 0 auto; color: #17392d; }
+section { padding: clamp(1rem, 4vw, 1.75rem); background: #fff; border: 1px solid #dce7df; border-radius: 1rem; overflow-wrap: anywhere; }
+h2 { margin-top: 0; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+label, dt { display: block; margin: .9rem 0 .35rem; font-weight: 600; }
+dd { margin: 0; }
+input, textarea { display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; border: 1px solid #b7cfc0; border-radius: .5rem; padding: .6rem; font: inherit; }
+button { min-height: 2.75rem; margin-top: .9rem; padding: .55rem 1rem; border: 0; border-radius: .5rem; color: #fff; background: #145c43; font: inherit; }
+a { color: #145c43; }
+.erreur { color: #8a1a1a; background: #fff0f0; padding: .65rem; border-radius: .5rem; }
+
+.inscription-client { border-top: .3rem solid #145c43; box-shadow: 0 .5rem 1.5rem #17392d12; }
+.inscription-client h2 { margin: 0 0 1rem; font-size: clamp(1.4rem, 5vw, 1.9rem); }
+.identite-invitation { display: grid; gap: .75rem; padding: .95rem 1rem; margin: 0 0 1rem; border-radius: .75rem; background: #edf5ef; }
+.identite-invitation dt { margin: 0 0 .2rem; color: #385d49; font-size: .8rem; }
+.identite-invitation dd { font-weight: 600; }
+.inscription-client input, .inscription-client textarea { padding: .7rem .8rem; font-size: max(1rem, 16px); }
+.inscription-client textarea { min-height: 4rem; resize: vertical; }
+.inscription-client button[type="submit"] { width: 100%; min-height: 3rem; font-weight: 650; margin-top: 1.25rem; }
+.inscription-client fieldset:disabled button { opacity: .6; }
+.retour-connexion { margin: 1rem 0 0; text-align: center; }
+.inscription-client :is(input, textarea, button, a):focus-visible { outline: 3px solid #1675c5; outline-offset: 2px; }

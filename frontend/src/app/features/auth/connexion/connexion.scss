@@ -1,0 +1,407 @@
+/* Styles de Mon compte alignes exactement sur compte.png */
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 32rem;
+  margin: 0 auto;
+  color: var(--mobile-text, #17392d);
+  --vert: var(--mobile-primary, #164e3c);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.carte-page-compte {
+  width: 100%;
+}
+
+.titre-section-compte {
+  margin: 0 0 0.85rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+  letter-spacing: -0.01em;
+}
+
+/* Carte profil */
+.carte-profil {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: #ffffff;
+  border: 1px solid var(--mobile-border, #e2ebe5);
+  border-radius: 1rem;
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 8px rgba(23, 57, 45, 0.04);
+}
+
+.avatar-profil-cercle {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d4ecdc;
+  color: var(--vert);
+}
+
+.icone-avatar {
+  width: 2.75rem;
+  height: 2.75rem;
+  fill: var(--vert);
+}
+
+.infos-utilisateur {
+  min-width: 0;
+}
+
+.nom-utilisateur {
+  margin: 0 0 0.4rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+  letter-spacing: -0.01em;
+}
+
+.badge-role {
+  display: inline-block;
+  padding: 0.3rem 0.95rem;
+  border-radius: 999px;
+  background: var(--mobile-confirmed-bg, #d5eedc);
+  color: var(--mobile-confirmed-text, #1b5e39);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* Liste coordonnees */
+.liste-coordonnees {
+  margin: 0;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.champ-coordonnee {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.champ-coordonnee dt {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--mobile-muted, #526e5f);
+  font-weight: 500;
+}
+
+.champ-coordonnee dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+  overflow-wrap: anywhere;
+}
+
+.separateur-compte {
+  height: 1px;
+  background: var(--mobile-border, #e2ebe5);
+  margin: 1.5rem 0 1.25rem;
+}
+
+.texte-demo-italic {
+  margin: 0 0 1.5rem;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--mobile-muted, #526e5f);
+}
+
+.bouton-deconnexion-compte {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--mobile-danger, #d92d20);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--mobile-danger, #d92d20);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.bouton-deconnexion-compte:hover:not(:disabled) {
+  background: rgba(217, 45, 32, 0.05);
+}
+
+.bouton-deconnexion-compte:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========================================================
+   Vue Connexion
+   ======================================================== */
+.vue-connexion {
+  background: #ffffff;
+  border: 1px solid var(--mobile-border, #e2ebe5);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(23, 57, 45, 0.04);
+}
+
+.titre-connexion {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+}
+
+.introduction {
+  margin: 0 0 1.25rem;
+  color: var(--mobile-muted, #526e5f);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ {
+  margin-bottom: 1rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--mobile-text, #17392d);
+}
+
+input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d5e0d8;
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--mobile-text, #17392d);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--vert);
+}
+
+input[aria-invalid='true'] {
+  border-color: #ad2020;
+}
+
+.erreur-champ {
+  margin-top: 0.35rem;
+  color: #8a1a1a;
+  font-size: 0.82rem;
+}
+
+.bouton-connexion-submit {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.85rem;
+  margin-top: 0.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: var(--vert);
+  color: #ffffff;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(22, 78, 60, 0.2);
+  transition: background 0.2s ease;
+}
+
+.bouton-connexion-submit:hover:not(:disabled) {
+  background: var(--mobile-primary-dark, #0f3d2f);
+}
+
+.bouton-connexion-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.precision {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
+  color: var(--mobile-muted, #526e5f);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.message {
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.succes {
+  background: #e8f5ee;
+  color: #135c46;
+}
+
+.erreur {
+  background: #fff0f0;
+  color: #8a1a1a;
+}
+
+.visuellement-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+input:focus-visible, button:focus-visible {
+  outline: 3px solid #1675c5;
+  outline-offset: 3px;
+}
+
+/* Compte connecte : profil et coordonnees. */
+.vue-mon-compte {
+  min-width: 0;
+  max-width: 100%;
+  padding-bottom: .5rem;
+}
+.vue-mon-compte .titre-section-compte {
+  font-size: clamp(1.05rem, 4.5vw, 1.35rem);
+  line-height: 1.3;
+}
+.vue-mon-compte .carte-profil {
+  gap: clamp(.75rem, 4vw, 1.25rem);
+  padding: clamp(.85rem, 5vw, 1.5rem);
+  border: 0;
+  background: linear-gradient(135deg, #0f3d2f, #205944);
+  box-shadow: 0 5px 14px rgba(22, 78, 60, .16);
+}
+.vue-mon-compte .avatar-profil-cercle {
+  width: clamp(2.75rem, 13vw, 4rem);
+  height: clamp(2.75rem, 13vw, 4rem);
+  background: #ecf6ef;
+}
+.vue-mon-compte .icone-avatar { width: 54%; height: 54%; }
+.vue-mon-compte .nom-utilisateur {
+  color: #fff;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  font-size: clamp(1.1rem, 5vw, 1.5rem);
+}
+.vue-mon-compte .badge-role { padding: .25rem .65rem; }
+.vue-mon-compte .liste-coordonnees {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0;
+  padding: 0 1rem;
+  border: 1px solid var(--mobile-border, #e2ebe5);
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(23, 57, 45, .05);
+}
+.vue-mon-compte .champ-coordonnee:not(.visuellement-masque) {
+  min-width: 0;
+  padding: .8rem 0;
+}
+.vue-mon-compte .champ-coordonnee:not(.visuellement-masque) + .champ-coordonnee:not(.visuellement-masque) {
+  border-top: 1px solid var(--mobile-border, #e2ebe5);
+}
+.vue-mon-compte .champ-coordonnee dd { font-size: 1rem; }
+.vue-mon-compte .separateur-compte { margin: 1.15rem 0 1rem; }
+.vue-mon-compte .texte-demo-italic {
+  margin-bottom: 1rem;
+  padding: .65rem .85rem;
+  border-radius: .65rem;
+  background: #e6f0e9;
+  font-style: normal;
+}
+.vue-mon-compte .bouton-deconnexion-compte {
+  border-color: #a43838;
+  color: #922f2f;
+  font-size: 1rem;
+}
+
+/* Connexion : formulaire epure. */
+.vue-connexion {
+  width: 100%;
+  max-width: 27rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: clamp(1rem, 5vw, 1.75rem);
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(23, 57, 45, .07);
+}
+
+.vue-connexion .titre-connexion {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.4rem, 5vw, 1.75rem);
+  line-height: 1.2;
+}
+
+.vue-connexion fieldset { min-width: 0; }
+.vue-connexion .champ { margin-bottom: 1.15rem; }
+
+.vue-connexion input {
+  min-width: 0;
+  min-height: 3rem;
+  font-size: 1rem;
+  background: #fbfdfb;
+}
+
+.vue-connexion input:focus-visible {
+  border-color: var(--vert);
+  outline: 2px solid var(--vert);
+  outline-offset: 2px;
+}
+
+.vue-connexion .bouton-connexion-submit {
+  min-height: 3.1rem;
+  margin-top: .25rem;
+}
+
+/* Maquette connexion : embleme et titre centres. */
+.vue-connexion {
+  margin: clamp(.75rem, 4vh, 2rem) auto 0;
+  padding: clamp(1.25rem, 6vw, 2rem);
+}
+
+.vue-connexion .embleme-connexion {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 auto .85rem;
+  border-radius: 1rem;
+  background: #e5f1e9;
+  color: var(--vert);
+}
+
+.vue-connexion .embleme-connexion svg {
+  width: 1.8rem;
+  height: 1.8rem;
+}
+
+.vue-connexion .titre-connexion {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}

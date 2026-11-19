@@ -1,0 +1,74 @@
+<section aria-labelledby="titre-clients">
+  <header class="bandeau">
+    <div>
+      <p class="surtitre">ESPACE VENDEUR</p>
+      <h2 id="titre-clients">Mes clients</h2>
+      <p>Clients rattachés à votre dépôt — consultation uniquement.</p>
+    </div>
+    <span class="badge-lecture">Consultation uniquement pour les fiches</span>
+    <div class="action-invitation"><a class="ajouter-client" routerLink="/vendeur/clients/inviter"><span aria-hidden="true">+</span> Ajouter un client</a><small>Créer un lien d&rsquo;invitation</small></div>
+  </header>
+
+  <form class="recherche" (submit)="$event.preventDefault(); appliquerRecherche()">
+    <div class="champ-recherche">
+      <label for="recherche-clients">Nom, e-mail ou téléphone</label>
+      <input id="recherche-clients" type="search" [formControl]="recherche" placeholder="Rechercher un client…" aria-describedby="aide-recherche" />
+      <p id="aide-recherche" class="aide">Saisissez votre recherche, puis cliquez sur Rechercher pour l’appliquer.</p>
+    </div>
+    <div class="actions">
+      <button type="submit" [disabled]="chargement()">Rechercher</button>
+      <button type="button" class="secondaire" [disabled]="chargement()" (click)="effacerRecherche()">Effacer la recherche</button>
+      <button type="button" class="secondaire" [disabled]="chargement()" (click)="actualiser()">Actualiser</button>
+    </div>
+  </form>
+
+  <p class="recherche-appliquee">Recherche appliquée : <strong>{{ rechercheAppliquee() || 'Tous les clients' }}</strong></p>
+
+  <div [attr.aria-busy]="chargement()">
+    @if (chargement()) {
+      <p class="message chargement" role="status">Chargement des clients…</p>
+    } @else if (erreur()) {
+      <div class="bloc-erreur">
+        <p class="erreur" role="alert">{{ erreur() }}</p>
+        <button type="button" (click)="actualiser()">Réessayer</button>
+      </div>
+    } @else if (page(); as resultat) {
+      <div class="resultats">
+        <div class="entete-resultats">
+          <h3>Liste des clients</h3>
+          <p class="compteur" role="status">{{ resultat.count }} client(s) pour cette recherche</p>
+        </div>
+        @if (resultat.results.length > 0) {
+          <div class="table-scroll" role="region" aria-label="Tableau des clients, défilement horizontal si nécessaire" tabindex="0">
+            <table>
+              <caption class="visuellement-masque">Clients correspondant à la recherche appliquée, page {{ pageCourante() }}</caption>
+              <thead>
+                <tr><th scope="col">Client</th><th scope="col">E-mail</th><th scope="col">Téléphone</th><th scope="col">Compte utilisateur</th><th scope="col">Fiche</th></tr>
+              </thead>
+              <tbody>
+                @for (client of resultat.results; track client.id) {
+                  <tr>
+                    <th scope="row" class="nom-client">{{ client.nom }}</th>
+                    <td>{{ client.email }}</td>
+                    <td class="telephone">{{ client.telephone }}</td>
+                    <td><span class="statut-compte" [class.inactif]="!client.compte_actif">{{ client.compte_actif ? 'Actif' : 'Inactif' }}</span></td>
+                    <td><a class="lien-fiche" [routerLink]="['/vendeur/clients', client.id]" [attr.aria-label]="'Voir la fiche de ' + client.nom">Voir la fiche</a></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <p class="etat-vide">Aucun client ne correspond à la recherche.</p>
+        }
+        <nav class="pagination" aria-label="Pages des clients">
+          <span class="page-courante">Page {{ pageCourante() }}</span>
+          <div class="actions">
+            <button type="button" class="secondaire" [disabled]="!resultat.previous" (click)="precedente()">Précédente</button>
+            <button type="button" class="secondaire" [disabled]="!resultat.next" (click)="suivante()">Suivante</button>
+          </div>
+        </nav>
+      </div>
+    }
+  </div>
+</section>

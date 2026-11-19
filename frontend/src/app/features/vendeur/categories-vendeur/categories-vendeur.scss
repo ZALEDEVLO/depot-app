@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  min-width: 0;
+  color: #17392d;
+}
+*, *::before, *::after { box-sizing: border-box; }
+.entete {
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1rem;
+  border-radius: .85rem;
+  background: #145e48;
+  color: white;
+}
+.surtitre { margin: 0 0 .45rem; font-size: .65rem; font-weight: 700; letter-spacing: .1em; }
+.entete .surtitre { color: #c9e3d7; }
+h2 { margin: 0; font-size: 1.5rem; }
+.entete > p:not(.surtitre) { margin: .6rem 0 1rem; color: #e2eee7; font-size: .8rem; line-height: 1.6; }
+h3 { margin: 0 0 .8rem; font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+button {
+  min-height: 2.75rem;
+  padding: .65rem .85rem;
+  border: 1px solid #146449;
+  border-radius: .5rem;
+  background: #146449;
+  color: white;
+  font: inherit;
+  font-size: .78rem;
+  cursor: pointer;
+}
+.secondaire { background: white; color: #145e48; border-color: #bccfc2; }
+.entete button { background: white; color: #145e48; border-color: white; }
+.entete .secondaire { background: transparent; color: white; border-color: #9bbfb0; }
+.danger { background: #fff5f5; color: #912c2c; border-color: #d5a8a8; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.carte { padding: 1.2rem; border: 1px solid #dce7e0; border-radius: .85rem; background: white; min-width: 0; overflow-wrap: anywhere; }
+.formulaire-categorie { margin-bottom: 1rem; }
+.formulaire-categorie .surtitre { color: #62786b; }
+.formulaire-categorie > p:not(.surtitre) { font-size: .8rem; color: #587164; }
+.champs-formulaire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, .4fr); gap: 1rem; }
+.champ { min-width: 0; }
+.description-champ { grid-column: 1 / -1; }
+label { display: block; font-size: .8rem; font-weight: 600; margin: 0 0 .5rem; }
+input, textarea { width: 100%; min-height: 2.75rem; padding: .65rem; border: 1px solid #bccfc2; border-radius: .5rem; background: white; color: #17392d; font: inherit; font-size: .85rem; }
+textarea { resize: vertical; }
+input:disabled, textarea:disabled { background: #f0f4f1; color: #62786b; }
+[aria-invalid="true"] { border-color: #a83333; }
+.aide { margin: .4rem 0 0; color: #587164; font-size: .72rem; line-height: 1.5; }
+.erreur-champ { color: #8a1a1a; font-size: .75rem; line-height: 1.5; }
+.erreur-champ p { margin: .4rem 0 0; }
+.entete-liste { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 1.2rem 0 .8rem; }
+.entete-liste h3 { margin: 0; }
+.entete-liste p { margin: .35rem 0 0; font-size: .75rem; color: #587164; }
+.entete-liste .compteur { padding: .4rem .7rem; border-radius: 2rem; background: #eaf3ed; margin: 0; }
+.liste-categories { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.categorie h3 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 1rem; }
+dl { display: flex; gap: 2rem; flex-wrap: wrap; margin: 0; }
+dt { color: #587164; font-size: .72rem; }
+dd { margin: .4rem 0 0; font-size: .85rem; }
+.etat-categorie { display: inline-block; border-radius: 2rem; padding: .3rem .6rem; font-size: .7rem; }
+.active { background: #e2f3e6; color: #21613a; }
+.inactive { background: #edf0ee; color: #56665c; }
+.texte { white-space: pre-wrap; line-height: 1.6; font-size: .8rem; margin: 1rem 0; }
+.confirmation { margin-top: 1rem; padding: 1rem; border: 1px solid #ddc58c; border-radius: .6rem; background: #fff9eb; }
+.confirmation h4 { font-size: .9rem; margin: 0 0 .7rem; }
+.confirmation p { font-size: .78rem; line-height: 1.6; }
+.message { padding: 1rem; margin: 1rem 0; border-radius: .6rem; font-size: .8rem; line-height: 1.6; white-space: pre-wrap; }
+.erreur { background: #fff0f0; color: #8a1a1a; }
+.succes { background: #e8f5ee; color: #135c46; }
+.avertissement { background: #fff5df; color: #77500b; }
+.vide { grid-column: 1 / -1; padding: 2rem; border: 1px dashed #bccfc2; border-radius: .7rem; background: white; color: #587164; text-align: center; font-size: .85rem; }
+.pagination { justify-content: flex-end; padding: .8rem 0; }
+.pagination button { background: white; color: #145e48; border-color: #bccfc2; }
+.pagination span { font-size: .8rem; color: #587164; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+@media (max-width: 1050px) { .liste-categories { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .champs-formulaire { grid-template-columns: 1fr; } .entete, .carte { padding: 1rem; } .pagination { justify-content: center; } }

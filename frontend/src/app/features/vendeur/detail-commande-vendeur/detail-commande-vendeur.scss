@@ -1,0 +1,51 @@
+:host { display: block; min-width: 0; color: #17392d; }
+*, *::before, *::after { box-sizing: border-box; }
+.outils, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem; }
+.outils { justify-content: space-between; margin-bottom: 1rem; }
+a { color: #145e48; font-size: .8rem; text-underline-offset: .2em; }
+.contenu-commande { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 1rem; align-items: start; }
+.carte { min-width: 0; padding: 1.2rem; border: 1px solid #dce7e0; border-radius: .85rem; background: white; overflow-wrap: anywhere; }
+h3 { margin: 0 0 1rem; font-size: 1.05rem; color: #17392d; }
+h4 { margin: 0 0 .5rem; font-size: .85rem; }
+.articles > h3, .montants > h3 { padding-bottom: .85rem; border-bottom: 1px solid #e6eee8; }
+.ligne-article { padding: .9rem 0; border-bottom: 1px solid #e6eee8; }
+.ligne-article:first-of-type { padding-top: 0; }
+.ligne-article:last-child { border-bottom: 0; padding-bottom: 0; }
+.ligne-article > p { font-size: .72rem; color: #587164; margin: .4rem 0 1rem; }
+dl { margin: 0; }
+.articles dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+dt { color: #587164; font-size: .72rem; line-height: 1.5; }
+dd { margin: .4rem 0 0; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.montants dl > div { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.montants dd { margin: 0; text-align: right; }
+.montants dl > div:last-child { margin: 0; padding: .85rem; border-radius: .5rem; background: #eaf4ee; }
+.total { color: #145e48; font-size: 1.1rem; font-weight: 700; }
+.traitement { grid-column: 1 / -1; border-top: 3px solid #146449; }
+.contexte-traitement { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; padding: .8rem; border-radius: .5rem; background: #f4f8f5; margin-bottom: 1rem; }
+.contexte-traitement p { margin: 0; font-size: .75rem; line-height: 1.5; }
+.numero-commande { font-weight: 600; }
+.contexte-traitement .statut { border-radius: 2rem; padding: .35rem .6rem; background: #e5f0e9; color: #23523d; }
+.statut[data-statut="EN_ATTENTE"] { background: #fff3d8; color: #75500a; }
+.statut[data-statut="REFUSEE"], .statut[data-statut="ANNULEE"] { background: #fff0f0; color: #8a2c2c; }
+.traitement > p, .confirmation p { font-size: .8rem; line-height: 1.6; }
+.texte { white-space: pre-wrap; line-height: 1.6; }
+.motif-enregistre { margin-bottom: 1rem; padding: .8rem; background: #f7f9f7; border-radius: .5rem; font-size: .8rem; }
+.motif-enregistre p { margin: .4rem 0 0; }
+label { display: block; margin: 1rem 0 .5rem; font-size: .8rem; font-weight: 600; }
+textarea { width: 100%; min-height: 6rem; padding: .65rem; border: 1px solid #bccfc2; border-radius: .5rem; background: white; color: #17392d; font: inherit; font-size: .85rem; resize: vertical; }
+[aria-invalid="true"] { border-color: #a83333; }
+.aide { margin: .4rem 0; color: #587164; font-size: .72rem; line-height: 1.5; }
+.actions { margin-top: 1rem; }
+button { min-height: 2.75rem; padding: .65rem .85rem; border: 1px solid #146449; border-radius: .5rem; background: #146449; color: white; font: inherit; font-size: .78rem; cursor: pointer; }
+.secondaire { background: white; color: #145e48; border-color: #bccfc2; }
+.danger { background: #fff5f5; color: #912c2c; border-color: #d5a8a8; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.confirmation { border: 1px solid #ddc58c; border-radius: .6rem; background: #fff9eb; padding: 1rem; }
+.message { padding: 1rem; margin: 1rem 0; border-radius: .6rem; font-size: .8rem; line-height: 1.6; }
+.succes { background: #e8f5ee; color: #135c46; }
+.erreur { background: #fff0f0; color: #8a1a1a; }
+.erreur-champ { color: #8a1a1a; font-size: .75rem; line-height: 1.5; }
+.avertissement { background: #fff5df; color: #77500b; }
+button:focus-visible, textarea:focus-visible, a:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+@media (max-width: 1000px) { .contenu-commande { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .articles dl { grid-template-columns: 1fr; } .carte { padding: 1rem; } .actions button { width: 100%; } }

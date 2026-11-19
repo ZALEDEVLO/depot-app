@@ -1,0 +1,267 @@
+/* Styles de Mes commandes alignes exactement sur les-commandes.png */
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 32rem;
+  margin: 0 auto;
+  color: var(--mobile-text, #17392d);
+  --vert: var(--mobile-primary, #164e3c);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+h2 {
+  margin: 0;
+}
+
+.entete p {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+  letter-spacing: -0.01em;
+}
+
+.actualiser {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vert);
+  cursor: pointer;
+}
+
+.actualiser svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.compteur {
+  margin: 0 0 0.85rem;
+  font-size: 0.85rem;
+  color: var(--mobile-muted, #526e5f);
+}
+
+.liste {
+  display: grid;
+  gap: 1rem;
+}
+
+.commande {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--mobile-border, #e2ebe5);
+  border-radius: 1rem;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(23, 57, 45, 0.04);
+}
+
+.entete-commande {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.entete-commande h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+}
+
+.statut {
+  padding: 0.35rem 0.95rem;
+  border-radius: 999px;
+  background: var(--mobile-confirmed-bg, #d5eedc);
+  color: var(--mobile-confirmed-text, #1b5e39);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.statut[data-statut="EN_ATTENTE"] {
+  background: var(--mobile-pending-bg, #fee8b0);
+  color: var(--mobile-pending-text, #8e5b0b);
+}
+
+.statut[data-statut="EN_PREPARATION"], .statut[data-statut="PRETE"] {
+  background: #e1efe6;
+  color: #17523b;
+}
+
+.statut[data-statut="EXPEDIEE"], .statut[data-statut="TERMINEE"] {
+  background: #d5eedc;
+  color: #1b5e39;
+}
+
+.statut[data-statut="REFUSEE"], .statut[data-statut="ANNULEE"] {
+  background: #fde8e8;
+  color: #a52626;
+}
+
+.reception {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--mobile-text, #17392d);
+}
+
+.reception svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  stroke: var(--vert);
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.total {
+  margin: 0 0 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+}
+
+.total strong {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--mobile-text, #17392d);
+}
+
+.voir-detail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.65rem;
+  border: 1.5px solid var(--vert);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--vert);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.voir-detail:hover {
+  background: rgba(22, 78, 60, 0.05);
+}
+
+.informations {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--mobile-border, #e2ebe5);
+  color: var(--mobile-muted, #526e5f);
+  font-size: 0.8rem;
+}
+
+summary {
+  cursor: pointer;
+  outline: none;
+}
+
+dl {
+  margin: 0.5rem 0 0;
+}
+
+dl div {
+  margin-top: 0.4rem;
+}
+
+dt {
+  font-weight: 600;
+}
+
+dd {
+  margin: 0.15rem 0 0;
+}
+
+.message {
+  padding: 1rem;
+  border-radius: 0.75rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.erreur {
+  background: #fff0f0;
+  color: #8a1a1a;
+}
+
+.vide, .chargement {
+  background: #ffffff;
+  border: 1px solid var(--mobile-border, #dce5df);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+}
+
+.pagination button {
+  min-height: 2.4rem;
+  padding: 0.45rem 1rem;
+  border: 1.5px solid var(--vert);
+  border-radius: 0.6rem;
+  background: #ffffff;
+  color: var(--vert);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.visuellement-masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 3px solid #1675c5;
+  outline-offset: 3px;
+}
+
+/* Liste client : garder la largeur disponible sans masquer le contenu. */
+:host { width: 100%; }
+.liste { grid-template-columns: minmax(0, 1fr); }
+.entete, .entete-commande, .pagination { flex-wrap: wrap; gap: .5rem .75rem; }
+.entete-commande h3 { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.entete-commande .statut { max-width: 100%; white-space: normal; }
+.commande .total { overflow-wrap: anywhere; }
+.voir-detail { background: var(--vert); color: #fff; text-align: center; }
+.voir-detail:hover { background: var(--mobile-primary-dark, #0f3d2f); }
+.voir-detail:focus-visible { outline: 2px solid #1675c5; outline-offset: 3px; }
+
