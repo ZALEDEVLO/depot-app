@@ -11,9 +11,9 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-
 import { ActivatedRoute, Router } from '@angular/router';
-import { finalize } from 'rxjs';
+import { Capacitor } from '@capacitor/core';
+import { Observable, finalize } from 'rxjs';
 
 import { AuthService } from '../../../core/auth/auth.service';
 
@@ -30,13 +30,25 @@ export class Connexion {
 
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly router = inject(Router, { optional: true });
+
   get motifSession(): string | null {
     return this.route?.snapshot.queryParamMap.get('session') ?? null;
   }
 
   reessayerSession(): void {
     const cible = this.route?.snapshot.queryParamMap.get('retour');
-    if (!cible || !this.router || (cible !== '/connexion' && !/^\/(catalogue|panier|commandes|vendeur\/(produits|commandes|clients|categories))(?=[/?#]|$)/.test(cible))) return;
+
+    if (
+      !cible ||
+      !this.router ||
+      (
+        cible !== '/connexion' &&
+        !/^\/(catalogue|panier|commandes|vendeur\/(produits|commandes|clients|categories))(?=[/?#]|$)/.test(cible)
+      )
+    ) {
+      return;
+    }
+
     void this.router.navigateByUrl(cible, { replaceUrl: true });
   }
 
@@ -82,8 +94,13 @@ export class Connexion {
 
     this.enCours.set(true);
 
-    this.auth
-      .connecterWeb(this.formulaire.getRawValue())
+    const identifiants = this.formulaire.getRawValue();
+
+    const connexion$: Observable<unknown> = Capacitor.isNativePlatform()
+      ? this.auth.connecter(identifiants)
+      : this.auth.connecterWeb(identifiants);
+
+    connexion$
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {

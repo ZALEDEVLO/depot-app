@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NAFORE DIAMA</string>
+    <string name="title_activity_main">NAFORE DIAMA</string>
+    <string name="package_name">com.zaledev.depot.test</string>
+    <string name="custom_url_scheme">com.zaledev.depot.test</string>
+</resources>
