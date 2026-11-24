@@ -1,3 +1,4 @@
+@if (demarrageEnCours()) { <app-demarrage-application /> }
 <svg class="symboles" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <symbol id="dp-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5" /></symbol>
@@ -15,12 +16,22 @@
 </svg>
 <a class="evitement" href="#contenu-principal">Aller au contenu</a>
 
-<div class="app-shell" [class.shell-inscription]="inscriptionSeule()" [class.shell-vendeur]="!inscriptionSeule() && afficherEspaceVendeur()" [class.shell-client]="!inscriptionSeule() && afficherCatalogue()">
+<div class="app-shell" [attr.inert]="demarrageEnCours() ? '' : null" [attr.data-theme]="!inscriptionSeule() && afficherEspaceVendeur() ? 'vendeur-inverse' : null" [class.shell-inscription]="inscriptionSeule()" [class.shell-vendeur]="!inscriptionSeule() && afficherEspaceVendeur()" [class.shell-client]="!inscriptionSeule() && afficherCatalogue()">
   @if (!inscriptionSeule() && afficherEspaceVendeur()) {
     <aside class="sidebar" id="navigation-vendeur" [class.ouverte]="menuOuvert()" aria-label="Espace vendeur">
       <div class="marque">
         <span class="logo" aria-hidden="true"><svg class="icone"><use href="#dp-box" /></svg></span>
-        <div><h1>Dépôt</h1><p>Gestion du dépôt</p></div>
+        <div class="marque-entreprise">
+          <h1 [attr.title]="identiteDepot.nom() || null">
+            @if (identiteDepot.nom()) {
+              <span>{{ identiteDepot.lignes()[0] }}</span>
+              <span>{{ identiteDepot.lignes()[1] }}</span>
+            } @else {
+              <span>{{ identiteDepot.erreur() ? 'Nom indisponible' : 'Chargement…' }}</span>
+              <span aria-hidden="true">&nbsp;</span>
+            }
+          </h1>
+        </div>
         <button class="bouton-icone fermeture" type="button" aria-label="Fermer le menu vendeur" (click)="fermerMenu()">
           <svg class="icone" aria-hidden="true"><use href="#dp-close" /></svg>
         </button>
@@ -35,14 +46,10 @@
           </a>
         }
       </nav>
-      <a class="ajouter-produit" routerLink="/vendeur/produits/nouveau" (click)="fermerMenu()">
-        <svg class="icone" aria-hidden="true"><use href="#dp-plus" /></svg>Ajouter un produit
-      </a>
       <div class="bas-sidebar">
-        <a class="lien-compte" routerLink="/connexion" (click)="fermerMenu()">
+        <a class="lien-compte" routerLink="/connexion" routerLinkActive="actif" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
           <svg class="icone" aria-hidden="true"><use href="#dp-user" /></svg>Mon compte
         </a>
-        <p>Vos produits, vos clients et vos commandes au même endroit.</p>
       </div>
     </aside>
     @if (menuOuvert()) {
@@ -53,8 +60,8 @@
         aria-controls="navigation-vendeur" [attr.aria-expanded]="menuOuvert()" (click)="basculerMenu()">
         <svg class="icone" aria-hidden="true"><use href="#dp-menu" /></svg>
       </button>
-      <div class="titre-page"><p>Espace vendeur — gestion du dépôt</p><strong>{{ titrePage() }}</strong></div>
-      <div class="identite"><span class="avatar" aria-hidden="true">{{ initiales() }}</span>
+      <div class="titre-page"><strong>{{ titrePage() }}</strong></div>
+      <div class="identite"><a class="avatar lien-avatar" routerLink="/connexion" aria-label="Ouvrir mon compte vendeur" (click)="fermerMenu()">{{ initiales() }}</a>
         <span class="nom-compte">{{ nomUtilisateur() }}</span>
         <button class="deconnexion" type="button" [disabled]="deconnexionEnCours()" (click)="deconnecter()">
           {{ deconnexionEnCours() ? 'Déconnexion…' : 'Se déconnecter' }}
@@ -69,11 +76,17 @@
             <svg class="icone" aria-hidden="true"><use href="#dp-arrow-left" /></svg>
           </a>
         }
-        <h1 class="titre-mobile-client">{{ titreClient() }}</h1>
+        @if (afficherCatalogue()) {
+          <h1 class="titre-mobile-client nom-entreprise-client" [attr.title]="identiteClient.nom() || null">
+            @if (identiteClient.nom()) {
+              <span>{{ identiteClient.lignes()[0] }}</span><span>{{ identiteClient.lignes()[1] }}</span>
+            } @else { <span>{{ identiteClient.erreur() ? 'Dépôt indisponible' : 'Votre dépôt' }}</span> }
+          </h1>
+        } @else { <h1 class="titre-mobile-client">{{ titreClient() }}</h1> }
       </div>
       <div class="marque">
-        <span class="logo" aria-hidden="true"><svg class="icone"><use href="#dp-box" /></svg></span>
-        <div><h2 class="nom-app-desktop">Dépôt</h2><p>Votre espace de commande</p></div>
+        <span class="logo logo-identite-client" aria-hidden="true"><img src="icons/nafore-diama-logo.png" width="44" height="44" alt="" /></span>
+        <div><h2 class="nom-app-desktop">{{ afficherCatalogue() ? (identiteClient.nom() || 'Votre dépôt') : 'Dépôt' }}</h2><p>Votre espace de commande</p></div>
       </div>
       @if (afficherCatalogue()) {
         <nav class="client-desktop" aria-label="Navigation principale">

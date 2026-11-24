@@ -189,6 +189,16 @@
           <div class="liste-categories">
           @for (categorie of resultat.results; track categorie.id) {
             <article class="carte categorie" [attr.data-categorie-id]="categorie.id">
+              <div class="visuel-categorie">
+                @if (imageCategorie(categorie); as photo) {
+                  <img [src]="photo" [alt]="'Illustration de la catégorie ' + categorie.nom" width="144" height="144" loading="lazy" (error)="signalerImageIndisponible(categorie)" />
+                } @else {
+                  <div class="sans-photo-categorie" role="img" [attr.aria-label]="'Aucune photo disponible pour la catégorie ' + categorie.nom">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9" /></svg><span>Sans photo</span>
+                  </div>
+                }
+              </div>
+              <div class="contenu-categorie">
               <h3>{{ categorie.nom }}</h3>
 
               <dl>
@@ -315,6 +325,7 @@
                   </section>
                 }
               }
+              </div>
             </article>
           } @empty {
             <p class="vide">Aucune catégorie enregistrée.</p>

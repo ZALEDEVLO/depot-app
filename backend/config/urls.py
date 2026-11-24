@@ -22,6 +22,10 @@ from django.urls import include, path
 
 
 urlpatterns = [
+    path(
+        "api/vendeur/tableau-de-bord/",
+        include("comptes.api.urls_tableau_bord"),
+    ),
     path("admin/",
          admin.site.urls),
 

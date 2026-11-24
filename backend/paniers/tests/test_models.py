@@ -142,41 +142,37 @@ class PanierTests(TestCase):
                             quantite=quantite,
                         )
 
-    def test_quantite_inferieure_au_minimum_refusee(self):
+    def test_quantite_inferieure_a_la_demi_unite_refusee(self):
         ligne = LignePanier(
             panier=self.panier,
             produit=self.produit,
-            quantite=Decimal("2.000"),
+            quantite=Decimal("0.250"),
         )
 
         with self.assertRaises(ValidationError) as contexte:
             ligne.full_clean()
 
-        self.assertIn(
-            "quantite",
-            contexte.exception.message_dict,
-        )
+        self.assertIn("quantite", contexte.exception.message_dict)
 
-    def test_quantite_ne_respectant_pas_le_pas_refusee(self):
+    def test_fraction_superieure_a_un_refusee(self):
         ligne = LignePanier(
             panier=self.panier,
             produit=self.produit,
-            quantite=Decimal("4.000"),
+            quantite=Decimal("1.500"),
         )
 
         with self.assertRaises(ValidationError) as contexte:
             ligne.full_clean()
 
-        self.assertIn(
-            "quantite",
-            contexte.exception.message_dict,
-        )
+        self.assertIn("quantite", contexte.exception.message_dict)
 
-    def test_quantites_minimum_plus_multiples_du_pas_acceptees(self):
+    def test_quantites_client_acceptees_independamment_du_pas_produit(self):
         for quantite in (
-                Decimal("3.000"),
-                Decimal("5.000"),
-                Decimal("7.000"),
+            Decimal("0.500"),
+            Decimal("1.000"),
+            Decimal("2.000"),
+            Decimal("3.000"),
+            Decimal("4.000"),
         ):
             with self.subTest(quantite=quantite):
                 ligne = LignePanier(
@@ -184,7 +180,6 @@ class PanierTests(TestCase):
                     produit=self.produit,
                     quantite=quantite,
                 )
-
                 ligne.full_clean()
 
     def test_quantite_fractionnaire_autorisee(self):
@@ -202,7 +197,7 @@ class PanierTests(TestCase):
         ligne = LignePanier(
             panier=self.panier,
             produit=self.produit,
-            quantite=Decimal("0.750"),
+            quantite=Decimal("0.500"),
         )
 
         ligne.full_clean()
@@ -211,7 +206,7 @@ class PanierTests(TestCase):
 
         self.assertEqual(
             ligne.quantite,
-            Decimal("0.750"),
+            Decimal("0.500"),
         )
 
     def test_creation_ligne_ne_diminue_pas_le_stock(self):

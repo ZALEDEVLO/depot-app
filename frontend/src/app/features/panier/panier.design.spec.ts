@@ -140,35 +140,52 @@ describe('Design mobile et raccordements du panier', () => {
     expect(element().querySelector('.prix')?.textContent).toContain('15000.00 / sac');
     expect(element().querySelector('.total strong')?.textContent).toBe('30\u202f000,00');
   });
-  it('augmente la quantité selon le pas fractionnaire exact et affiche la réponse serveur', async () => {
-    await charger(panierRempli,{...detail,pas_quantite:'0.125',quantite_minimale:'0.125'});
+  it('augmente de deux à trois indépendamment de l’ancien pas produit', async () => {
+    await charger(panierRempli, { ...detail, pas_quantite: '0.125', quantite_minimale: '0.125' });
     pas(1).click();
-    const requete=httpTesting.expectOne(urlLigne);
+    const requete = httpTesting.expectOne(urlLigne);
     expect(requete.request.method).toBe('PATCH');
-    expect(requete.request.body).toEqual({quantite:'2.125'});
-    requete.flush({...panierRempli,articles:[{...panierRempli.articles[0],quantite:'2.125',total_ligne:'31875.00'}],total:'31875.00'});
+    expect(requete.request.body).toEqual({ quantite: '3.000' });
+    requete.flush({
+      ...panierRempli,
+      articles: [{ ...panierRempli.articles[0], quantite: '3.000', total_ligne: '45000.00' }],
+      total: '45000.00',
+    });
     await fixture.whenStable();
-    expect(element().querySelector('.total strong')?.textContent).toBe('31\u202f875,00');
+    expect(element().querySelector('.total strong')?.textContent).toBe('45\u202f000,00');
     httpTesting.expectNone(urlDetail);
   });
-  it('ne diminue pas sous le minimum et ne transforme pas moins en suppression', async () => {
-    await charger(panierRempli,{...detail,quantite_minimale:'2.000'});
+  it('ne diminue pas sous la demi-unité et ne transforme pas moins en suppression', async () => {
+    await charger({
+      ...panierRempli,
+      articles: [{ ...panierRempli.articles[0], quantite: '0.500', total_ligne: '7500.00' }],
+      total: '7500.00',
+    }, { ...detail, quantite_minimale: '2.000' });
     expect(pas(-1).disabled).toBe(true);
-    pas(-1).click(); httpTesting.expectNone(urlLigne);
+    pas(-1).click();
+    httpTesting.expectNone(urlLigne);
     expect(element().querySelector('input')?.getAttribute('id')).toBe(`quantite-panier-${ligneId}`);
     expect(element().querySelector('label')?.getAttribute('for')).toBe(`quantite-panier-${ligneId}`);
   });
-  it('applique une saisie au changement sans répéter une valeur équivalente à la soumission', async () => {
+  it('applique une demi-unité saisie avec virgule sans répéter la soumission', async () => {
     await charger();
-    const champ=element().querySelector<HTMLInputElement>('.quantite input')!;
-    champ.value='3,5'; champ.dispatchEvent(new Event('input',{bubbles:true})); champ.dispatchEvent(new Event('change',{bubbles:true}));
-    const requete=httpTesting.expectOne(urlLigne);
-    expect(requete.request.body).toEqual({quantite:'3.5'});
-    requete.flush({...panierRempli,articles:[{...panierRempli.articles[0],quantite:'3.500'}],total:'52500.00'});
+    const champ = element().querySelector<HTMLInputElement>('.quantite input')!;
+    champ.value = '0,5';
+    champ.dispatchEvent(new Event('input', { bubbles: true }));
+    champ.dispatchEvent(new Event('change', { bubbles: true }));
+    const requete = httpTesting.expectOne(urlLigne);
+    expect(requete.request.method).toBe('PATCH');
+    expect(requete.request.body).toEqual({ quantite: '0.5' });
+    requete.flush({
+      ...panierRempli,
+      articles: [{ ...panierRempli.articles[0], quantite: '0.500', total_ligne: '7500.00' }],
+      total: '7500.00',
+    });
     await fixture.whenStable();
-    const evenement=new Event('submit',{bubbles:true,cancelable:true});
+    const evenement = new Event('submit', { bubbles: true, cancelable: true });
     element().querySelector('form')!.dispatchEvent(evenement);
-    expect(evenement.defaultPrevented).toBe(true); httpTesting.expectNone(urlLigne);
+    expect(evenement.defaultPrevented).toBe(true);
+    httpTesting.expectNone(urlLigne);
   });
   it('retire la bonne ligne depuis Retirer et reçoit le panier vide', async () => {
     await charger(); bouton('Retirer').click();

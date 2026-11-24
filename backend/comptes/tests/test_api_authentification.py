@@ -19,6 +19,33 @@ class AuthentificationAPITests(APITestCase):
         )
 
     def setUp(self):
+        from uuid import uuid4
+        from unittest.mock import patch
+        from django.core.cache.backends.locmem import LocMemCache
+        from comptes.api.throttles import (
+            ConnexionAdresseThrottle,
+            ConnexionAdresseEmailThrottle,
+        )
+
+        cache_limitation = LocMemCache(
+            f"tests-connexion-{uuid4().hex}",
+            {},
+        )
+
+        for classe_limitation in (
+            ConnexionAdresseThrottle,
+            ConnexionAdresseEmailThrottle,
+        ):
+            remplacement_cache = patch.object(
+                classe_limitation,
+                "cache",
+                cache_limitation,
+            )
+            remplacement_cache.start()
+            self.addCleanup(remplacement_cache.stop)
+
+        self.addCleanup(cache_limitation.clear)
+
         self.client = APIClient(
             enforce_csrf_checks=True,
         )

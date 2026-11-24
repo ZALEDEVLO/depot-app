@@ -206,7 +206,7 @@ class PanierAPITests(APITestCase):
         self.assertEqual(reponse.data["total"], "0.00")
 
     def test_quantites_invalides_retournent_400(self):
-        for quantite in ("0", "-1", "abc", "3.0001", "2", "4"):
+        for quantite in ("0", "-1", "abc", "3.0001", "0.25", "0.75", "1.5", "2.5"):
             with self.subTest(quantite=quantite):
                 reponse = self.ajouter(
                     quantite=quantite,

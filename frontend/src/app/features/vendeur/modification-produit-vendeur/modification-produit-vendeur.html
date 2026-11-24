@@ -39,8 +39,8 @@
           <div class="blocs-formulaire">
             @for (groupe of ['identite', 'vente']; track groupe) {
               <fieldset class="carte bloc" [attr.data-groupe]="groupe">
-                <legend>{{ groupe === 'identite' ? 'Informations générales' : 'Prix et quantités' }}</legend>
-                <p class="aide consigne">{{ groupe === 'identite' ? 'Identifiez le produit et décrivez-le pour vos clients.' : 'Définissez le prix, les règles de vente et le seuil d’alerte.' }}</p>
+                <legend>{{ groupe === 'identite' ? 'Informations générales' : 'Prix et stock' }}</legend>
+                <p class="aide consigne">{{ groupe === 'identite' ? 'Identifiez le produit et décrivez-le pour vos clients.' : 'Définissez le prix et le seuil d’alerte stock.' }}</p>
                 <div class="champs">
                   @if (groupe === 'identite') {
                     <div class="champ large">
@@ -82,7 +82,13 @@
                     }
                   }
                 </div>
-                @if (groupe === 'vente') { <p class="aide decimaux">Le point ou la virgule est accepté pour les décimaux.</p> }
+                @if (groupe === 'vente') {
+                  <div class="regle-quantites">
+                    <p class="aide">Quantités commandables par le client : 0,5, puis 1, 2, 3, etc.</p>
+                    <p class="aide">Quantité proposée par défaut : 1.</p>
+                  </div>
+                  <p class="aide decimaux">Le point ou la virgule est accepté pour les décimaux.</p>
+                }
               </fieldset>
             }
           </div>

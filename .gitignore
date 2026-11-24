@@ -60,3 +60,18 @@ Thumbs.db
 
 # Configuration locale des editeurs
 .idea/
+
+# Fichiers privés de signature Android
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# Binaires Android et diffusion locale
+*.apk
+*.aab
+/backend/distribution/
+
+# Sauvegardes et journaux locaux des lots
+/sauvegarde-*/
+/validation-*.txt

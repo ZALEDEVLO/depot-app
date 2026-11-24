@@ -1,3 +1,5 @@
+import { HttpContext } from '@angular/common/http';
+import { ECRITURE_COMPTE } from './compte-requete.context';
 import {
   HttpClient,
   HttpErrorResponse,
@@ -586,4 +588,16 @@ describe('authInterceptor', () => {
       `${urlMobile}/renouvellement/`,
     );
   });
+  it('ne renouvelle ni ne rejoue une écriture sensible du compte', async () => {
+    await connecter();
+    const resultat = firstValueFrom(http.post(urlProduits, {}, {
+      context: new HttpContext().set(ECRITURE_COMPTE, true),
+    }));
+    const refus = expect(resultat).rejects.toMatchObject({ status: 401 });
+    httpTesting.expectOne(urlProduits).flush({ code: 'token_not_valid' }, { status: 401, statusText: 'Unauthorized' });
+    await refus;
+    httpTesting.expectNone(`${urlMobile}/renouvellement/`);
+    httpTesting.expectNone(urlProduits);
+  });
+
 });

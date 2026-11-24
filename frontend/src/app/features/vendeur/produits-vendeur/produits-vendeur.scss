@@ -1,1 +1,27 @@
 :host{display:block;min-width:0;color:#17392d}.entete,.barre-filtres,.entete-liste,.actions,.pagination{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}.entete{padding:1.3rem 1.5rem;margin-bottom:1rem;background:#145e48;border-radius:.85rem;color:white}.surtitre{font-size:.65rem;letter-spacing:.13em;opacity:.8;margin:0}h2{font-size:1.6rem;margin:.4rem 0}.introduction{font-size:.8rem;margin:.4rem 0 0;opacity:.9}h3{font-size:1rem;margin:0}.filtres,.resultats{border:1px solid #dce7e0;border-radius:.8rem;background:white}.filtres,.entete-liste,.pagination{padding:1rem 1.2rem}.recherche-ligne{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto;gap:.8rem;align-items:end}.champ label{display:block;font-size:.75rem;margin-bottom:.4rem}input[type=search],select{width:100%;min-height:2.65rem;padding:.6rem .8rem;border:1px solid #ccdcd2;border-radius:.5rem;background:#fbfdfb}.barre-filtres{margin-top:.6rem}.case{display:flex;align-items:center;gap:.5rem;font-size:.75rem}.case input{accent-color:#146449}.bouton,button,.voir{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;padding:.55rem .85rem;min-height:2.65rem;border:1px solid #146449;border-radius:.5rem;background:#146449;color:white;font:inherit;font-size:.75rem;text-decoration:none}.secondaire,.voir{background:white;color:#146449;border-color:#ceded4}.ajout{background:white;color:#145e48;border-color:white;font-weight:700}.voir{min-height:2.2rem;padding:.35rem .85rem;border-color:#91b8a3}button:disabled{opacity:.45}.aide,.resume-filtres,.compteur{font-size:.72rem;color:#567064}.aide{margin:.4rem 0}.compteur{padding:.45rem .65rem;background:#edf6f0;border-radius:2rem}.resume-filtres{margin:.8rem 0}.table-conteneur{overflow-x:auto}table{width:100%;min-width:900px;border-collapse:collapse;font-size:.78rem;text-align:left}th,td{padding:.9rem .75rem;border-top:1px solid #e6eee8}thead{background:#f4f8f5;color:#536b5e}thead th{font-size:.68rem}tbody th{font-weight:400}tbody tr:hover{background:#f8fcf9}.identite-produit{display:flex;align-items:center;gap:.8rem;min-width:190px}.vignette,.sans-photo{display:grid;place-items:center;width:64px;height:64px;flex-shrink:0;background:#f1f6f2;border-radius:.6rem}.vignette img{width:64px;height:64px;object-fit:contain}.picto{width:1.2rem;height:1.2rem;fill:none;stroke:currentColor;stroke-width:1.8}.nom-produit{margin:0;font-size:.82rem;overflow-wrap:anywhere}.reference,.unite{font-size:.67rem;color:#62786b}.reference{margin:.35rem 0 0}.nombre{text-align:right;white-space:nowrap}.stock,.prix{font-weight:600}.unite{display:block;margin-top:.2rem}.badge{display:inline-block;white-space:nowrap;padding:.35rem .5rem;border-radius:2rem;background:#eef2ef;color:#54695c;font-size:.63rem}.publie{background:#e5f5e9;color:#21613a}.archive-badge{background:#fff0d9;color:#80520b}.etat{padding:2rem;text-align:center}.erreur{padding:1rem;background:#fff1f1;color:#8a1a1a}.pagination{border-top:1px solid #e6eee8}.discret{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:900px){.recherche-ligne{grid-template-columns:1fr 1fr}.appliquer{grid-column:1/-1}}@media(max-width:600px){.recherche-ligne{grid-template-columns:1fr}.entete{padding:1rem}.entete .ajout{width:100%}}
+
+/* Liste compacte a quatre colonnes, sans largeur minimale forcee. */
+.table-conteneur { width:100%; min-width:0; overflow:visible; }
+table { min-width:0; width:100%; max-width:100%; table-layout:fixed; }
+.col-produit { width:43%; } .col-categorie { width:24%; }
+.col-prix { width:18%; } .col-action { width:15%; }
+th, td { padding:1rem .85rem; vertical-align:middle; overflow-wrap:anywhere; }
+.identite-produit { min-width:0; }
+.identite-produit > div { min-width:0; }
+.reference { overflow-wrap:anywhere; }
+.nombre { white-space:normal; overflow-wrap:anywhere; }
+@media(max-width:650px) {
+  .table-conteneur { outline-offset:3px; }
+  table, tbody, tr, th, td { display:block; width:100%; }
+  colgroup { display:none; }
+  thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  tbody tr { padding:.8rem 1rem; border-top:1px solid #e6eee8; }
+  tbody th, tbody td { padding:.45rem 0; border:0; }
+  tbody td:nth-child(2)::before { content:"Catégorie : "; color:#62786b; }
+  tbody td.prix::before { content:"Prix : "; font-weight:400; color:#62786b; }
+  tbody td.nombre { text-align:left; }
+  .identite-produit { gap:.7rem; }
+}
+
+.recherche-ligne, .recherche-ligne > .champ { min-width:0; }
+select, input[type=search] { min-width:0; max-width:100%; }

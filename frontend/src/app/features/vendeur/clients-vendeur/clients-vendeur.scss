@@ -55,3 +55,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, .table-scroll:focus-
 .action-invitation small { color: #385d49; }
 tbody tr:hover { background: #f6faf7; }
 @media (max-width: 600px) { .action-invitation { width: 100%; justify-items: stretch; } .action-invitation small { text-align: center; } }
+
+/* Retouche finale : lien de fiche client en bouton vert. */
+:host .lien-fiche {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:2.75rem; padding:.55rem .9rem;
+  background:#145e48; color:#ffffff; border:1px solid #145e48;
+  border-radius:.5rem; text-decoration:none; font-weight:600;
+}
+:host .lien-fiche:hover { background:#0f3d2f; color:#ffffff; border-color:#0f3d2f; }
+:host .lien-fiche:focus-visible { outline:3px solid #1269bb; outline-offset:3px; }

@@ -1,6 +1,9 @@
-import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import { IdentiteClientService } from './core/auth/identite-client.service';
+import { DemarrageApplication } from './shared/demarrage-application/demarrage-application';
+import { IdentiteDepotService } from './core/auth/identite-depot.service';
+import { Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationCancel, NavigationCancellationCode, NavigationEnd, NavigationError, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from './core/auth/auth.service';
 
@@ -13,14 +16,17 @@ interface LienNavigation {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, DemarrageApplication],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   host: { '(document:keydown.escape)': 'fermerMenu()' },
 })
 export class App {
   private readonly auth = inject(AuthService);
+  readonly identiteDepot = inject(IdentiteDepotService);
+  readonly identiteClient = inject(IdentiteClientService);
   private readonly router = inject(Router);
+  readonly demarrageEnCours = signal(!this.router.navigated);
   private readonly destroyRef = inject(DestroyRef);
   private readonly cheminCourant = signal(this.router.url);
 
@@ -40,6 +46,7 @@ export class App {
   readonly deconnexionEnCours = signal(false);
   readonly messageGlobal = signal('');
   readonly liensVendeur: readonly LienNavigation[] = [
+    { chemin: '/vendeur/tableau-de-bord', libelle: 'Tableau de bord', icone: 'dp-grid', exact: true },
     { chemin: '/vendeur/produits', libelle: 'Mes produits', icone: 'dp-box', exact: false },
     { chemin: '/vendeur/categories', libelle: 'Mes catégories', icone: 'dp-grid', exact: false },
     { chemin: '/vendeur/commandes', libelle: 'Commandes reçues', icone: 'dp-list', exact: false },
@@ -82,6 +89,7 @@ export class App {
   });
   readonly titrePage = computed(() => {
     const chemin = this.cheminCourant().split(/[?#]/)[0];
+    if (chemin === '/vendeur/tableau-de-bord' || chemin === '/vendeur/tableau-de-bord/') return 'Tableau de bord';
     if (chemin.startsWith('/vendeur/produits/nouveau')) return 'Ajouter un produit';
     if (/^\/vendeur\/produits\/[^/]+\/modifier/.test(chemin)) return 'Modifier le produit';
     if (chemin.startsWith('/vendeur/produits/')) return 'Fiche produit';
@@ -100,8 +108,23 @@ export class App {
   });
 
   constructor() {
+    effect(() => {
+      const compte = this.auth.utilisateur();
+      if (compte?.role === 'CLIENT') { untracked(() => this.identiteClient.charger()); }
+      if (compte?.role === 'VENDEUR') {
+        untracked(() => this.identiteDepot.charger());
+      }
+    });
     this.router.events.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((event) => {
+      if (event instanceof NavigationError || (event instanceof NavigationCancel
+        && event.code !== NavigationCancellationCode.Redirect
+        && event.code !== NavigationCancellationCode.SupersededByNewNavigation)) {
+        this.demarrageEnCours.set(false);
+      }
       if (event instanceof NavigationEnd) {
+        this.demarrageEnCours.set(false);
+        this.identiteClient.charger();
+        this.identiteDepot.charger();
         this.cheminCourant.set(event.urlAfterRedirects);
         this.fermerMenu();
       }

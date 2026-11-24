@@ -66,7 +66,7 @@ describe('Design et raccordements de la fiche produit vendeur', () => {
     await charger();
     expect(element().querySelector('.kpi-prix')?.textContent).toBe('15000.00');
     expect(element().querySelector('.kpi-stock')?.textContent).toBe('10.000');
-    for (const texte of ['0.500', '2.000', 'Description du produit.', '13/11/2026 16:00']) {
+    for (const texte of ['0,5, puis 1, 2, 3', 'Quantité proposée par défaut', '2.000', 'Description du produit.', '13/11/2026 16:00']) {
       expect(element().textContent).toContain(texte);
     }
   });

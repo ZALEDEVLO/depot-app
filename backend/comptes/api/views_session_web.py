@@ -13,6 +13,10 @@ from rest_framework_simplejwt.tokens import AccessToken
 
 from .serializers import UtilisateurConnecteSerializer
 from .serializers_mobile import ConnexionMobileSerializer
+from .throttles import (
+    ConnexionAdresseEmailThrottle,
+    ConnexionAdresseThrottle,
+)
 
 
 DUREE_SESSION_WEB = 7 * 24 * 60 * 60
@@ -34,6 +38,11 @@ class BaseSessionWebAPIView(APIView):
 
 
 class SessionWebAPIView(BaseSessionWebAPIView):
+    throttle_classes = [
+        ConnexionAdresseThrottle,
+        ConnexionAdresseEmailThrottle,
+    ]
+
     def get(self, request):
         return Response({"csrf": get_token(request)})
 

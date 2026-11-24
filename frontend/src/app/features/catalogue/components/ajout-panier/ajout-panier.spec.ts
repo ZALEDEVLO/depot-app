@@ -92,16 +92,16 @@ describe('AjoutPanier', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('initialise la quantité avec le minimum du produit', () => {
+  it('initialise la quantité à un indépendamment du minimum', () => {
     expect(
       composant.formulaire.controls.quantite.value,
-    ).toBe('1.000');
+    ).toBe('1');
 
     expect(element().textContent).toContain(
       'Ajouter au panier',
     );
     expect(element().textContent).toContain(
-      'Minimum : 1.000',
+      'Quantités autorisées : 0,5',
     );
   });
 
@@ -129,7 +129,7 @@ describe('AjoutPanier', () => {
     httpTesting.expectNone(urlAjout);
   });
 
-  it('envoie le produit et la quantité minimale', async () => {
+  it('envoie le produit et la quantité par défaut de un', async () => {
     composant.ajouter();
 
     const requete = httpTesting.expectOne(urlAjout);
@@ -137,7 +137,7 @@ describe('AjoutPanier', () => {
     expect(requete.request.method).toBe('POST');
     expect(requete.request.body).toEqual({
       produit_id: produit.id,
-      quantite: '1.000',
+      quantite: '1',
     });
 
     requete.flush(panier);
@@ -149,7 +149,7 @@ describe('AjoutPanier', () => {
 
   it('accepte une virgule comme séparateur de saisie', async () => {
     composant.formulaire.controls.quantite.setValue(
-      ' 1,250 ',
+      ' 0,500 ',
     );
 
     composant.ajouter();
@@ -158,7 +158,7 @@ describe('AjoutPanier', () => {
 
     expect(requete.request.body).toEqual({
       produit_id: produit.id,
-      quantite: '1.250',
+      quantite: '0.500',
     });
 
     requete.flush(panier);
@@ -167,7 +167,7 @@ describe('AjoutPanier', () => {
 
     expect(
       composant.formulaire.controls.quantite.value,
-    ).toBe('1.250');
+    ).toBe('0.500');
   });
 
   it('refuse les quantités vides, négatives ou mal formées', () => {
@@ -178,6 +178,10 @@ describe('AjoutPanier', () => {
       'abc',
       '1.0001',
       '1,2,3',
+      '0.25',
+      '0.75',
+      '1.5',
+      '2.5',
     ]) {
       composant.formulaire.controls.quantite.setValue(
         quantite,
@@ -186,7 +190,7 @@ describe('AjoutPanier', () => {
       composant.ajouter();
 
       expect(composant.erreur()).toContain(
-        'Saisissez une quantité positive',
+        'Quantités autorisées : 0,5',
       );
     }
 
@@ -340,7 +344,7 @@ describe('AjoutPanier', () => {
 
     expect(
       composant.formulaire.controls.quantite.value,
-    ).toBe('3.000');
+    ).toBe('1');
     expect(composant.confirmation()).toBe('');
     expect(composant.erreur()).toBe('');
   });

@@ -43,7 +43,7 @@ describe('Design de la liste produits vendeur', () => {
   it('présente un tableau avec les colonnes métier attendues', async () => {
     await charger();
     const colonnes = Array.from(element().querySelectorAll('thead th')).map((c) => c.textContent?.trim());
-    expect(colonnes).toEqual(['Produit', 'Catégorie', 'Prix', 'Stock', 'Publication', 'Archivage', 'Action']);
+    expect(colonnes).toEqual(['Produit', 'Catégorie', 'Prix', 'Action']);
     expect(element().querySelector('tbody th[scope="row"]')?.textContent).toContain('Riz test');
     expect(element().querySelector(`a[href="/vendeur/produits/${id}"]`)?.getAttribute('aria-label'))
       .toBe('Voir la fiche produit de Riz test');
@@ -71,16 +71,17 @@ describe('Design de la liste produits vendeur', () => {
     expect(element().querySelector('img')).toBeNull();
     expect(element().querySelector('[aria-label="Sans photo"]')).not.toBeNull();
   });
-  it('conserve prix et stock sans arrondi de présentation imposé', async () => {
+  it('conserve le prix sans arrondi de présentation et retire le stock de la liste', async () => {
     await charger();
     expect(element().querySelector('.prix')?.textContent).toBe('15000.00');
-    expect(element().querySelector('.stock')?.textContent).toBe('10.000');
-    expect(element().querySelector('.unite')?.textContent).toBe('sac');
+    expect(element().querySelector('.stock')).toBeNull();
+    expect(composant.page()?.results[0].stock).toBe('10.000');
   });
-  it('affiche distinctement publication et archivage', async () => {
+  it('retire les colonnes publication et archivage sans changer les données serveur', async () => {
     await charger([{ ...produit, archive: true }]);
-    expect(element().querySelector('.archive-badge')?.textContent).toBe('Archivé');
-    expect(element().querySelector('tbody')?.textContent).toContain('Non publié');
+    expect(element().querySelector('.archive-badge')).toBeNull();
+    expect(composant.page()?.results[0].archive).toBe(true);
+    expect(element().querySelector('tbody')?.textContent).not.toContain('Non publié');
   });
   it('utilise le total serveur sans le confondre avec la taille de la page', async () => {
     await charger([produit], 42);
@@ -93,4 +94,12 @@ describe('Design de la liste produits vendeur', () => {
     expect(element().textContent).toContain('Aucun produit ne correspond aux filtres appliqués.');
     expect(composant.erreur()).toBe('');
   });
+  it('limite le tableau aux quatre colonnes demandées', async () => {
+    await charger();
+    expect(element().querySelectorAll('colgroup col')).toHaveLength(4);
+    expect(element().querySelector('col.col-stock')).toBeNull();
+    expect(element().querySelector('col.col-publication')).toBeNull();
+    expect(element().querySelector('.table-conteneur')?.getAttribute('tabindex')).toBe('0');
+  });
+
 });

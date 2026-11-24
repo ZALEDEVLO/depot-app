@@ -48,7 +48,7 @@ import {
 
 type ValeursProduit = Omit<
   CreationProduitVendeur,
-  'stock_initial'
+  'stock_initial' | 'quantite_minimale' | 'pas_quantite'
 >;
 
 type ChampSaisie = Exclude<
@@ -67,8 +67,6 @@ interface DefinitionChamp {
 
 const CHAMPS_DECIMAUX: readonly ChampSaisie[] = [
   'prix',
-  'quantite_minimale',
-  'pas_quantite',
   'seuil_alerte_stock',
 ];
 
@@ -188,18 +186,6 @@ export class ModificationProduitVendeurPage {
       aide: 'Obligatoire, 30 caractères maximum.',
     },
     {
-      cle: 'quantite_minimale',
-      libelle: 'Quantité minimale',
-      decimal: true,
-      aide: 'Au moins 0.001 : 9 chiffres entiers et 3 décimales maximum.',
-    },
-    {
-      cle: 'pas_quantite',
-      libelle: 'Pas de quantité',
-      decimal: true,
-      aide: 'Au moins 0.001 : 9 chiffres entiers et 3 décimales maximum.',
-    },
-    {
       cle: 'seuil_alerte_stock',
       libelle: 'Seuil d’alerte stock',
       decimal: true,
@@ -241,20 +227,6 @@ export class ModificationProduitVendeurPage {
       validators: [
         Validators.required,
         Validators.maxLength(30),
-      ],
-    }),
-    quantite_minimale: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        decimalValide(9, 3, true),
-      ],
-    }),
-    pas_quantite: new FormControl('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        decimalValide(9, 3, true),
       ],
     }),
     seuil_alerte_stock: new FormControl('', {
@@ -486,8 +458,6 @@ export class ModificationProduitVendeurPage {
       description: produit.description,
       prix: produit.prix,
       unite_vente: produit.unite_vente,
-      quantite_minimale: produit.quantite_minimale,
-      pas_quantite: produit.pas_quantite,
       seuil_alerte_stock: produit.seuil_alerte_stock,
     };
   }

@@ -22,6 +22,7 @@ from catalogue.services.categorie_services import (
 )
 from commandes.api.permissions import EstVendeurDuDepotActif
 
+from .images_categories_vendeur import avec_image_representative
 from .pagination import CataloguePagination
 from .serializers_vendeur import (
     CategorieVendeurSerializer,
@@ -64,7 +65,7 @@ class CategorieVendeurMixin(CatalogueVendeurMixin):
     serializer_class = CategorieVendeurSerializer
 
     def get_queryset(self):
-        return (
+        return avec_image_representative(
             Categorie.objects
             .filter(
                 vendeur_id=self.request.vendeur_depot.pk,

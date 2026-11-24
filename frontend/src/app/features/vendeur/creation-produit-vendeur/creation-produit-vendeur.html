@@ -111,7 +111,7 @@
         </fieldset>
         <div class="colonne-droite">
           <fieldset class="carte" data-groupe="vente">
-            <legend>Prix et règles de vente</legend><p class="consigne aide">Définissez le prix et les quantités acceptées.</p>
+            <legend>Prix et règles de vente</legend><p class="consigne aide">Définissez le prix et le seuil d’alerte stock.</p>
             <div class="champs">
 <div class="champ">
             <label for="creation-prix">Prix *</label>
@@ -127,34 +127,8 @@
               <p class="erreur-champ" id="erreur-creation-prix">Valeur invalide pour : Prix.</p>
             }
           </div>
-<div class="champ">
-            <label for="creation-minimum">Quantité minimale *</label>
-            <input [attr.aria-invalid]="formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid"
-              [attr.aria-describedby]="'aide-creation-minimum' + (formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid ? ' erreur-creation-minimum' : '')" aria-required="true"
-            id="creation-minimum"
-            type="text"
-            inputmode="decimal"
-            formControlName="quantite_minimale"
-          />
-            <p class="aide" id="aide-creation-minimum">Strictement positive, au maximum 9 chiffres entiers et 3 décimales.</p>
-            @if (formulaire.controls.quantite_minimale.touched && formulaire.controls.quantite_minimale.invalid) {
-              <p class="erreur-champ" id="erreur-creation-minimum">Valeur invalide pour : Quantité minimale.</p>
-            }
-          </div>
-<div class="champ">
-            <label for="creation-pas">Pas de quantité *</label>
-            <input [attr.aria-invalid]="formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid"
-              [attr.aria-describedby]="'aide-creation-pas' + (formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid ? ' erreur-creation-pas' : '')" aria-required="true"
-            id="creation-pas"
-            type="text"
-            inputmode="decimal"
-            formControlName="pas_quantite"
-          />
-            <p class="aide" id="aide-creation-pas">Strictement positif, au maximum 9 chiffres entiers et 3 décimales.</p>
-            @if (formulaire.controls.pas_quantite.touched && formulaire.controls.pas_quantite.invalid) {
-              <p class="erreur-champ" id="erreur-creation-pas">Valeur invalide pour : Pas de quantité.</p>
-            }
-          </div>
+<div class="champ large regle-quantites"><p class="aide">Quantités commandables par le client : 0,5, puis 1, 2, 3, etc.</p><p class="aide">Quantité proposée par défaut : 1.</p></div>
+
 <div class="champ">
             <label for="creation-seuil">Seuil d’alerte stock *</label>
             <input [attr.aria-invalid]="formulaire.controls.seuil_alerte_stock.touched && formulaire.controls.seuil_alerte_stock.invalid"
@@ -190,9 +164,9 @@
           </fieldset>
         </div>
       </div>
-      <div class="regles aide"><p>* Champs obligatoires dans ce formulaire. Prix : au maximum 10 chiffres avant le séparateur et 2 après. Quantités : au maximum 9 chiffres avant et 3 après. Le point ou la virgule est accepté.</p><p>Le prix, le stock initial et le seuil peuvent être nuls. La quantité minimale et le pas doivent être strictement positifs.</p></div>
+      <div class="regles aide"><p>* Champs obligatoires dans ce formulaire. Prix : au maximum 10 chiffres avant le séparateur et 2 après. Quantités : au maximum 9 chiffres avant et 3 après. Le point ou la virgule est accepté.</p><p>Le prix, le stock initial et le seuil peuvent être nuls. Les quantités commandables suivent la règle commune affichée ci-dessus.</p></div>
       @if (validationDemandee() && formulaire.invalid) {
-        <p class="erreur message" role="alert">Vérifiez les champs obligatoires, les longueurs et les nombres. Aucun prix ou quantité négatif n’est accepté. La quantité minimale et le pas ne peuvent pas être nuls.</p>
+        <p class="erreur message" role="alert">Vérifiez les champs obligatoires, les longueurs et les nombres. Aucun prix, stock initial ou seuil négatif n’est accepté.</p>
       }
       @if (erreur()) { <p class="erreur message" role="alert">{{ erreur() }}</p> }
       @if (envoi()) { <p class="message attente" role="status">Création du produit en cours…</p> }

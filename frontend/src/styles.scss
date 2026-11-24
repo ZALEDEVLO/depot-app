@@ -70,3 +70,34 @@ app-root .workspace .vue-connexion {
   margin: 0;
   background: #fff;
 }
+
+/* Inversion des boutons limitee a l'espace vendeur.
+   Les proprietes de couleur sont prioritaires sur les styles encapsules.
+   Aucun filtre CSS : icones, photos, badges et espace client sont inchanges. */
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button:not(.voile), a.bouton, a.voir, a.ajout, a.ajouter-client, a.ajouter-produit
+) {
+  background: #ffffff !important;
+  color: #145e48 !important;
+  border-color: #145e48 !important;
+  box-shadow: none !important;
+}
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button.secondaire, button.clair, button.contour, button.danger,
+  button.bouton-icone, button.deconnexion,
+  a.bouton.secondaire, a.bouton.clair, a.bouton.contour, a.bouton.ajout, a.voir,
+  .pagination button, .entete button
+) {
+  background: #145e48 !important;
+  color: #ffffff !important;
+  border-color: #145e48 !important;
+}
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button.secondaire, button.clair, button.contour, button.danger,
+  button.bouton-icone, button.deconnexion,
+  a.bouton.secondaire, a.bouton.clair, a.bouton.contour, a.bouton.ajout, a.voir,
+  .pagination button, .entete button
+):hover:not(:disabled) { background: #0f3d2f !important; }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] input[type="file"]::file-selector-button {
+  background: #145e48; color: #ffffff; border-color: #145e48;
+}

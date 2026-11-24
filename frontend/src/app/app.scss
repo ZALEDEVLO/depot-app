@@ -254,3 +254,36 @@
 
 :host .shell-inscription { min-height: 100dvh; display: flex; flex-direction: column; background: #f4f7f4; }
 :host .shell-inscription .workspace { box-sizing: border-box; width: 100%; max-width: 36rem; margin: auto; padding: clamp(1rem, 4vw, 2rem); min-width: 0; }
+
+/* Identite de l'entreprise et acces au compte, espace vendeur seulement. */
+:host .shell-vendeur .sidebar .marque { align-items: center; }
+:host .shell-vendeur .marque-entreprise { min-width: 0; flex: 1 1 auto; }
+:host .shell-vendeur .marque-entreprise h1 {
+  margin: 0; font-size: 1rem; line-height: 1.35; letter-spacing: 0;
+  font-weight: 750; color: #17392d;
+}
+:host .shell-vendeur .marque-entreprise h1 span { display: block; min-height: 1.35em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:host .shell-vendeur .lien-avatar { text-decoration: none; cursor: pointer; }
+:host .shell-vendeur .lien-avatar:focus-visible { outline: 3px solid #1269bb; outline-offset: 3px; }
+:host .shell-vendeur .lien-avatar:hover { box-shadow: 0 0 0 2px #145e48; }
+@media (max-width: 900px) {
+  :host .shell-vendeur .topbar .lien-avatar { display: grid; }
+}
+
+/* Selection de navigation vendeur : fond vert et icone blanche. */
+:host .shell-vendeur .sidebar .navigation-vendeur a.actif,
+:host .shell-vendeur .sidebar .navigation-vendeur a.actif:hover,
+:host .shell-vendeur .sidebar .lien-compte.actif,
+:host .shell-vendeur .sidebar .lien-compte.actif:hover {
+  background:#145e48; color:#ffffff;
+}
+:host .shell-vendeur .sidebar a.actif .icone { color:inherit; stroke:currentColor; }
+
+/* Identite client uniquement : les styles vendeur restent inchanges. */
+:host .shell-client .barre-client { background:#145e48; }
+:host .shell-client .nom-entreprise-client { padding:0 2.6rem; min-width:0; line-height:1.25; font-size:1.05rem; }
+:host .shell-client .nom-entreprise-client span { display:block; overflow-wrap:anywhere; }
+:host .shell-client .nom-entreprise-client span + span { font-size:.72rem; font-weight:500; letter-spacing:.14em; margin-top:.15rem; }
+:host .barre-client .logo-identite-client { background:#145e48; }
+:host .barre-client .logo-identite-client img { display:block; width:2.75rem; height:2.75rem; object-fit:contain; }
+:host .shell-client .nom-app-desktop { max-width:22rem; overflow-wrap:anywhere; }

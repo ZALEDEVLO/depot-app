@@ -11,7 +11,7 @@ import {
   FormControl,
   ReactiveFormsModule,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { finalize } from 'rxjs';
 
@@ -37,6 +37,7 @@ import {
 })
 export class CommandesRecues {
   private readonly service = inject(CommandesVendeurService);
+  private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly destroyRef = inject(DestroyRef);
 
   readonly statuts: readonly {
@@ -65,6 +66,12 @@ export class CommandesRecues {
   readonly erreur = signal('');
 
   constructor() {
+    const statut = this.route?.snapshot.queryParamMap.get('statut');
+    const choix = this.statuts.find(option => option.valeur === statut);
+    if (choix) {
+      this.filtre.setValue(choix.valeur);
+      this.statutApplique.set(choix.valeur);
+    }
     this.chargerPage(1);
   }
 

@@ -142,32 +142,23 @@ class PanierServiceTests(TestCase):
         )
 
     def test_cumul_invalide_ne_modifie_pas_ligne(self):
-        ligne = self.ajouter()
+        ligne = self.ajouter(quantite="0.5")
 
         with self.assertRaises(ValidationError):
-            self.ajouter(
-                quantite="1",
-            )
+            self.ajouter(quantite="1")
 
         ligne.refresh_from_db()
 
-        self.assertEqual(
-            ligne.quantite,
-            Decimal("3"),
-        )
+        self.assertEqual(ligne.quantite, Decimal("0.5"))
+        self.assertEqual(LignePanier.objects.count(), 1)
 
-    def test_minimum_et_pas_invalides_refuses(self):
-        for quantite in ("2", "4"):
+    def test_fractions_hors_sequence_refusees(self):
+        for quantite in ("0.25", "0.75", "1.5", "2.5"):
             with self.subTest(quantite=quantite):
                 with self.assertRaises(ValidationError):
-                    self.ajouter(
-                        quantite=quantite,
-                    )
+                    self.ajouter(quantite=quantite)
 
-        self.assertEqual(
-            LignePanier.objects.count(),
-            0,
-        )
+        self.assertEqual(LignePanier.objects.count(), 0)
 
     def test_quantites_invalides_refusees(self):
         quantites_invalides = (
@@ -444,7 +435,7 @@ class PanierServiceTests(TestCase):
         )
 
         ligne = self.ajouter(
-            quantite="0.750",
+            quantite="0.500",
         )
 
         resultat = consulter_panier(
@@ -453,10 +444,10 @@ class PanierServiceTests(TestCase):
 
         self.assertEqual(
             ligne.quantite,
-            Decimal("0.750"),
+            Decimal("0.500"),
         )
 
         self.assertEqual(
             resultat["total"],
-            Decimal("0.76"),
+            Decimal("0.51"),
         )

@@ -1,0 +1,38 @@
+<section aria-labelledby="titre-tableau-bord" [attr.aria-busy]="chargement()">
+  <h2 id="titre-tableau-bord" class="visuellement-masque">Tableau de bord vendeur</h2>
+  @if (chargement()) { <p class="etat" role="status">Chargement du tableau de bord…</p> }
+  @else if (erreur()) {
+    <div class="etat erreur" role="alert"><p>{{ erreur() }}</p><button type="button" (click)="charger()">Réessayer</button></div>
+  } @else if (donnees(); as d) {
+    <div class="compteurs">
+      <article class="carte compteur-clients" aria-labelledby="titre-clients">
+        <div class="titre-carte"><span class="icone-carte" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3" /><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5" /></svg></span><h3 id="titre-clients">Clients</h3></div>
+        <p class="valeur">{{ d.nombre_clients }}</p><p class="libelle">Clients enregistrés</p>
+      </article>
+      <article class="carte compteur-catalogue" aria-labelledby="titre-catalogue">
+        <div class="titre-carte"><span class="icone-carte" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5" /></svg></span><h3 id="titre-catalogue">Catalogue</h3></div>
+        <div class="double"><div><p class="valeur">{{ d.nombre_categories }}</p><p class="libelle">Catégories</p></div><div><p class="valeur">{{ d.nombre_produits }}</p><p class="libelle">Produits</p></div></div>
+      </article>
+      <article class="carte compteur-commandes" aria-labelledby="titre-commandes">
+        <div class="titre-carte"><span class="icone-carte" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 3h6v4H9zM8 12h8M8 16h6" /></svg></span><h3 id="titre-commandes">Commandes</h3></div>
+        <div class="double"><div><p class="valeur attente">{{ d.nombre_commandes_en_attente }}</p><p class="libelle">En attente</p></div><div><p class="valeur">{{ d.nombre_commandes_traitees }}</p><p class="libelle" title="Commandes confirmées uniquement">Traitées</p></div></div>
+      </article>
+    </div>
+    <section class="carte liste-commandes" aria-labelledby="titre-a-traiter">
+      <header><h3 id="titre-a-traiter">Commandes à traiter</h3><p class="libelle">Les 5 commandes en attente les plus anciennes</p></header>
+      @if (d.commandes_a_traiter.length > 0) {
+        <div class="table-conteneur" role="region" aria-label="Commandes à traiter, défilement horizontal si nécessaire" tabindex="0">
+          <table><caption class="visuellement-masque">Commandes en attente, de la plus ancienne à la plus récente</caption>
+            <thead><tr><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Date</th><th scope="col" class="nombre">Montant</th><th scope="col" class="action">Action</th></tr></thead>
+            <tbody>
+              @for (commande of d.commandes_a_traiter; track commande.id) {
+                <tr><th scope="row">{{ commande.numero_commande }}</th><td class="client">{{ commande.nom_client }}</td><td class="date">{{ commande.date_commande | date:'dd/MM/yyyy' }}</td><td class="nombre">{{ montant(commande.total) }}</td><td class="action"><a class="voir" [routerLink]="['/vendeur/commandes', commande.id]" [attr.aria-label]="'Ouvrir la commande ' + commande.numero_commande">Ouvrir</a></td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else { <p class="vide" role="status">Aucune commande en attente.</p> }
+      <footer><a class="bouton" routerLink="/vendeur/commandes" [queryParams]="{ statut: 'EN_ATTENTE' }">Voir toutes les commandes en attente</a></footer>
+    </section>
+  }
+</section>

@@ -164,8 +164,6 @@ describe('ModificationProduitVendeurPage', () => {
       description: 'Produit test',
       prix: '15000.00',
       unite_vente: 'sac',
-      quantite_minimale: '1.000',
-      pas_quantite: '0.500',
       seuil_alerte_stock: '2.000',
     });
 
@@ -247,7 +245,7 @@ describe('ModificationProduitVendeurPage', () => {
     await charger();
 
     composant.formulaire.controls.prix.setValue('15000,0');
-    composant.formulaire.controls.pas_quantite.setValue('0.5');
+    composant.formulaire.controls.seuil_alerte_stock.setValue('2,0');
 
     composant.enregistrer();
 
@@ -276,12 +274,12 @@ describe('ModificationProduitVendeurPage', () => {
     }
 
     composant.formulaire.controls.prix.setValue('15000.00');
-    composant.formulaire.controls.pas_quantite.setValue('0');
+    composant.formulaire.controls.seuil_alerte_stock.setValue('-1');
 
     composant.enregistrer();
 
     expect(
-      composant.formulaire.controls.pas_quantite.invalid,
+      composant.formulaire.controls.seuil_alerte_stock.invalid,
     ).toBe(true);
 
     aucuneModification();
@@ -454,4 +452,20 @@ describe('ModificationProduitVendeurPage', () => {
     expect(composant.erreurChargement()).toBe('');
     expect(composant.produit()?.id).toBe(id);
   });
+  it('préserve les anciennes métadonnées sans les proposer ni les renvoyer', async () => {
+    await charger({ quantite_minimale: '3.000', pas_quantite: '2.000' });
+    expect(element().querySelector('[formControlName="quantite_minimale"]')).toBeNull();
+    expect(element().querySelector('[formControlName="pas_quantite"]')).toBeNull();
+    expect(element().querySelector('.regle-quantites')?.textContent).toContain('0,5, puis 1, 2, 3');
+    composant.formulaire.controls.nom.setValue('Nom actualisé');
+    composant.enregistrer();
+    const requete = modification();
+    expect(requete.request.body).toEqual({ nom: 'Nom actualisé' });
+    requete.flush({ ...produit, nom: 'Nom actualisé', quantite_minimale: '3.000', pas_quantite: '2.000' });
+    await fixture.whenStable();
+    expect(composant.produit()?.quantite_minimale).toBe('3.000');
+    expect(composant.produit()?.pas_quantite).toBe('2.000');
+    aucuneModification();
+  });
+
 });

@@ -3,7 +3,9 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
+from paniers.quantites import valider_quantite_client
 from django.db import models
+
 
 
 class Panier(models.Model):
@@ -90,6 +92,7 @@ class LignePanier(models.Model):
     def __str__(self):
         return f"{self.produit.nom} - quantité : {self.quantite}"
 
+
     def clean(self):
         super().clean()
 
@@ -104,22 +107,13 @@ class LignePanier(models.Model):
                     "Le produit doit appartenir au dépôt du client."
                 )
 
-        if self.produit_id and self.quantite is not None:
-            minimum = self.produit.quantite_minimale
-            pas = self.produit.pas_quantite
-
-            if self.quantite < minimum:
+        if self.quantite is not None:
+            try:
+                valider_quantite_client(self.quantite)
+            except ValidationError as erreur:
                 erreurs["quantite"] = (
-                    f"La quantité minimale est de {minimum}."
+                    erreur.message_dict["quantite"]
                 )
-            elif pas > 0:
-                difference = self.quantite - minimum
-
-                if difference % pas != 0:
-                    erreurs["quantite"] = (
-                        f"La quantité doit partir de {minimum} "
-                        f"et augmenter par pas de {pas}."
-                    )
 
         if erreurs:
             raise ValidationError(erreurs)

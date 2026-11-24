@@ -90,6 +90,22 @@ describe('Connexion', () => {
       .flush(reponseConnexion);
 
     await fixture.whenStable();
+    await chargerProfil();
+  }
+
+  async function chargerProfil(): Promise<void> {
+    httpTesting.expectOne('/api/comptes/profil/').flush({
+      ...reponseConnexion.utilisateur, telephone: '771234567', adresse: 'Dakar',
+      depot: { nom_depot: 'Dépôt test' },
+    });
+    await fixture.whenStable();
+    httpTesting.expectOne('/api/comptes/identite-depot/').flush({
+      id: reponseConnexion.utilisateur.id, role: 'CLIENT',
+      depot: { nom_depot: 'Dépôt test', telephone: '770000001', adresse: 'Adresse du dépôt' },
+    });
+    await fixture.whenStable();
+    httpTesting.expectOne('/api/comptes/application-android/').flush({ disponible: false });
+    await fixture.whenStable();
   }
 
   function element(): HTMLElement {
@@ -183,6 +199,7 @@ describe('Connexion', () => {
     requete.flush(reponseConnexion);
 
     await fixture.whenStable();
+    await chargerProfil();
 
     expect(composant.enCours()).toBe(false);
     expect(

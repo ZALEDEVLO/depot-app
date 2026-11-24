@@ -2,13 +2,29 @@
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Dépôt — Commandes et gestion</title>
+    <title>NAFORE DIAMA BUSINESS</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#146449" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta name="theme-color" content="#145e48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/nafore-diama-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="icons/nafore-diama-180.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="preload" href="icons/nafore-diama-logo.png" as="image" />
   </head>
   <body>
-    <app-root></app-root>
+    <app-root>
+      <style>
+        html,body{margin:0;min-height:100%;background:#145e48}
+        .initialisation-app{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;box-sizing:border-box;background:#145e48;color:white;text-align:center;font-family:Arial,sans-serif}
+        .initialisation-app .identite-initiale{margin-top:-4rem}
+        .initialisation-app img{width:clamp(8rem,38vw,12.5rem);height:auto;margin-bottom:1.5rem}
+        .initialisation-app .nom{font-size:clamp(1.3rem,5.5vw,1.8rem);line-height:1.4;font-weight:700;margin:0;letter-spacing:.025em}
+        .initialisation-app .nom span{display:block;font-size:.8rem;font-weight:500;letter-spacing:.3em;margin-top:.25rem}
+        .initialisation-app .signature{color:#deeee4;font-size:.9rem;margin:1rem 0 0}
+        .initialisation-app .chargement{position:absolute;bottom:14%;font-size:.8rem;color:#deeee4}
+      </style>
+      <div class="initialisation-app" role="status" aria-label="Démarrage de NAFORE DIAMA BUSINESS"><div class="identite-initiale"><img src="icons/nafore-diama-logo.png" width="200" height="200" alt="" fetchpriority="high" /><p class="nom">NAFORE DIAMA<span>BUSINESS</span></p><p class="signature">Votre dépôt au quotidien</p></div><p class="chargement">Chargement…</p></div>
+    </app-root>
+    <noscript><style>.initialisation-app{display:none}</style><p>Activez JavaScript pour utiliser l’application NAFORE DIAMA BUSINESS.</p></noscript>
   </body>
 </html>

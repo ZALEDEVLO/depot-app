@@ -203,4 +203,57 @@ describe('Design de la gestion des catégories', () => {
     expect(bouton('Ajouter une catégorie').disabled).toBe(false);
     httpTesting.expectNone((requete) => requete.method !== 'GET');
   });
+  it('affiche la photo de la catégorie à gauche sans requête produit supplémentaire', async () => {
+    lecturePage().flush({ count: 1, next: null, previous: null, results: [{ ...categorie, image: '/media/produits/images/riz.jpg' }] });
+    await fixture.whenStable();
+    const carte = element().querySelector('article.categorie')!;
+    expect(carte.children[0].classList.contains('visuel-categorie')).toBe(true);
+    const image = carte.querySelector('img')!;
+    expect(image.getAttribute('src')).toBe('/media/produits/images/riz.jpg');
+    expect(image.getAttribute('alt')).toBe('Illustration de la catégorie Alimentation');
+    expect(image.getAttribute('loading')).toBe('lazy');
+    expect(carte.querySelector('.contenu-categorie h3')?.textContent).toBe('Alimentation');
+    httpTesting.expectNone(() => true);
+  });
+  it('affiche un remplacement neutre quand la catégorie n’a pas de photo', async () => {
+    await charger();
+    expect(element().querySelector('article.categorie img')).toBeNull();
+    expect(element().querySelector('.sans-photo-categorie')?.getAttribute('aria-label')).toContain('Alimentation');
+  });
+  it('remplace une photo indisponible sans réessayer la même URL en boucle', async () => {
+    lecturePage().flush({ count: 1, next: null, previous: null, results: [{ ...categorie, image: '/media/introuvable.jpg' }] });
+    await fixture.whenStable();
+    element().querySelector('article.categorie img')!.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+    expect(element().querySelector('article.categorie img')).toBeNull();
+    expect(element().querySelector('.sans-photo-categorie')).not.toBeNull();
+    expect(composant.imageCategorie({ ...categorie, image: '/media/introuvable.jpg' })).toBeNull();
+  });
+  it('utilise une image distincte pour chaque catégorie', async () => {
+    lecturePage().flush({ count: 2, next: null, previous: null, results: [
+      { ...categorie, image: '/media/riz.jpg' },
+      { ...categorie, id: 'autre', nom: 'Boissons', image: '/media/jus.jpg' },
+    ] });
+    await fixture.whenStable();
+    expect(Array.from(element().querySelectorAll('article.categorie img')).map(img => img.getAttribute('src'))).toEqual(['/media/riz.jpg', '/media/jus.jpg']);
+  });
+  it('affiche une nouvelle URL après actualisation même si l’ancienne a échoué', async () => {
+    lecturePage().flush({ count: 1, next: null, previous: null, results: [{ ...categorie, image: '/media/ancienne.jpg' }] });
+    await fixture.whenStable();
+    element().querySelector('article.categorie img')!.dispatchEvent(new Event('error'));
+    await fixture.whenStable();
+    composant.actualiser();
+    lecturePage().flush({ count: 1, next: null, previous: null, results: [{ ...categorie, image: '/media/nouvelle.jpg' }] });
+    await fixture.whenStable();
+    expect(element().querySelector('article.categorie img')?.getAttribute('src')).toBe('/media/nouvelle.jpg');
+  });
+  it('conserve les actions et la confirmation à droite de la photo', async () => {
+    await charger();
+    bouton('Désactiver').click(); await fixture.whenStable();
+    expect(element().querySelector('.contenu-categorie .confirmation')).not.toBeNull();
+    expect(element().querySelector('.visuel-categorie .confirmation')).toBeNull();
+    bouton('Annuler').click(); await fixture.whenStable();
+    expect(composant.confirmation()).toBeNull();
+  });
+
 });

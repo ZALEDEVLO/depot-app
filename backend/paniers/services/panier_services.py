@@ -11,6 +11,7 @@ from django.utils import timezone
 from catalogue.models import Produit
 from comptes.models import Client, Utilisateur, Vendeur
 from paniers.models import LignePanier, Panier
+from paniers.quantites import valider_quantite_client
 
 
 def _obtenir_client_actif(*, acteur):
@@ -65,6 +66,8 @@ def _quantite_decimal(valeur):
         raise ValidationError({
             "quantite": "La quantité doit être un nombre fini strictement positif.",
         })
+
+    valider_quantite_client(quantite)
 
     return quantite
 

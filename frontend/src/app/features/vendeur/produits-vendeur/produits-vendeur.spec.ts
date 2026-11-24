@@ -160,9 +160,10 @@ describe('ProduitsVendeur', () => {
     expect(texte).toContain('RIZ-001');
     expect(texte).toContain('Alimentation');
     expect(texte).toContain('15000.00');
-    expect(texte).toContain('10.000');
-    expect(texte).toContain('Non publié');
-    expect(texte).toContain('Non archivé');
+    expect(texte).not.toContain('10.000');
+    expect(composant.page()?.results[0].stock).toBe('10.000');
+    expect(texte).not.toContain('Non publié');
+    expect(texte).not.toContain('Non archivé');
 
     expect(
       element().querySelector(
@@ -317,9 +318,8 @@ describe('ProduitsVendeur', () => {
 
     await fixture.whenStable();
 
-    expect(element().textContent).toContain(
-      'Archivé',
-    );
+    expect(element().querySelector('.archive-badge')).toBeNull();
+    expect(composant.page()?.results[0].archive).toBe(true);
 
     composant.reinitialiser();
 

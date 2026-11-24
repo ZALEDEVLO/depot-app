@@ -44,6 +44,18 @@ export class CategoriesVendeur {
   private readonly service = inject(CategoriesVendeurService);
   private readonly destroyRef = inject(DestroyRef);
 
+  readonly imagesIndisponibles = signal<ReadonlySet<string>>(new Set<string>());
+
+  imageCategorie(categorie: CategorieVendeur): string | null {
+    const url = categorie.image;
+    return url && !this.imagesIndisponibles().has(url) ? url : null;
+  }
+
+  signalerImageIndisponible(categorie: CategorieVendeur): void {
+    const url = this.imageCategorie(categorie);
+    if (url) { this.imagesIndisponibles.update(connues => new Set([...connues, url])); }
+  }
+
   readonly page = signal<PageCategoriesVendeur | null>(null);
   readonly pageCourante = signal(1);
   readonly chargement = signal(false);

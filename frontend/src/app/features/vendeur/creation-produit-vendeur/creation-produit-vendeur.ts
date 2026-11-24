@@ -109,14 +109,6 @@ export class CreationProduitVendeurPage {
       nonNullable: true,
       validators: [Validators.required, Validators.maxLength(30)],
     }),
-    quantite_minimale: new FormControl('1.000', {
-      nonNullable: true,
-      validators: [Validators.required, decimalValide(9, 3, true)],
-    }),
-    pas_quantite: new FormControl('1.000', {
-      nonNullable: true,
-      validators: [Validators.required, decimalValide(9, 3, true)],
-    }),
     seuil_alerte_stock: new FormControl('0.000', {
       nonNullable: true,
       validators: [Validators.required, decimalValide(9, 3)],
@@ -184,8 +176,6 @@ export class CreationProduitVendeurPage {
 
     for (const nom of [
       'prix',
-      'quantite_minimale',
-      'pas_quantite',
       'seuil_alerte_stock',
       'stock_initial',
     ] as const) {
@@ -215,7 +205,11 @@ export class CreationProduitVendeurPage {
     this.envoi.set(true);
     this.formulaire.disable();
 
-    this.ecriture.creer(donnees)
+    this.ecriture.creer({
+      ...donnees,
+      quantite_minimale: '0.500',
+      pas_quantite: '1.000',
+    })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => {

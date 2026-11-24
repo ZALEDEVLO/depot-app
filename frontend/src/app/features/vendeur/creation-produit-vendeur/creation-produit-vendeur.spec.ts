@@ -105,8 +105,6 @@ describe('CreationProduitVendeurPage', () => {
       description: ' Produit test ',
       prix: '15000,00',
       unite_vente: ' sac ',
-      quantite_minimale: '1.000',
-      pas_quantite: '0,500',
       seuil_alerte_stock: '2.000',
       stock_initial: '10.000',
     });
@@ -157,37 +155,28 @@ describe('CreationProduitVendeurPage', () => {
     aucuneCreation();
   });
 
-  it('refuse les nombres négatifs, trop précis ou nuls si interdits', async () => {
+  it('refuse les prix, stocks et seuils négatifs ou trop précis', async () => {
     await chargerCategories();
-
     remplir();
-
     const prix = composant.formulaire.controls.prix;
-
     for (const valeur of ['-1', '1.001', '12345678901.00']) {
       prix.setValue(valeur);
       expect(prix.invalid).toBe(true);
     }
-
     prix.setValue('0.00');
     expect(prix.valid).toBe(true);
-
-    const minimum = composant.formulaire.controls.quantite_minimale;
-
-    for (const valeur of ['0', '0.000', '-1', '1.0001']) {
-      minimum.setValue(valeur);
-      expect(minimum.invalid).toBe(true);
+    for (const controle of [composant.formulaire.controls.stock_initial, composant.formulaire.controls.seuil_alerte_stock]) {
+      for (const valeur of ['-1', '1.0001', '1000000000']) {
+        controle.setValue(valeur);
+        expect(controle.invalid).toBe(true);
+      }
+      controle.setValue('0.000');
+      expect(controle.valid).toBe(true);
     }
-
-    minimum.setValue('0.001');
-    expect(minimum.valid).toBe(true);
-
-    composant.formulaire.controls.pas_quantite.setValue('0');
+    composant.formulaire.controls.stock_initial.setValue('-1');
     composant.enregistrer();
-
     aucuneCreation();
   });
-
   it('normalise la saisie et bloque les doubles envois', async () => {
     await chargerCategories();
 
@@ -204,8 +193,8 @@ describe('CreationProduitVendeurPage', () => {
       description: 'Produit test',
       prix: '15000.00',
       unite_vente: 'sac',
-      quantite_minimale: '1.000',
-      pas_quantite: '0.500',
+      quantite_minimale: '0.500',
+      pas_quantite: '1.000',
       seuil_alerte_stock: '2.000',
       stock_initial: '10.000',
     });

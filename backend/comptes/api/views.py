@@ -17,6 +17,10 @@ from .serializers import (
     ConnexionSerializer,
     UtilisateurConnecteSerializer,
 )
+from .throttles import (
+    ConnexionAdresseEmailThrottle,
+    ConnexionAdresseThrottle,
+)
 
 
 @method_decorator(never_cache, name="dispatch")
@@ -35,6 +39,10 @@ class CsrfAPIView(APIView):
 class ConnexionAPIView(APIView):
     authentication_classes = []
     permission_classes = [AllowAny]
+    throttle_classes = [
+        ConnexionAdresseThrottle,
+        ConnexionAdresseEmailThrottle,
+    ]
 
     def post(self, request):
         serializer = ConnexionSerializer(

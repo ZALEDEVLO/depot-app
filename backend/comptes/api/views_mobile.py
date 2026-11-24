@@ -19,12 +19,20 @@ from .serializers_mobile import (
     DeconnexionMobileSerializer,
     RenouvellementMobileSerializer,
 )
+from .throttles import (
+    ConnexionAdresseEmailThrottle,
+    ConnexionAdresseThrottle,
+)
 
 
 @method_decorator(never_cache, name="dispatch")
 class ConnexionMobileAPIView(APIView):
     authentication_classes = [JWTAuthentication]
     permission_classes = [AllowAny]
+    throttle_classes = [
+        ConnexionAdresseThrottle,
+        ConnexionAdresseEmailThrottle,
+    ]
 
     def post(self, request):
         serializer = ConnexionMobileSerializer(

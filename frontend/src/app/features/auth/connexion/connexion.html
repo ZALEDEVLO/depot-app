@@ -1,143 +1,120 @@
 <section class="carte-page-compte" aria-labelledby="titre-espace">
   @if (motifSession === 'indisponible' && !utilisateur()) {
-    <h2 id="titre-espace">Vérification de la session</h2>
-    <p role="alert">Impossible de vérifier votre session.</p>
-    <button type="button" class="bouton-connexion-submit" (click)="reessayerSession()">Réessayer</button>
+  <h2 id="titre-espace">Vérification de la session</h2>
+  <p role="alert">Impossible de vérifier votre session.</p>
+  <button
+    type="button"
+    class="bouton-connexion-submit"
+    (click)="reessayerSession()"
+  >
+    Réessayer
+  </button>
   } @else {
-    @if (motifSession === 'absente' && !utilisateur()) {
-      <p role="status">Votre session n’est plus disponible. Reconnectez-vous pour continuer.</p>
-    }
+  @if (motifSession === 'absente' && !utilisateur()) {
+  <p role="status">
+    Votre session n’est plus disponible. Reconnectez-vous pour continuer.
+  </p>
+  }
+
   @if (information()) {
-    <p class="message succes" role="status">{{ information() }}</p>
+  <p class="message succes" role="status">{{ information() }}</p>
   }
 
   @if (erreur()) {
-    <p class="message erreur" role="alert">{{ erreur() }}</p>
+  <p class="message erreur" role="alert">{{ erreur() }}</p>
   }
 
   @if (utilisateur(); as compte) {
-    <!-- Vue Mon compte correspondant a compte.png -->
-    <div class="vue-mon-compte">
-      <h2 id="titre-espace" class="titre-section-compte">Vos informations personnelles</h2>
-      <p class="visuellement-masque">Vous êtes connecté à votre compte.</p>
-
-      <div class="carte carte-profil">
-        <div class="avatar-profil-cercle" aria-hidden="true">
-          <svg viewBox="0 0 24 24" class="icone-avatar"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12Zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8Z"/></svg>
-        </div>
-        <div class="infos-utilisateur">
-          <h3 class="nom-utilisateur">{{ compte.nom }}</h3>
-          <span class="badge-role">{{ compte.role === 'CLIENT' ? 'Client' : compte.role }}<span class="visuellement-masque"> {{ compte.role }}</span></span>
-        </div>
-      </div>
-
-      <h3 class="titre-section-compte">Coordonnées</h3>
-
-      <dl class="identite liste-coordonnees">
-        <div class="champ-coordonnee">
-          <dt>E-mail</dt>
-          <dd>{{ compte.email }}</dd>
-        </div>
-        <div class="champ-coordonnee">
-          <dt>Téléphone</dt>
-          <dd>Non renseigné</dd>
-        </div>
-        <div class="champ-coordonnee">
-          <dt>Adresse</dt>
-          <dd>Non renseigné</dd>
-        </div>
-        <div class="champ-coordonnee visuellement-masque">
-          <dt>Nom</dt>
-          <dd>{{ compte.nom }}</dd>
-          <dt>Rôle</dt>
-          <dd>{{ compte.role }}</dd>
-        </div>
-      </dl>
-
-      <div class="separateur-compte"></div>
-
-      <p class="texte-demo-italic">Informations de démonstration</p>
-
-      <button
-        type="button"
-        class="bouton-deconnexion-compte"
-        [disabled]="enCours()"
-        (click)="deconnecter()"
-      >
-        Se déconnecter
-      </button>
-    </div>
+  <app-fiche-compte (deconnexion)="deconnecter()" (motDePasseChange)="apresChangementMotDePasse($event)" />
   } @else {
-    <div class="vue-connexion">
-      <h2 id="titre-espace" class="titre-connexion">Connexion</h2>
-      <p class="introduction">Connectez-vous pour accéder à votre dépôt.</p>
+  <div class="vue-connexion">
+    <h2 id="titre-espace" class="titre-connexion">Connexion</h2>
 
-      <form [formGroup]="formulaire" (ngSubmit)="connecter()" [attr.aria-busy]="enCours()" novalidate>
-        <fieldset [disabled]="enCours()">
-          <legend class="visuellement-masque">Identifiants de connexion</legend>
+    <p class="introduction">
+      Connectez-vous pour accéder à votre dépôt.
+    </p>
 
-          <div class="champ">
-            <label for="email">Adresse e-mail</label>
-            <input
-              id="email"
-              type="email"
-              formControlName="email"
-              placeholder="votre.email@exemple.com"
-              autocomplete="username"
-              inputmode="email"
-              autocapitalize="none"
-              spellcheck="false"
-              required
-              aria-describedby="email-erreur"
-              [attr.aria-invalid]="formulaire.controls.email.touched && formulaire.controls.email.invalid"
-            />
-            <div id="email-erreur" class="erreur-champ">
-              @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
-                @if (formulaire.controls.email.hasError('required')) {
-                  <span>L’adresse e-mail est obligatoire.</span>
-                } @else {
-                  <span>Saisissez une adresse e-mail valide.</span>
-                }
-              }
-            </div>
-          </div>
+    <form
+      [formGroup]="formulaire"
+      (ngSubmit)="connecter()"
+      [attr.aria-busy]="enCours()"
+      novalidate
+    >
+      <fieldset [disabled]="enCours()">
+        <legend class="visuellement-masque">
+          Identifiants de connexion
+        </legend>
 
-          <div class="champ">
-            <label for="mot-de-passe">Mot de passe</label>
-            <input
-              id="mot-de-passe"
-              type="password"
-              formControlName="mot_de_passe"
-              placeholder="••••••••"
-              autocomplete="current-password"
-              maxlength="1024"
-              required
-              aria-describedby="mot-de-passe-erreur"
-              [attr.aria-invalid]="formulaire.controls.mot_de_passe.touched && formulaire.controls.mot_de_passe.invalid"
-            />
-            <div id="mot-de-passe-erreur" class="erreur-champ">
-              @if (formulaire.controls.mot_de_passe.touched && formulaire.controls.mot_de_passe.invalid) {
-                @if (formulaire.controls.mot_de_passe.hasError('required')) {
-                  <span>Le mot de passe est obligatoire.</span>
-                } @else {
-                  <span>Le mot de passe est trop long.</span>
-                }
-              }
-            </div>
-          </div>
+        <div class="champ">
+          <label for="email">Adresse e-mail</label>
+          <input
+            id="email"
+            type="email"
+            formControlName="email"
+            placeholder="Votre adresse e-mail"
+            autocomplete="username"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            required
+            aria-describedby="email-erreur"
+            [attr.aria-invalid]="formulaire.controls.email.touched && formulaire.controls.email.invalid"
+          />
 
-          <button type="submit" class="bouton-connexion-submit" [disabled]="enCours()">
-            @if (enCours()) {
-              Connexion en cours…
+          <div id="email-erreur" class="erreur-champ">
+            @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+            @if (formulaire.controls.email.hasError('required')) {
+            <span>L’adresse e-mail est obligatoire.</span>
             } @else {
-              Se connecter
+            <span>Saisissez une adresse e-mail valide.</span>
             }
-          </button>
-        </fieldset>
-      </form>
+            }
+          </div>
+        </div>
 
-      <p class="precision"><a href="/creer-un-compte">Créer un compte sur invitation</a></p>
-    </div>
+        <div class="champ">
+          <label for="mot-de-passe">Mot de passe</label>
+          <input
+            id="mot-de-passe"
+            type="password"
+            formControlName="mot_de_passe"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            maxlength="1024"
+            required
+            aria-describedby="mot-de-passe-erreur"
+            [attr.aria-invalid]="formulaire.controls.mot_de_passe.touched && formulaire.controls.mot_de_passe.invalid"
+          />
+
+          <div id="mot-de-passe-erreur" class="erreur-champ">
+            @if (formulaire.controls.mot_de_passe.touched && formulaire.controls.mot_de_passe.invalid) {
+            @if (formulaire.controls.mot_de_passe.hasError('required')) {
+            <span>Le mot de passe est obligatoire.</span>
+            } @else {
+            <span>Le mot de passe est trop long.</span>
+            }
+            }
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="bouton-connexion-submit"
+          [disabled]="enCours()"
+        >
+          @if (enCours()) {
+          Connexion en cours…
+          } @else {
+          Se connecter
+          }
+        </button>
+      </fieldset>
+    </form>
+
+    <p class="precision">
+      <a href="/creer-un-compte">Créer un compte sur invitation</a>
+    </p>
+  </div>
   }
   }
 </section>

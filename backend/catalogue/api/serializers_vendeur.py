@@ -1,9 +1,15 @@
 from rest_framework import serializers
 
 from catalogue.models import Categorie
+from .images_categories_vendeur import image_representative
 
 
 class CategorieVendeurSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
+    def get_image(self, categorie):
+        return image_representative(categorie, self.context.get("request"))
+
     class Meta:
         model = Categorie
 

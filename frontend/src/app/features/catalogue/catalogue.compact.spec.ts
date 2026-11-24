@@ -161,12 +161,12 @@ describe('Cartes catalogue compactes conformes au contenu validé', () => {
     expect(cartes[1].querySelector('h3')?.textContent).toBe('Coca-Cola');
   });
 
-  it('ajoute un minimum fractionnaire exact sans champ de quantité', async () => {
+  it('ajoute une unité même si le catalogue indique un minimum fractionnaire', async () => {
     await charger([{ ...produit, quantite_minimale:'0.125', pas_quantite:'0.025', unite_vente:'kg' }]);
     expect(element().querySelector('article input')).toBeNull();
     ajouter().click();
     const requete=httpTesting.expectOne('/api/panier/lignes/');
-    expect(requete.request.body).toEqual({ produit_id:produit.id, quantite:'0.125' });
+    expect(requete.request.body).toEqual({ produit_id:produit.id, quantite:'1' });
     requete.flush(reponsePanier()); await fixture.whenStable();
   });
 
@@ -184,12 +184,12 @@ describe('Cartes catalogue compactes conformes au contenu validé', () => {
     httpTesting.expectNone('/api/panier/lignes/');
   });
 
-  it('réutilise le minimum à chaque clic explicite sans multiplier automatiquement la quantité', async () => {
+  it('ajoute une unité à chaque clic explicite sans répétition automatique', async () => {
     await charger([{ ...produit, quantite_minimale:'3.000' }]);
     for (let i=0;i<2;i++) {
       ajouter().click();
       const requete=httpTesting.expectOne('/api/panier/lignes/');
-      expect(requete.request.body).toEqual({ produit_id:produit.id, quantite:'3.000' });
+      expect(requete.request.body).toEqual({ produit_id:produit.id, quantite:'1' });
       requete.flush(reponsePanier()); await fixture.whenStable();
       httpTesting.expectNone('/api/panier/lignes/');
     }
@@ -200,7 +200,7 @@ describe('Cartes catalogue compactes conformes au contenu validé', () => {
     await charger([produit,autre]);
     ajouter(1).click();
     const requete=httpTesting.expectOne('/api/panier/lignes/');
-    expect(requete.request.body).toEqual({ produit_id:autre.id, quantite:'2.000' });
+    expect(requete.request.body).toEqual({ produit_id:autre.id, quantite:'1' });
     requete.flush(reponsePanier()); await fixture.whenStable();
     expect(element().querySelectorAll('article')[0].querySelector('[role="status"]')).toBeNull();
     expect(element().querySelectorAll('article')[1].querySelector('[role="status"]')).not.toBeNull();
@@ -216,10 +216,15 @@ describe('Cartes catalogue compactes conformes au contenu validé', () => {
     httpTesting.expectNone('/api/panier/lignes/');
   });
 
-  it('ne force pas une quantité de un si le minimum renvoyé est invalide', async () => {
-    await charger([{ ...produit, quantite_minimale:'0.000' }]);
-    ajouter().click(); await fixture.whenStable();
-    expect(element().querySelector('article [role="alert"]')?.textContent).toContain('Saisissez une quantité positive');
+  it('utilise la règle client même si un ancien minimum vaut zéro', async () => {
+    await charger([{ ...produit, quantite_minimale: '0.000' }]);
+    ajouter().click();
+    const requete = httpTesting.expectOne('/api/panier/lignes/');
+    expect(requete.request.method).toBe('POST');
+    expect(requete.request.body).toEqual({ produit_id: produit.id, quantite: '1' });
+    requete.flush(reponsePanier());
+    await fixture.whenStable();
+    expect(element().querySelector('article [role="alert"]')).toBeNull();
     httpTesting.expectNone('/api/panier/lignes/');
   });
 });

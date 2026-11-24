@@ -1,3 +1,4 @@
+import { accueilGuard, vendeurGuard } from './core/auth/accueil-vendeur.guard';
 import { compteSessionWebGuard } from './core/auth/compte-session-web.guard';
 import { Routes } from '@angular/router';
 import { sessionWebGuard } from './core/auth/session-web.guard';
@@ -6,7 +7,8 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    redirectTo: 'connexion',
+    canActivate: [compteSessionWebGuard, accueilGuard],
+    loadComponent: () => import('./features/auth/connexion/connexion').then(m => m.Connexion),
   },
   {
     path: 'connexion',
@@ -16,6 +18,11 @@ export const routes: Routes = [
       import('./features/auth/connexion/connexion').then(
         (module) => module.Connexion,
       ),
+  },
+  {
+    path: 'vendeur/tableau-de-bord',
+    canActivate: [sessionWebGuard, vendeurGuard],
+    loadComponent: () => import('./features/vendeur/tableau-bord-vendeur/tableau-bord-vendeur').then(m => m.TableauBordVendeurPage),
   },
   {
     path: 'catalogue',

@@ -1,3 +1,5 @@
+import { IdentiteClientService } from './core/auth/identite-client.service';
+import { IdentiteDepotService, lignesEntreprise } from './core/auth/identite-depot.service';
 import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
@@ -13,8 +15,10 @@ describe('Structure mobile client - lot catalogue', () => {
   let fixture: ComponentFixture<App>;
   let app: App;
   const utilisateur = signal<UtilisateurConnecte | null>(null);
+  const nomEntreprise = signal('NAFORE DIAMA BUSINESS');
   const deconnecter = vi.fn<() => Observable<{ detail: string }>>(() => {
     utilisateur.set(null);
+    nomEntreprise.set('NAFORE DIAMA BUSINESS');
     return of({ detail: 'Déconnexion réussie.' });
   });
   const vendeur: UtilisateurConnecte = { id: 'vendeur', nom: 'Mamadou Test', email: 'vendeur@example.com', role: 'VENDEUR' };
@@ -34,6 +38,11 @@ describe('Structure mobile client - lot catalogue', () => {
         { path: 'vendeur/produits', component: PageTest },
         { path: 'vendeur/produits/nouveau', component: PageTest },
       ]),
+      { provide: IdentiteClientService, useValue: { nom: () => 'NAFORE DIAMA BUSINESS', lignes: () => ['NAFORE DIAMA', 'BUSINESS'], erreur: () => false, charger: vi.fn() } },
+      { provide: IdentiteDepotService, useValue: {
+        nom: nomEntreprise.asReadonly(), lignes: () => lignesEntreprise(nomEntreprise()),
+        erreur: () => false, charger: vi.fn(),
+      } },
       { provide: AuthService, useValue: {
         utilisateur: utilisateur.asReadonly(), estConnecte: () => utilisateur() !== null, deconnecter,
       } },
@@ -61,7 +70,7 @@ describe('Structure mobile client - lot catalogue', () => {
   it('ne donne pas la structure mobile client au vendeur ou à une session anonyme', async () => {
     utilisateur.set(vendeur); await fixture.whenStable();
     expect(element().querySelector('.shell-client')).toBeNull();
-    expect(element().querySelectorAll('.navigation-vendeur a')).toHaveLength(4);
+    expect(element().querySelectorAll('.navigation-vendeur a')).toHaveLength(5);
     expect(element().querySelector('.client-bottom')).toBeNull();
     utilisateur.set(null); await fixture.whenStable();
     expect(element().querySelector('.client-bottom')).toBeNull();

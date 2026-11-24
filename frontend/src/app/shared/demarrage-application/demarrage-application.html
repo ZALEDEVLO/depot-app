@@ -1,0 +1,4 @@
+<div class="demarrage" role="status" aria-live="polite" aria-label="Démarrage de NAFORE DIAMA BUSINESS">
+  <div class="marque-demarrage"><img src="icons/nafore-diama-logo.png" alt="" width="200" height="200" fetchpriority="high" /><p class="nom">NAFORE DIAMA<span>BUSINESS</span></p><p class="signature">Votre dépôt au quotidien</p></div>
+  <div class="attente"><span class="indicateur" aria-hidden="true"></span><p>{{ attenteLongue() ? 'La connexion prend plus de temps que prévu.' : 'Chargement…' }}</p>@if (attenteLongue()) { <button type="button" (click)="reessayer()">Réessayer</button> }</div>
+</div>

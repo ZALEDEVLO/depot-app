@@ -210,12 +210,12 @@ describe('Design mobile du catalogue', () => {
     expect(element().querySelector('app-ajout-panier button')?.textContent).toContain('Indisponible');
     httpTesting.expectNone((r) => r.method !== 'GET');
   });
-  it('ajoute depuis le bouton compact avec le produit et son minimum réel', async () => {
+  it('ajoute depuis le bouton compact avec le produit et une unité par défaut', async () => {
     await charger();
     element().querySelector<HTMLButtonElement>('app-ajout-panier button')!.click();
     const requete = httpTesting.expectOne('/api/panier/lignes/');
     expect(requete.request.method).toBe('POST');
-    expect(requete.request.body).toEqual({ produit_id: produit.id, quantite: '1.000' });
+    expect(requete.request.body).toEqual({ produit_id: produit.id, quantite: '1' });
     requete.flush({ panier_id: 'panier', nombre_lignes: 1, articles: [], total: '15000.00', peut_commander: true });
     await fixture.whenStable();
     expect(element().querySelector('app-ajout-panier [role="status"]')?.textContent).toContain('Total du panier : 15000.00');

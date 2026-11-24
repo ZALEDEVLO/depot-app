@@ -107,8 +107,6 @@ describe('Design de la création du produit', () => {
       description: ' Produit test ',
       prix: '15000,00',
       unite_vente: ' sac ',
-      quantite_minimale: '1.000',
-      pas_quantite: '0,500',
       seuil_alerte_stock: '2.000',
       stock_initial: '10.000',
     });
@@ -128,13 +126,13 @@ describe('Design de la création du produit', () => {
     );
   }
 
-  it('répartit les dix contrôles réels sans doublon entre les trois blocs', async () => {
+  it('répartit les huit contrôles réels sans doublon entre les trois blocs', async () => {
     await chargerCategories();
     const controles = fixture.debugElement.queryAll(By.directive(FormControlName));
-    expect(controles).toHaveLength(10);
+    expect(controles).toHaveLength(8);
     const groupes: Record<string, string[]> = {
       identite: ['categorie_id', 'reference', 'nom', 'description', 'unite_vente'],
-      vente: ['prix', 'quantite_minimale', 'pas_quantite', 'seuil_alerte_stock'],
+      vente: ['prix', 'seuil_alerte_stock'],
       stock: ['stock_initial'],
     };
     for (const [groupe, cles] of Object.entries(groupes)) {
@@ -152,7 +150,10 @@ describe('Design de la création du produit', () => {
   it('préserve les valeurs par défaut et les aides associées aux champs', async () => {
     await chargerCategories();
     expect((element().querySelector('#creation-unite') as HTMLInputElement).value).toBe('piece');
-    expect((element().querySelector('#creation-minimum') as HTMLInputElement).value).toBe('1.000');
+    expect(element().querySelector('#creation-minimum')).toBeNull();
+    expect(element().querySelector('#creation-pas')).toBeNull();
+    expect(element().querySelector('.regle-quantites')?.textContent).toContain('0,5, puis 1, 2, 3');
+    expect(element().querySelector('.regle-quantites')?.textContent).toContain('Quantité proposée par défaut : 1.');
     expect((element().querySelector('#creation-stock') as HTMLInputElement).value).toBe('0.000');
     const controles = element().querySelectorAll('input, select, textarea');
     for (const controle of controles) {

@@ -70,7 +70,7 @@ export class AjoutPanier implements OnChanges {
       this.requeteAjout?.unsubscribe();
 
       this.formulaire.reset({
-        quantite: this.produit.quantite_minimale,
+        quantite: '1',
       });
 
       this.erreur.set('');
@@ -98,17 +98,17 @@ export class AjoutPanier implements OnChanges {
     }
 
     const valeur = this.compact
-      ? this.produit.quantite_minimale
+      ? '1'
       : this.formulaire.controls.quantite.value;
     const quantite = valeur.trim().replace(',', '.');
 
     const formatValide =
       /^\d{1,9}(?:\.\d{1,3})?$/.test(quantite);
 
-    if (!formatValide || Number(quantite) <= 0) {
+    if (!formatValide || !(Number(quantite) === 0.5 || (Number.isInteger(Number(quantite)) && Number(quantite) >= 1))) {
       this.erreur.set(
-        'Saisissez une quantité positive avec au maximum ' +
-        'trois chiffres après la virgule.',
+        'Quantités autorisées : 0,5 ou un nombre entier ' +
+        'à partir de 1 (1, 2, 3…).',
       );
       return;
     }

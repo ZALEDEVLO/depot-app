@@ -157,7 +157,7 @@ describe('Design de la modification du produit', () => {
     expect(identite).not.toBeNull();
     expect(vente).not.toBeNull();
     const controles = fixture.debugElement.queryAll(By.directive(FormControlName));
-    expect(controles).toHaveLength(9);
+    expect(controles).toHaveLength(7);
     const verifierBloc = (cles: string[], bloc: Element | null): void => {
       for (const cle of cles) {
         const correspondances = controles.filter((controle) =>
@@ -168,7 +168,10 @@ describe('Design de la modification du produit', () => {
       }
     };
     verifierBloc(['categorie_id', 'reference', 'nom', 'description', 'unite_vente'], identite);
-    verifierBloc(['prix', 'quantite_minimale', 'pas_quantite', 'seuil_alerte_stock'], vente);
+    verifierBloc(['prix', 'seuil_alerte_stock'], vente);
+    expect(element().querySelector('[formControlName="quantite_minimale"]')).toBeNull();
+    expect(element().querySelector('[formControlName="pas_quantite"]')).toBeNull();
+    expect(element().querySelector('.regle-quantites')?.textContent).toContain('0,5, puis 1, 2, 3');
     aucuneModification();
   });
 

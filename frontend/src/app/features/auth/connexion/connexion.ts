@@ -1,3 +1,5 @@
+import { destinationApresConnexion } from '../../../core/auth/accueil-vendeur.guard';
+import { FicheCompte } from '../fiche-compte/fiche-compte';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -19,7 +21,7 @@ import { AuthService } from '../../../core/auth/auth.service';
 
 @Component({
   selector: 'app-connexion',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, FicheCompte],
   templateUrl: './connexion.html',
   styleUrl: './connexion.scss',
 })
@@ -43,7 +45,7 @@ export class Connexion {
       !this.router ||
       (
         cible !== '/connexion' &&
-        !/^\/(catalogue|panier|commandes|vendeur\/(produits|commandes|clients|categories))(?=[/?#]|$)/.test(cible)
+        !/^\/(catalogue|panier|commandes|vendeur\/(tableau-de-bord|produits|commandes|clients|categories))(?=[/?#]|$)/.test(cible)
       )
     ) {
       return;
@@ -74,6 +76,12 @@ export class Connexion {
       ],
     ],
   });
+
+  apresChangementMotDePasse(message: string): void {
+    this.formulaire.controls.mot_de_passe.reset('');
+    this.erreur.set('');
+    this.information.set(message);
+  }
 
   connecter(): void {
     if (this.enCours()) {
@@ -111,7 +119,8 @@ export class Connexion {
         next: () => {
           this.formulaire.controls.mot_de_passe.reset('');
           this.information.set('Connexion réussie.');
-          this.reessayerSession();
+          const cible = destinationApresConnexion(this.auth.utilisateur()?.role, this.route?.snapshot.queryParamMap.get('retour') ?? null);
+          if (cible && this.router) { void this.router.navigateByUrl(cible, { replaceUrl: true }); }
         },
         error: (erreur: unknown) => {
           this.erreur.set(

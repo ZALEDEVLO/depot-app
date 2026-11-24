@@ -1,3 +1,4 @@
+import { ECRITURE_COMPTE } from './compte-requete.context';
 import { DOCUMENT } from '@angular/common';
 import {
   HttpErrorResponse,
@@ -104,6 +105,10 @@ export const authInterceptor: HttpInterceptorFn = (
       Authorization: `Bearer ${access}`,
     },
   });
+
+  if (requete.context.get(ECRITURE_COMPTE)) {
+    return next(authentifiee);
+  }
 
   return next(authentifiee).pipe(
     catchError((erreur: unknown) => {

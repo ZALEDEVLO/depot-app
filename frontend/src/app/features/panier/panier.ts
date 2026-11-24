@@ -142,12 +142,12 @@ export class Panier {
 
     if (
       !/^\d{1,9}(?:\.\d{1,3})?$/.test(quantite) ||
-      Number(quantite) <= 0
+      !(Number(quantite) === 0.5 || (Number.isInteger(Number(quantite)) && Number(quantite) >= 1))
     ) {
       this.information.set('');
       this.erreur.set(
-        'Saisissez une quantité positive avec au maximum ' +
-        'trois chiffres après la virgule.',
+        'Quantités autorisées : 0,5 ou un nombre entier ' +
+        'à partir de 1 (1, 2, 3…).',
       );
       return;
     }

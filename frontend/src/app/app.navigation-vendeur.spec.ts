@@ -1,3 +1,5 @@
+import { IdentiteClientService } from './core/auth/identite-client.service';
+import { IdentiteDepotService, lignesEntreprise } from './core/auth/identite-depot.service';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
@@ -8,23 +10,30 @@ import { AuthService } from './core/auth/auth.service';
 
 describe('Navigation vendeur', () => {
   const utilisateur = signal<UtilisateurConnecte | null>(null);
+  const nomEntreprise = signal('NAFORE DIAMA BUSINESS');
 
   const liensVendeur = [
     '/vendeur/commandes',
     '/vendeur/clients',
     '/vendeur/produits',
-    '/vendeur/produits/nouveau',
+    '/vendeur/tableau-de-bord',
     '/vendeur/categories',
   ];
 
   beforeEach(async () => {
     utilisateur.set(null);
+    nomEntreprise.set('NAFORE DIAMA BUSINESS');
 
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
         provideRouter([]),
-        {
+        { provide: IdentiteClientService, useValue: { nom: () => 'NAFORE DIAMA BUSINESS', lignes: () => ['NAFORE DIAMA', 'BUSINESS'], erreur: () => false, charger: vi.fn() } },
+      { provide: IdentiteDepotService, useValue: {
+        nom: nomEntreprise.asReadonly(), lignes: () => lignesEntreprise(nomEntreprise()),
+        erreur: () => false, charger: vi.fn(),
+      } },
+      {
           provide: AuthService,
           useValue: {
             utilisateur: utilisateur.asReadonly(),
@@ -96,8 +105,7 @@ describe('Navigation vendeur', () => {
       element.querySelector('a[href="/panier"]'),
     ).toBeNull();
 
-    expect(element.textContent).toContain(
-      'Espace vendeur — gestion du dépôt',
-    );
+    expect(element.textContent).not.toContain('Espace vendeur — gestion du dépôt');
+    expect(element.querySelector('.marque-entreprise')?.textContent).toContain('NAFORE DIAMA');
   });
 });

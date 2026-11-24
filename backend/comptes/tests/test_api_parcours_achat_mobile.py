@@ -74,6 +74,33 @@ class ParcoursAchatMobileAPITests(APITestCase):
         )
 
     def setUp(self):
+        from uuid import uuid4
+        from unittest.mock import patch
+        from django.core.cache.backends.locmem import LocMemCache
+        from comptes.api.throttles import (
+            ConnexionAdresseThrottle,
+            ConnexionAdresseEmailThrottle,
+        )
+
+        cache_limitation = LocMemCache(
+            f"tests-connexion-{uuid4().hex}",
+            {},
+        )
+
+        for classe_limitation in (
+            ConnexionAdresseThrottle,
+            ConnexionAdresseEmailThrottle,
+        ):
+            remplacement_cache = patch.object(
+                classe_limitation,
+                "cache",
+                cache_limitation,
+            )
+            remplacement_cache.start()
+            self.addCleanup(remplacement_cache.stop)
+
+        self.addCleanup(cache_limitation.clear)
+
         self.url_panier = reverse(
             "paniers_api:mon-panier",
         )
@@ -524,3 +551,75 @@ class ParcoursAchatMobileAPITests(APITestCase):
             Decimal("0"),
         )
         self.assertEqual(self.produit.stock, Decimal("10"))
+
+    def test_commande_demi_unite_et_decompte_stock(self):
+        ajout = self.ajouter_valide(quantite="0.5")
+
+        self.assertEqual(
+            ajout.data["articles"][0]["quantite"],
+            "0.500",
+        )
+        self.assertEqual(
+            ajout.data["total"],
+            "7500.00",
+        )
+        self.assertTrue(ajout.data["peut_commander"])
+
+        self.produit.refresh_from_db()
+        self.assertEqual(
+            self.produit.stock,
+            Decimal("10"),
+        )
+
+        creation = self.commander_valide()
+        commande_id = creation.data["id"]
+
+        self.assertEqual(
+            creation.data["articles"][0]["quantite"],
+            "0.500",
+        )
+        self.assertEqual(
+            creation.data["total"],
+            "7500.00",
+        )
+        self.assertEqual(
+            creation.data["statut"],
+            "EN_ATTENTE",
+        )
+        self.assertEqual(
+            LignePanier.objects.count(),
+            0,
+        )
+
+        self.produit.refresh_from_db()
+        self.assertEqual(
+            self.produit.stock,
+            Decimal("10"),
+        )
+
+        confirmer_commande(
+            acteur=self.compte_vendeur,
+            commande_id=commande_id,
+        )
+
+        commande = Commande.objects.get(
+            pk=commande_id,
+        )
+        self.produit.refresh_from_db()
+
+        self.assertEqual(
+            commande.statut,
+            Commande.Statut.CONFIRMEE,
+        )
+        self.assertEqual(
+            self.produit.stock,
+            Decimal("9.500"),
+        )
+        self.assertEqual(
+            commande.total,
+            Decimal("7500.00"),
+        )
+        self.assertEqual(
+            commande.articles.get().quantite,
+            Decimal("0.500"),
+        )

@@ -51,15 +51,15 @@
     } @else if (erreur()) {
       <div class="etat erreur" role="alert"><p>{{ erreur() }}</p><button type="button" (click)="actualiser()">Réessayer</button></div>
     } @else if (page(); as resultat) {
-      <div class="entete-liste"><div><h3>Liste des produits</h3><p class="aide">Photos, disponibilité et publication</p></div>
+      <div class="entete-liste"><div><h3>Liste des produits</h3><p class="aide">Photos, catégories et prix des produits</p></div>
         <p class="compteur" role="status">{{ resultat.count }} produit(s) pour ces filtres</p>
       </div>
       @if (resultat.results.length > 0) {
-        <div class="table-conteneur" tabindex="0" role="region" aria-label="Liste des produits, défilement horizontal si nécessaire">
+        <div class="table-conteneur" tabindex="0" role="region" aria-label="Liste des produits">
           <table>
             <caption class="discret">Produits de la page {{ pageCourante() }} correspondant aux filtres appliqués</caption>
-            <thead><tr><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col" class="nombre">Prix</th>
-              <th scope="col" class="nombre">Stock</th><th scope="col">Publication</th><th scope="col">Archivage</th><th scope="col">Action</th></tr></thead>
+            <colgroup><col class="col-produit" /><col class="col-categorie" /><col class="col-prix" /><col class="col-action" /></colgroup>
+            <thead><tr><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col" class="nombre">Prix</th><th scope="col">Action</th></tr></thead>
             <tbody>
               @for (produit of resultat.results; track produit.id) {
                 <tr [class.archive]="produit.archive">
@@ -76,9 +76,6 @@
                   </div></th>
                   <td>{{ produit.categorie_nom }}</td>
                   <td class="nombre prix">{{ produit.prix }}</td>
-                  <td class="nombre"><span class="stock">{{ produit.stock }}</span><span class="unite">{{ produit.unite_vente }}</span></td>
-                  <td><span class="badge" [class.publie]="produit.publie">{{ produit.publie ? 'Publié' : 'Non publié' }}</span></td>
-                  <td><span class="badge" [class.archive-badge]="produit.archive">{{ produit.archive ? 'Archivé' : 'Non archivé' }}</span></td>
                   <td><a class="voir" [routerLink]="['/vendeur/produits', produit.id]" [attr.aria-label]="'Voir la fiche produit de ' + produit.nom">Voir</a></td>
                 </tr>
               }

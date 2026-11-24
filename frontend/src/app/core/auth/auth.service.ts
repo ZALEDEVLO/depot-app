@@ -78,6 +78,23 @@ export class AuthService {
       this.etatSession() !== null,
   );
 
+  utiliseSessionWeb(): boolean {
+    return this.etatSession()?.type === 'web';
+  }
+
+  actualiserIdentite(utilisateur: UtilisateurConnecte, version: number): void {
+    this.verifierVersion(version);
+    if (this.etatUtilisateur()?.id !== utilisateur.id) {
+      throw new Error('Le profil reçu ne correspond pas au compte connecté.');
+    }
+    this.etatUtilisateur.set(utilisateur);
+  }
+
+  fermerSessionLocale(version: number): void {
+    this.verifierVersion(version);
+    this.effacerEtatLocal();
+  }
+
   obtenirJetonAcces(): string | null {
     return this.etatSession()?.access ?? null;
   }

@@ -183,6 +183,10 @@ describe('Panier', () => {
       '-1',
       'abc',
       '1.0001',
+      '0.25',
+      '0.75',
+      '1.5',
+      '2.5',
     ]) {
       composant.controleQuantite(ligneId).setValue(
         quantite,
@@ -191,7 +195,7 @@ describe('Panier', () => {
       composant.modifier(ligneId);
 
       expect(composant.erreur()).toContain(
-        'Saisissez une quantité positive',
+        'Quantités autorisées : 0,5',
       );
     }
 

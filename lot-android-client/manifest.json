@@ -1,0 +1,240 @@
+{
+  "version": "2026-11-24-android-client-1",
+  "fichiers": [
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/fiche-compte.ts",
+      "sha_avant": "8521300fb437ba75c81673e06b09c43decde91215116b72d2c8846f3af6146a7",
+      "taille_avant": -1,
+      "sha_apres": "dd746fa2077c929e98847f6298ed4ae9dde3b9fe7184dd546bf1a651fdcedcae"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/fiche-compte.html",
+      "sha_avant": "f403ac07afb958ba2c4ae3a1c4fb285cf1987a6faca767601cb8e183b90a8a32",
+      "taille_avant": -1,
+      "sha_apres": "fffcea9cc6b8f95ca7f87a88a15329624c83ff6817b4e820caeb5c908d8d79a3"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/fiche-compte.scss",
+      "sha_avant": "90e452332e4bac2bc5246e9ee09be527e142c8bf3410aaa1d0b21f749b10d345",
+      "taille_avant": -1,
+      "sha_apres": "18de172bd4a60b272649f4fe509bbac9fd5e57cf91462b07a8e7453a3df0261e"
+    },
+    {
+      "chemin": "frontend/src/app/core/auth/application-android.service.ts",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "11c8e7e0cf3b4026d86cc2c8f8ed42ff89362a1079dfe84aebd0dfa4d8bca0af"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/application-mobile/application-mobile.ts",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "0f0375c0911e4c5805483b6284d095891e27d37b6656cde78db6b9fd02ac8daf"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/application-mobile/application-mobile.html",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "823a5cd985b8fb088cd106d853558ba3bc3eba97d0e8ce6b9210e2c6dade5626"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/application-mobile/application-mobile.scss",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "87e24c5f00b79fb0c071a9a0245ff0f4353a00521d16652c7547a40530bbcb08"
+    },
+    {
+      "chemin": "backend/comptes/api/views_application_android.py",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "3b98d8f49525c7be388e8f4ff7ec474418a6b9bef177399c1197a1d3d0b39be7"
+    },
+    {
+      "chemin": "backend/comptes/api/urls.py",
+      "sha_avant": "48bf341c9734c4a59bdefabb38519882997838cf4b115ea27bf7dfeb2deebb0f",
+      "taille_avant": -1,
+      "sha_apres": "d840f602915b0a00427b857dea4d4cf401b8dfd0bc52206186045233118c2365"
+    },
+    {
+      "chemin": "backend/comptes/tests/test_api_application_android.py",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "cb12d7cdb47c589985bf7d422379fb6be26d1a999a6906fa9b724cf81553ec19"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "sha_avant": null,
+      "taille_avant": 1869,
+      "sha_apres": "6d49899344a1296218dd03a30d326bc23fde49f0d94fb1cf3247efb77a8e4225"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png",
+      "sha_avant": null,
+      "taille_avant": 2725,
+      "sha_apres": "6d49899344a1296218dd03a30d326bc23fde49f0d94fb1cf3247efb77a8e4225"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
+      "sha_avant": null,
+      "taille_avant": 2110,
+      "sha_apres": "38c4a267d81d409b3a9390bfba70930d3ad48b4cf56daed9a82fad6b4d735be3"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "sha_avant": null,
+      "taille_avant": 2786,
+      "sha_apres": "d14c2648e4be45428961534cac06aa9dc59b785a74d5ff446c8b093e92dbd80c"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png",
+      "sha_avant": null,
+      "taille_avant": 4341,
+      "sha_apres": "d14c2648e4be45428961534cac06aa9dc59b785a74d5ff446c8b093e92dbd80c"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
+      "sha_avant": null,
+      "taille_avant": 3450,
+      "sha_apres": "0330cef8b50ccaec046ca1e0e96cc2360f82d3cde004fbe8a315140d535b35ed"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "sha_avant": null,
+      "taille_avant": 3981,
+      "sha_apres": "9127cae9448e9db9407787d235bd8845edec719e31ad75973e6bb2e6397d2e26"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png",
+      "sha_avant": null,
+      "taille_avant": 6593,
+      "sha_apres": "9127cae9448e9db9407787d235bd8845edec719e31ad75973e6bb2e6397d2e26"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
+      "sha_avant": null,
+      "taille_avant": 5036,
+      "sha_apres": "25e99b3faf83fb5e6316fb07b3c684a17700eaa2b1da940115f504f181869739"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "sha_avant": null,
+      "taille_avant": 6644,
+      "sha_apres": "f8f01bd02183aba9356c3e83367a4ab4101d69a8515c61364b344f47ad5fbdeb"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png",
+      "sha_avant": null,
+      "taille_avant": 10455,
+      "sha_apres": "f8f01bd02183aba9356c3e83367a4ab4101d69a8515c61364b344f47ad5fbdeb"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
+      "sha_avant": null,
+      "taille_avant": 9793,
+      "sha_apres": "5ec4f49c14f58aa05d0a0fa828f1b6103783365bec49a64df77c904f20b762d5"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "sha_avant": null,
+      "taille_avant": 9441,
+      "sha_apres": "391d4f71b105ff432cea38f276ca8521807d028bf5ed645dfd274653e5b1d2a1"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "sha_avant": null,
+      "taille_avant": 15916,
+      "sha_apres": "391d4f71b105ff432cea38f276ca8521807d028bf5ed645dfd274653e5b1d2a1"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
+      "sha_avant": null,
+      "taille_avant": 15529,
+      "sha_apres": "57565a050ff50ff3bac34aead85220bb8116103b8ff0c0319896637670359b49"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/drawable-nodpi/nafore_launch_icon.png",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "92ada4b60fdf1e4fee9a0bc41ad72fbf42968bf69c3c45f3a2757dd533b2aebc"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/values/nafore_identite.xml",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "0969c21991d7eed7ebbef1f334a3874cdb1195072772cdcee6d425bae3d9bf13"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/drawable/nafore_launch_background.xml",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "de1567f547f2657140e10381744987570d23acf0f6dfe772b9214484dd7a21e6"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/values/styles.xml",
+      "sha_avant": "18ebba36575e9461347ee67361b23caf095f158ee85dbefe1b83a4669ba5bd6c",
+      "taille_avant": -1,
+      "sha_apres": "e7f3b13162a4532c52bbe8a2f178d1ca2328bac8382ad3261531ebd5943a37db"
+    },
+    {
+      "chemin": "frontend/android/app/src/main/res/values/ic_launcher_background.xml",
+      "sha_avant": "cd40bafe618ff506f4088778b135cb4faa15f25e0c9b475e22d730c74b7be115",
+      "taille_avant": -1,
+      "sha_apres": "8ddaeede110ec30350dc06490dc6809cfd00bbda6eb8a8220c4a37114dade2fa"
+    },
+    {
+      "chemin": "backend/distribution/.gitignore",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "240a3e0d37d2e86b614063f5347eb02d4f99ca6c254de6b82871ff8d95532a7d"
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/application-mobile/application-mobile.spec.ts",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "3592b96e03d948bbee273743775e9154d1e2f3a1fecc6ca66ca9f4d0b248bbdc"
+    },
+    {
+      "chemin": "frontend/src/app/core/auth/application-android.service.spec.ts",
+      "sha_avant": null,
+      "taille_avant": -1,
+      "sha_apres": "f078a3cf071d1bb2259f75fee132f01ed35405b1c928e3641f26e3c2ee2f40e1"
+    }
+  ],
+  "patches": [
+    {
+      "chemin": "frontend/src/app/features/auth/fiche-compte/fiche-compte.spec.ts",
+      "remplacements": [
+        [
+          "import { HttpErrorResponse }",
+          "import { Component } from '@angular/core';\nimport { ApplicationMobile } from './application-mobile/application-mobile';\n@Component({selector: 'app-application-mobile', template: '<section class=\"application-mobile-test\"></section>'})\nclass ApplicationMobileTest {}\nimport { HttpErrorResponse }"
+        ],
+        [
+          "}).compileComponents();",
+          "}).overrideComponent(FicheCompte, { remove: { imports: [ApplicationMobile] }, add: { imports: [ApplicationMobileTest] } }).compileComponents();"
+        ],
+        [
+          "  it('\u00e9met une demande de d\u00e9connexion'",
+          "  it('respecte l\u2019ordre profil, d\u00e9p\u00f4t et application mobile dans la maquette client', () => {\n    const e = element();\n    expect(e.querySelector('#titre-profil')?.textContent).toBe('Mon profil');\n    expect(e.querySelector('.informations-depot')?.nextElementSibling?.tagName.toLowerCase()).toBe('app-application-mobile');\n    expect(e.querySelector('.actions-profil')?.textContent).toContain('Changer mon mot de passe');\n  });\n  it('\u00e9met une demande de d\u00e9connexion'"
+        ]
+      ]
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/connexion/connexion.spec.ts",
+      "remplacements": [
+        [
+          "  }\n\n  function element(): HTMLElement {",
+          "    httpTesting.expectOne('/api/comptes/application-android/').flush({ disponible: false });\n    await fixture.whenStable();\n  }\n\n  function element(): HTMLElement {"
+        ]
+      ]
+    },
+    {
+      "chemin": "frontend/src/app/features/auth/connexion/connexion.accueil-vendeur.spec.ts",
+      "remplacements": [
+        [
+          "  }\n  it('ouvre le tableau",
+          "    if (role === 'CLIENT') { http.expectOne('/api/comptes/application-android/').flush({ disponible: false }); await fixture.whenStable(); }\n  }\n  it('ouvre le tableau"
+        ]
+      ]
+    }
+  ]
+}

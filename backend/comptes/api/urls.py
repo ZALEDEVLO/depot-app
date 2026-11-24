@@ -1,3 +1,5 @@
+from .views_application_android import VersionApplicationAndroidAPIView, TelechargerApplicationAndroidAPIView
+from .views_identite_client import IdentiteDepotClientAPIView
 from django.urls import path
 
 from .views import (
@@ -21,10 +23,22 @@ from .views_session_web import (
 )
 
 
+from .views_profil import (
+    ChangerMotDePasseAPIView,
+    MonDepotAPIView,
+    MonProfilAPIView,
+)
+
 app_name = "comptes_api"
 
 
 urlpatterns = [
+    path("application-android/", VersionApplicationAndroidAPIView.as_view(), name="application-android"),
+    path("application-android/telecharger/", TelechargerApplicationAndroidAPIView.as_view(), name="application-android-telecharger"),
+    path("identite-depot/", IdentiteDepotClientAPIView.as_view(), name="identite-depot-client"),
+    path("profil/", MonProfilAPIView.as_view(), name="mon-profil"),
+    path("depot/", MonDepotAPIView.as_view(), name="mon-depot"),
+    path("mot-de-passe/changer/", ChangerMotDePasseAPIView.as_view(), name="changer-mot-de-passe"),
     # Authentification web par session
 
     path(
