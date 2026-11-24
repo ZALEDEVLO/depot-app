@@ -247,8 +247,10 @@
 /* En-tetes mobiles client : coins superieurs arrondis. */
 @media (max-width: 900px) {
   :host .barre-client {
-    border-start-start-radius: 1rem;
-    border-start-end-radius: 1rem;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+    border-end-start-radius: 1.25rem;
+    border-end-end-radius: 1.25rem;
   }
 }
 
