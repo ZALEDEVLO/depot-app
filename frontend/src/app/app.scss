@@ -289,3 +289,60 @@
 :host .barre-client .logo-identite-client { background:#145e48; }
 :host .barre-client .logo-identite-client img { display:block; width:2.75rem; height:2.75rem; object-fit:contain; }
 :host .shell-client .nom-app-desktop { max-width:22rem; overflow-wrap:anywhere; }
+
+/* Palette vendeur CreditPro : menu marine, accents orange. */
+:host .shell-vendeur .sidebar { background: var(--v-nav, #ffffff); border-right: 0; }
+:host .shell-vendeur .marque-entreprise h1 { color: #ffffff; }
+:host .shell-vendeur .sidebar .logo { background: var(--v-orange, #145e48); color: var(--v-nav, #ffffff); }
+:host .shell-vendeur .sidebar .rubrique { color: var(--v-nav-discret, #526e5f); }
+:host .shell-vendeur .sidebar .navigation-vendeur a,
+:host .shell-vendeur .sidebar .lien-compte { color: var(--v-nav-texte, #526e5f); }
+:host .shell-vendeur .sidebar .navigation-vendeur a:hover,
+:host .shell-vendeur .sidebar .lien-compte:hover { background: rgba(255, 255, 255, .08); color: #ffffff; }
+:host .shell-vendeur .sidebar .navigation-vendeur a.actif,
+:host .shell-vendeur .sidebar .navigation-vendeur a.actif:hover,
+:host .shell-vendeur .sidebar .lien-compte.actif,
+:host .shell-vendeur .sidebar .lien-compte.actif:hover { background: var(--v-primary, #145e48); color: #ffffff; }
+:host .shell-vendeur .sidebar a.ajouter-produit {
+  background: var(--v-primary, #145e48) !important;
+  color: #ffffff !important;
+  border-color: var(--v-primary, #145e48) !important;
+}
+:host .shell-vendeur .sidebar a.ajouter-produit:hover { background: var(--v-primary-dark, #0f3d2f) !important; }
+:host .shell-vendeur .topbar { border-bottom-color: var(--v-border, #e2ebe5); }
+:host .shell-vendeur .titre-page strong { color: var(--v-text, #17392d); }
+:host .shell-vendeur .topbar .avatar { background: var(--v-primary-soft, #d9ebd9); color: var(--v-primary-ink, #0f3d2f); }
+:host .shell-vendeur .lien-avatar:hover { box-shadow: 0 0 0 2px var(--v-primary, #145e48); }
+
+/* Typographie vendeur plus lisible. */
+:host .shell-vendeur .sidebar .navigation-vendeur a,
+:host .shell-vendeur .sidebar .lien-compte { font-size: 1rem; }
+:host .shell-vendeur .sidebar .rubrique { font-size: .78rem; }
+:host .shell-vendeur .marque-entreprise h1 { font-size: 1.1rem; }
+:host .shell-vendeur .sidebar a.ajouter-produit { font-size: .95rem; }
+:host .shell-vendeur .titre-page strong { font-size: 1.35rem; }
+:host .shell-vendeur .topbar .nom-compte { font-size: .95rem; }
+:host .shell-vendeur .topbar .deconnexion { font-size: .88rem; }
+@media (max-width: 760px) { :host .shell-vendeur .titre-page strong { font-size: 1.1rem; } }
+
+/* Maquettes vendeur v2 : menu, logo et barre du haut. */
+:host .shell-vendeur .sidebar { padding: 1.6rem 1rem 1.2rem; }
+:host .shell-vendeur .sidebar .marque { position: relative; flex-direction: column; gap: .7rem; text-align: center; }
+:host .shell-vendeur .sidebar .logo { width: auto; height: auto; border-radius: 0; background: transparent; }
+:host .shell-vendeur .sidebar .logo svg { display: none; }
+:host .shell-vendeur .sidebar .logo img { display: block; width: 4.6rem; height: 4.6rem; object-fit: contain; }
+:host .shell-vendeur .marque-entreprise { flex: none; }
+:host .shell-vendeur .marque-entreprise h1 { font-size: 1.2rem; font-weight: 800; line-height: 1.2; text-align: center; text-transform: uppercase; }
+:host .shell-vendeur .marque-entreprise h1 span { white-space: normal; text-overflow: clip; }
+:host .shell-vendeur .sidebar .fermeture { position: absolute; top: 0; right: 0; }
+:host .shell-vendeur .sidebar .rubrique { margin: 1.4rem .6rem .9rem; padding-top: 1.2rem; border-top: 1px solid rgba(255, 255, 255, .14); color: var(--v-teal, #0bb5c2); font-size: .85rem; font-weight: 800; }
+:host .shell-vendeur .sidebar .navigation-vendeur a,
+:host .shell-vendeur .sidebar .lien-compte { border-radius: .85rem; font-size: 1.02rem; font-weight: 600; }
+:host .shell-vendeur .sidebar .navigation-vendeur a.actif,
+:host .shell-vendeur .sidebar .lien-compte.actif { font-weight: 800; }
+:host .shell-vendeur .sidebar a.ajouter-produit { margin-top: 1.5rem; border-radius: 999px !important; font-weight: 800; }
+:host .shell-vendeur .sidebar .bas-sidebar { border-top: 1px solid rgba(255, 255, 255, .14); }
+:host .shell-vendeur .topbar { min-height: 4.6rem; background: #ffffff; }
+:host .shell-vendeur .titre-page strong { font-size: 1.65rem; font-weight: 800; letter-spacing: -.01em; }
+:host .shell-vendeur .topbar .avatar { background: #e4eefb; color: var(--v-nav, #092852); }
+@media (max-width: 760px) { :host .shell-vendeur .titre-page strong { font-size: 1.15rem; } }

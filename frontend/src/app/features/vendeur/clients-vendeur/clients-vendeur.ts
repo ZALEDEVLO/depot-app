@@ -98,6 +98,16 @@ export class ClientsVendeur {
     this.charger();
   }
 
+  initiales(nom: string): string {
+    const mots = nom.trim().split(/\s+/).filter(Boolean);
+    if (mots.length === 0) {
+      return '?';
+    }
+    const premiere = mots[0].charAt(0);
+    const seconde = mots.length > 1 ? mots[mots.length - 1].charAt(0) : mots[0].charAt(1);
+    return (premiere + seconde).toUpperCase();
+  }
+
   private charger(): void {
     if (this.chargement()) {
       return;

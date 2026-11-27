@@ -113,6 +113,13 @@ export class CommandesRecues {
     )?.libelle ?? statut;
   }
 
+  montant(valeur: string): string {
+    const [entier, decimales = ''] = valeur.split('.');
+    const groupe = entier.replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+    const utiles = decimales.replace(/0+$/, '');
+    return utiles === '' ? groupe : `${groupe},${utiles}`;
+  }
+
   private chargerPage(numero: number): void {
     if (this.chargement()) {
       return;
