@@ -1,4 +1,5 @@
 import { ApplicationMobile } from './application-mobile/application-mobile';
+import { ApplicationDesktop } from './application-desktop/application-desktop';
 import { IdentiteClientService } from '../../../core/auth/identite-client.service';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, inject, output, signal } from '@angular/core';
@@ -9,7 +10,7 @@ import { ProfilCompte, ProfilCompteService } from '../../../core/auth/profil-com
 
 @Component({
   selector: 'app-fiche-compte',
-  imports: [ReactiveFormsModule, ApplicationMobile],
+  imports: [ReactiveFormsModule, ApplicationMobile, ApplicationDesktop],
   templateUrl: './fiche-compte.html',
   styleUrl: './fiche-compte.scss',
 })

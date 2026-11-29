@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-  <item android:drawable="@color/nafore_vert" />
-  <item android:width="240dp" android:height="240dp" android:gravity="center"><bitmap android:src="@drawable/nafore_launch_icon" android:gravity="fill" /></item>
-</layer-list>

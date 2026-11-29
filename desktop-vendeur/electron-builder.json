@@ -1,0 +1,42 @@
+{
+    "appId":  "com.zaledev.nafore.vendeur.prototype",
+    "productName":  "NAFORE DIAMA",
+    "electronVersion":  "45.4.1",
+    "electronDist":  "node_modules/electron/dist",
+    "asar":  true,
+    "npmRebuild":  false,
+    "directories":  {
+                        "output":  "dist"
+                    },
+    "files":  [
+                  "src/**/*",
+                  "package.json"
+              ],
+    "win":  {
+                "target":  [
+                               {
+                                   "target":  "nsis",
+                                   "arch":  [
+                                                "x64"
+                                            ]
+                               }
+                           ],
+                "artifactName":  "NAFORE-DIAMA-${version}-${arch}-Setup.${ext}",
+                "icon":  "build/icon.png"
+            },
+    "nsis":  {
+                 "oneClick":  true,
+                 "perMachine":  false,
+                 "createDesktopShortcut":  true,
+                 "createStartMenuShortcut":  true,
+                 "shortcutName":  "NAFORE DIAMA",
+                 "runAfterFinish":  false,
+                 "deleteAppDataOnUninstall":  false
+             },
+    "extraResources":  [
+                           {
+                               "from":  "build/icon.png",
+                               "to":  "icon.png"
+                           }
+                       ]
+}

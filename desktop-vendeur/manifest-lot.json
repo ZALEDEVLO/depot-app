@@ -1,0 +1,15 @@
+{
+  "lot": "desktop-vendeur-prototype",
+  "version": "0.1.0",
+  "sha256": {
+    ".gitignore": "ff6820a6ac316dd0bd3a468fa4f859d2404216fcad14dca5356882ca4b4d2034",
+    "LIRE-MOI.md": "8076a69d8e552db4408b876c524d6ae190407b9b119bab48a11b4f57b71efa67",
+    "package.json": "9c1016d1329f6dada71baa6601341933178200105ae26122f0597ff7aa10e780",
+    "tests/security.test.cjs": "7d9b1c3d304a7f39a3ddad128013412422a79950dbc8b9a44857b9bfc6067a41",
+    "src/main.cjs": "9d3b51254d6d746f381c41e18335d586a5a888878ec8a7550db7b9c33ebd10ac",
+    "src/status.html": "32dfebc30b91ecb1ba95f7f0b3db1d9352aeb98dce3f408c11ac9ec12cb6a12d",
+    "src/security.cjs": "77370f7f19fe4eee78f411c7fb9c31f98c1970f65d07987782f864d7e47d1fa2",
+    "src/status.js": "765490f1f0aee41e83749e00b433dd5413db5546fcd7ea7ddfb018ed26665372",
+    "src/status.css": "821fd8ddccade2441eba8e807416fd5fe567b7387e6ee1df0c69d6a49872f1fc"
+  }
+}
