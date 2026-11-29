@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "NAFORE DIAMA BUSINESS",
+  "short_name": "Nafore Diama",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#145e48",
+  "theme_color": "#145e48",
+  "icons": [
+    {
+      "src": "icons/nafore-diama-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/nafore-diama-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/nafore-diama-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
