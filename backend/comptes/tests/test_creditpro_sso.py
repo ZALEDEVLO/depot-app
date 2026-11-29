@@ -14,7 +14,7 @@ from django.core.cache import cache
 from django.test import TestCase, override_settings
 
 from comptes.models import Vendeur, Utilisateur
-from .configuration import ATTENTE, PREFIXE
+from comptes.creditpro_sso.configuration import ATTENTE, PREFIXE
 
 ISSUER = "https://creditpro.example/liaison/nafore/oidc"
 CLIENT_ID = "nafore-validation-locale"
@@ -56,6 +56,8 @@ class ClientCreditProTests(TestCase):
         reglage = override_settings(
             NAFORE_CREDITPRO_SSO_ENABLED=True, NAFORE_CREDITPRO_SSO_VALIDATION=True,
             NAFORE_CREDITPRO_SSO=self.conf,
+            ALLOWED_HOSTS=["nafore.example", "testserver"],
+            ROOT_URLCONF="config.urls_creditpro_sso_validation",
         )
         reglage.enable()
         self.addCleanup(reglage.disable)
