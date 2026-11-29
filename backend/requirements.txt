@@ -8,3 +8,4 @@ PyJWT==2.15.1
 sqlparse==0.6.1
 tzdata==2026.6
 python-dotenv
+-r requirements-creditpro-sso.txt

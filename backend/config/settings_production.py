@@ -46,3 +46,43 @@ CORS_ALLOWED_ORIGINS = ["https://localhost"]
 CORS_URLS_REGEX = r"^/api/.*$"
 CORS_ALLOW_ALL_ORIGINS = False
 CORS_ALLOW_CREDENTIALS = True
+
+
+# ==================================================
+# CLIENT SSO CREDITPRO (ETEINT PAR DEFAUT)
+# ==================================================
+
+import os as _os
+
+SESSION_ENGINE = "django.contrib.sessions.backends.db"
+
+NAFORE_CREDITPRO_SSO_ENABLED = _os.environ.get(
+    "NAFORE_CREDITPRO_SSO_ENABLED", ""
+).strip().lower() in {"1", "true", "yes", "on"}
+NAFORE_CREDITPRO_SSO = None
+
+if NAFORE_CREDITPRO_SSO_ENABLED:
+
+    def _env_sso(nom):
+        valeur = _os.environ.get(nom, "")
+        if not valeur.strip() or valeur != valeur.strip():
+            raise ImproperlyConfigured(
+                "La variable SSO " + nom + " est absente, vide ou contient des espaces."
+            )
+        return valeur
+
+    NAFORE_CREDITPRO_SSO = {
+        "issuer": "https://www.creditprogestion.com/liaison/nafore/oidc",
+        "client_id": _env_sso("NAFORE_CREDITPRO_SSO_CLIENT_ID"),
+        "client_secret": _env_sso("NAFORE_CREDITPRO_SSO_CLIENT_SECRET"),
+        "redirect_uri": "https://depot-mamadou.pythonanywhere.com/liaison/creditpro/retour/",
+        "subject": _env_sso("NAFORE_CREDITPRO_SSO_SUBJECT"),
+        "vendeur_id": _env_sso("NAFORE_CREDITPRO_SSO_VENDEUR_ID"),
+        "utilisateur_id": _env_sso("NAFORE_CREDITPRO_SSO_UTILISATEUR_ID"),
+    }
+    CACHES = {
+        "default": {
+            "BACKEND": "django.core.cache.backends.db.DatabaseCache",
+            "LOCATION": "nafore_cache",
+        },
+    }
