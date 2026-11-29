@@ -2,7 +2,8 @@
 :host { display:block; min-width:0; color:var(--v-text, #17392d); container-type:inline-size; }
 *, *::before, *::after { box-sizing:border-box; }
 .entete, .entete-liste, .pagination { display:flex; align-items:center; justify-content:space-between; gap:.8rem; flex-wrap:wrap; }
-.entete { position:absolute; width:1px; height:1px; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.entete { justify-content:flex-end; margin:0 0 .8rem; }
+.entete > div { position:absolute; width:1px; height:1px; margin:0; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 h3 { margin:0; font-size:1.15rem; }
 .filtres, .resultats { border:1px solid var(--v-border, #dce7e0); border-radius:1rem; background:#fff; box-shadow:0 2px 10px rgba(9, 40, 82, .06); }
 .filtres { display:flex; flex-wrap:wrap; align-items:flex-end; gap:.7rem .8rem; margin-bottom:1rem; padding:.9rem 1.1rem; }
