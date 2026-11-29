@@ -1,3 +1,6 @@
+import { ApplicationDesktopService } from '../../../core/auth/application-desktop.service';
+import { of as versionDesktopIndisponible } from 'rxjs';
+
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
@@ -12,6 +15,15 @@ describe('Destination après connexion réussie', () => {
   beforeEach(async () => {
     retour = null; naviguer = vi.fn().mockResolvedValue(true);
     await TestBed.configureTestingModule({ imports: [Connexion], providers: [provideHttpClient(), provideHttpClientTesting(),
+      {
+        provide: ApplicationDesktopService,
+        useValue: {
+          consulter: () => versionDesktopIndisponible({ disponible: false }),
+          telecharger: () => {
+            throw new Error('Telechargement hors perimetre du test de connexion.');
+          },
+        },
+      },
       { provide: API_BASE_URL, useValue: '/api' }, { provide: Router, useValue: { navigateByUrl: naviguer } },
       { provide: ActivatedRoute, useValue: { get snapshot() { return { queryParamMap: convertToParamMap(retour ? { retour } : {}) }; } } },
     ] }).compileComponents();
