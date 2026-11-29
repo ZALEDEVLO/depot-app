@@ -1,7 +1,7 @@
 from pathlib import Path
 
 from django.http import FileResponse, Http404
-from django.urls import re_path
+from django.urls import include, path, re_path
 from django.views.decorators.http import require_safe
 
 from .urls import urlpatterns as backend_patterns
@@ -29,7 +29,19 @@ def angular_file(request, filename="index.html"):
     return response
 
 
+from django.conf import settings as _reglages_sso
+
+_routes_sso = []
+if getattr(_reglages_sso, "NAFORE_CREDITPRO_SSO_ENABLED", False) is True:
+    _routes_sso = [
+        path(
+            "liaison/creditpro/",
+            include("comptes.creditpro_sso.urls", namespace="creditpro_sso"),
+        ),
+    ]
+
 urlpatterns = [
+    *_routes_sso,
     *backend_patterns,
     re_path(
         r"^(?P<filename>(?:(?:main|chunk|polyfills)-[A-Za-z0-9_-]+\.js|"

@@ -1,0 +1,6 @@
+# Complement du client SSO ; ne remplace pas les requirements habituels.
+Authlib==1.9.10
+requests==2.34.2
+cryptography==50.0.2
+PyJWT==2.15.1
+joserfc==1.8.0
