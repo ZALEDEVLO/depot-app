@@ -60,7 +60,7 @@
       </button>
     </div>
     } @else if (page(); as resultat) {
-    <header class="entete-liste"><h3>Liste des commandes</h3><p class="compteur" role="status">{{ resultat.count }} commande(s) pour ce filtre</p></header>
+    <header class="entete-liste"><h3>Liste des commandes</h3><p class="compteur" role="status">{{ resultat.count }} {{ resultat.count > 1 ? 'commandes' : 'commande' }}</p></header>
 
     @if (resultat.results.length === 0) {
     <p class="message vide">
@@ -80,13 +80,7 @@
         <dl>
           <div>
             <dt>Date</dt>
-            <dd>
-              {{
-              commande.date_commande
-              | date: 'dd/MM/yyyy HH:mm' : 'UTC'
-              }}
-              UTC
-            </dd>
+            <dd>{{ commande.date_commande | date: 'dd/MM/yyyy' : 'UTC' }}</dd>
           </div>
           <div>
             <dt>Client</dt>
@@ -120,7 +114,7 @@
           </div>
           <div>
             <dt>Total enregistré</dt>
-            <dd class="total">{{ commande.total }}</dd>
+            <dd class="total">{{ montant(commande.total) }} FCFA</dd>
           </div>
         </dl>
 

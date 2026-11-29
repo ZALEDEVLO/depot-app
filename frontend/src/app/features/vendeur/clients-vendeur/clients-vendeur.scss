@@ -65,3 +65,34 @@ tbody tr:hover { background: #f6faf7; }
 }
 :host .lien-fiche:hover { background:#0f3d2f; color:#ffffff; border-color:#0f3d2f; }
 :host .lien-fiche:focus-visible { outline:3px solid #1269bb; outline-offset:3px; }
+
+/* Maquette v3 clients : Mes clients en cartes. */
+.bandeau { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.recherche { display:flex; align-items:center; flex-wrap:wrap; gap:.8rem; padding:1rem 1.2rem; margin:0 0 1rem; background:#fff; border:1px solid #e3eaf3; border-radius:1rem; box-shadow:0 2px 10px rgba(9,40,82,.06); }
+.champ-recherche { flex:1 1 20rem; min-width:0; }
+.champ-recherche label, .champ-recherche .aide { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.champ-recherche input { min-height:2.9rem; padding-left:2.6rem; border:1px solid #d5dfeb; border-radius:.8rem; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341536b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat .9rem center / 1.1rem; }
+.recherche .actions { padding-top:0; }
+.recherche button { min-height:2.9rem; padding:.6rem 1.2rem; border:2px solid #ff8524; border-radius:.8rem; background:#ff8524; color:#fff; font-weight:700; }
+.recherche button.secondaire { background:#fff; color:#092852; border-color:#0bb5c2; }
+.ajouter-client { display:inline-flex; align-items:center; justify-content:center; gap:.45rem; margin-left:auto; min-height:2.9rem; padding:.6rem 1.2rem; border-radius:.8rem; background:#ff8524; color:#fff; font-weight:700; text-decoration:none; }
+.ajouter-client:hover { background:#e9731a; }
+.entete-resultats { display:none; }
+.resultats { border:0; background:transparent; overflow:visible; }
+.liste-clients { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; }
+.client-carte { display:grid; justify-items:start; gap:.4rem; min-width:0; padding:1.2rem; background:#fff; border:1px solid #e3eaf3; border-radius:1rem; box-shadow:0 2px 10px rgba(9,40,82,.06); }
+.avatar-client { display:grid; place-items:center; width:3.6rem; height:3.6rem; border-radius:50%; background:#092852; color:#fff; font-size:1.15rem; font-weight:800; }
+.client-carte:nth-child(even) .avatar-client { background:#0bb5c2; }
+.client-carte .nom-client { margin:.4rem 0 0; color:#092852; font-size:1.2rem; font-weight:800; overflow-wrap:anywhere; }
+.client-carte .email, .client-carte .telephone { margin:0; color:#41536b; font-size:.95rem; overflow-wrap:anywhere; }
+.client-carte .statut-compte { margin-top:.3rem; padding:.3rem .8rem; background:#d9f2e0; color:#1b6b3a; font-weight:700; }
+.client-carte .statut-compte.inactif { background:#e8ecf2; color:#51607a; }
+.client-carte .lien-fiche { justify-self:stretch; justify-content:center; margin-top:.6rem; border-radius:.8rem; background:#ff8524; color:#fff; font-weight:800; text-decoration:none; }
+.pagination { justify-content:center; gap:1.2rem; border-top:0; }
+.pagination .actions { display:contents; }
+.pagination .actions button:first-child { order:1; }
+.pagination .page-courante { order:2; color:#092852; font-weight:800; }
+.pagination .actions button:last-child { order:3; }
+.pagination button { min-height:2.8rem; padding:.6rem 1.6rem; border:2px solid #0bb5c2; border-radius:2rem; background:#fff; color:#092852; font-weight:700; }
+@media (max-width:62rem) { .liste-clients { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+@media (max-width:40rem) { .liste-clients { grid-template-columns:1fr; } .ajouter-client { width:100%; margin-left:0; } }

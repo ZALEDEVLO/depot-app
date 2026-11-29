@@ -71,33 +71,70 @@ app-root .workspace .vue-connexion {
   background: #fff;
 }
 
-/* Inversion des boutons limitee a l'espace vendeur.
-   Les proprietes de couleur sont prioritaires sur les styles encapsules.
-   Aucun filtre CSS : icones, photos, badges et espace client sont inchanges. */
+/* Boutons vendeur v2 : orange plein, contour turquoise, contour rouge pour danger. */
 app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
   button:not(.voile), a.bouton, a.voir, a.ajout, a.ajouter-client, a.ajouter-produit
 ) {
-  background: #ffffff !important;
-  color: #145e48 !important;
-  border-color: #145e48 !important;
+  background: var(--v-primary) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--v-primary) !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
   box-shadow: none !important;
 }
 app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
-  button.secondaire, button.clair, button.contour, button.danger,
-  button.bouton-icone, button.deconnexion,
-  a.bouton.secondaire, a.bouton.clair, a.bouton.contour, a.bouton.ajout, a.voir,
-  .pagination button, .entete button
+  button.secondaire, button.clair, button.contour, button.bouton-icone, button.deconnexion,
+  .pagination button, a.bouton.secondaire, a.bouton.clair, a.bouton.contour
 ) {
-  background: #145e48 !important;
-  color: #ffffff !important;
-  border-color: #145e48 !important;
+  background: #ffffff !important;
+  color: var(--v-teal-ink) !important;
+  border: 2px solid var(--v-teal) !important;
 }
 app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
-  button.secondaire, button.clair, button.contour, button.danger,
-  button.bouton-icone, button.deconnexion,
-  a.bouton.secondaire, a.bouton.clair, a.bouton.contour, a.bouton.ajout, a.voir,
-  .pagination button, .entete button
-):hover:not(:disabled) { background: #0f3d2f !important; }
-app-root .shell-vendeur[data-theme="vendeur-inverse"] input[type="file"]::file-selector-button {
-  background: #145e48; color: #ffffff; border-color: #145e48;
+  button.danger, button.secondaire.danger, a.bouton.danger, a.bouton.secondaire.danger
+) {
+  background: #ffffff !important;
+  color: var(--v-danger) !important;
+  border: 2px solid var(--v-danger) !important;
 }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button:not(.voile), a.bouton, a.voir, a.ajout, a.ajouter-client, a.ajouter-produit
+):hover:not(:disabled) { background: var(--v-primary-dark) !important; border-color: var(--v-primary-dark) !important; }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button.secondaire, button.clair, button.contour, button.bouton-icone, button.deconnexion,
+  .pagination button, a.bouton.secondaire, a.bouton.clair, a.bouton.contour
+):hover:not(:disabled) { background: var(--v-teal-soft) !important; border-color: var(--v-teal) !important; }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] :is(
+  button.danger, button.secondaire.danger, a.bouton.danger
+):hover:not(:disabled) { background: var(--v-danger-soft) !important; border-color: var(--v-danger) !important; }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] button:disabled { opacity: .5 !important; }
+app-root .shell-vendeur[data-theme="vendeur-inverse"] input[type="file"]::file-selector-button {
+  background: var(--v-primary); color: #ffffff; border-color: var(--v-primary);
+}
+
+/* Palette vendeur CreditPro : marine, orange, turquoise. */
+app-root .shell-vendeur {
+  --v-nav: #092852;
+  --v-nav-dark: #061e40;
+  --v-nav-texte: #c9d6ea;
+  --v-nav-discret: #8fa6c7;
+  --v-primary: #bd5409;
+  --v-primary-dark: #9c4407;
+  --v-primary-soft: #fff0e3;
+  --v-primary-ink: #7a3a00;
+  --v-orange: #ff8524;
+  --v-teal: #0bb5c2;
+  --v-teal-ink: #0f6b73;
+  --v-teal-soft: #e0f7f9;
+  --v-bg: #f1f5fa;
+  --v-text: #102c50;
+  --v-muted: #5c6c83;
+  --v-border: #e3eaf2;
+  --v-success: #1b6b3a;
+  --v-success-soft: #e2f3e8;
+  background: var(--v-bg);
+  color: var(--v-text);
+}
+
+/* Maquettes vendeur v2 : variables complementaires. */
+app-root .shell-vendeur { --v-danger: #c62828; --v-danger-soft: #fdecec; }

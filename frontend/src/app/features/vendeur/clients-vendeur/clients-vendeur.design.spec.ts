@@ -83,26 +83,23 @@ describe('Design de la liste des clients vendeur', () => {
     return resultat!;
   }
 
-  it('présente un tableau sémantique avec les cinq colonnes et les données réelles', async () => {
+  it('présente chaque client dans une carte avec ses données réelles', async () => {
     await charger();
     expect(element().querySelector('#titre-clients')?.textContent).toBe('Mes clients');
-    expect(Array.from(element().querySelectorAll('thead th')).map((th) => th.textContent?.trim())).toEqual(['Client', 'E-mail', 'Téléphone', 'Compte utilisateur', 'Fiche']);
-    expect(element().querySelector('caption')?.textContent).toContain('page 1');
-    expect(element().querySelectorAll('tbody tr')).toHaveLength(1);
-    const ligne = element().querySelector('tbody tr')!;
-    expect(ligne.querySelector('th[scope="row"]')?.textContent).toBe(client.nom);
+    expect(element().querySelectorAll('.client-carte')).toHaveLength(1);
+    const ligne = element().querySelector('.client-carte')!;
+    expect(ligne.querySelector('.nom-client')?.textContent).toBe(client.nom);
     expect(ligne.textContent).toContain(client.email);
     expect(ligne.textContent).toContain(client.telephone);
-    expect(element().querySelector('.table-scroll[tabindex="0"]')).not.toBeNull();
   });
 
   it('conserve le lien de la bonne fiche et la consultation uniquement', async () => {
     await charger();
     const lien = element().querySelector(`a[href="/vendeur/clients/${client.id}"]`)!;
     expect(lien.getAttribute('aria-label')).toBe('Voir la fiche de Awa Diop');
-    expect(element().querySelectorAll('tbody a')).toHaveLength(1);
+    expect(element().querySelectorAll('.client-carte a')).toHaveLength(1);
     expect(element().querySelector('.badge-lecture')?.textContent).toContain('Consultation uniquement');
-    expect(Array.from(element().querySelectorAll('button')).map((b) => b.textContent?.trim())).toEqual(['Rechercher', 'Effacer la recherche', 'Actualiser', 'Précédente', 'Suivante']);
+    expect(Array.from(element().querySelectorAll('button')).map((b) => b.textContent?.trim())).toEqual(['Rechercher', 'Effacer la recherche', 'Actualiser la liste', 'Précédente', 'Suivante']);
     httpTesting.expectNone((r) => r.method !== 'GET');
   });
 
@@ -110,7 +107,7 @@ describe('Design de la liste des clients vendeur', () => {
     requetePage(1).flush({ count: 23, next: `${url}?page=2`, previous: null, results: [{ ...client, compte_actif: false }] });
     await fixture.whenStable();
     expect(element().querySelector('.compteur')?.textContent).toContain('23 client(s)');
-    expect(element().querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(element().querySelectorAll('.client-carte')).toHaveLength(1);
     expect(element().querySelector('.statut-compte.inactif')?.textContent).toBe('Inactif');
     expect(bouton('Précédente').disabled).toBe(true);
     expect(bouton('Suivante').disabled).toBe(false);
@@ -162,7 +159,7 @@ describe('Design de la liste des clients vendeur', () => {
     await fixture.whenStable();
     expect(element().querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(element().querySelector('[role="status"]')?.textContent).toContain('Chargement des clients');
-    for (const texte of ['Rechercher', 'Effacer la recherche', 'Actualiser']) expect(bouton(texte).disabled).toBe(true);
+    for (const texte of ['Rechercher', 'Effacer la recherche', 'Actualiser la liste']) expect(bouton(texte).disabled).toBe(true);
     expect(element().querySelector('.etat-vide')).toBeNull();
     expect(element().querySelector('table')).toBeNull();
     await charger();
@@ -178,7 +175,7 @@ describe('Design de la liste des clients vendeur', () => {
     bouton('Réessayer').click();
     await charger();
     expect(element().querySelector('[role="alert"]')).toBeNull();
-    expect(element().querySelectorAll('tbody tr')).toHaveLength(1);
+    expect(element().querySelectorAll('.client-carte')).toHaveLength(1);
   });
 
   it('efface la recherche depuis le bouton et garde un état vide et sa pagination cohérents', async () => {

@@ -7,8 +7,16 @@ from django.db import models
 from django.utils import timezone
 
 
-def generer_numero_commande():
-    return f"CMD-{uuid.uuid4().hex.upper()}"
+def generer_numero_commande() -> str:
+    # NUMEROS_SEQUENTIELS : CMD-001, CMD-002, ...
+    from django.apps import apps
+
+    commande = apps.get_model("commandes", "Commande")
+    dernier = 0
+    numeros = commande.objects.filter(numero_commande__regex=r"^CMD-[0-9]+$").values_list("numero_commande", flat=True)
+    for numero in numeros:
+        dernier = max(dernier, int(numero[4:]))
+    return f"CMD-{dernier + 1:03d}"
 
 
 class Commande(models.Model):

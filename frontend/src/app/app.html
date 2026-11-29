@@ -20,7 +20,7 @@
   @if (!inscriptionSeule() && afficherEspaceVendeur()) {
     <aside class="sidebar" id="navigation-vendeur" [class.ouverte]="menuOuvert()" aria-label="Espace vendeur">
       <div class="marque">
-        <span class="logo" aria-hidden="true"><svg class="icone"><use href="#dp-box" /></svg></span>
+        <span class="logo logo-vendeur" aria-hidden="true"><svg class="icone"><use href="#dp-box" /></svg><img src="icons/nafore-diama-logo.png" width="72" height="72" alt="" /></span>
         <div class="marque-entreprise">
           <h1 [attr.title]="identiteDepot.nom() || null">
             @if (identiteDepot.nom()) {

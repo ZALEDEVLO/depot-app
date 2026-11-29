@@ -125,9 +125,9 @@ describe('CommandesRecues', () => {
     expect(texte).toContain('client@example.com');
     expect(texte).toContain('770000002');
     expect(texte).toContain('770000003');
-    expect(texte).toContain('30000.00');
+    expect(texte).toContain('30\u00a0000 FCFA');
     expect(texte).toContain('En attente');
-    expect(texte).toContain('13/11/2026 16:00');
+    expect(texte).toContain('13/11/2026');
   });
 
   it('affiche une liste vide sans erreur', async () => {

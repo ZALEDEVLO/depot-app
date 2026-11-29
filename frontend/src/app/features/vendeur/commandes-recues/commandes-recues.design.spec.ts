@@ -112,10 +112,10 @@ describe('Design des commandes reçues', () => {
 
   it('affiche le total serveur et conserve les coordonnées distinctes des deux contacts', async () => {
     await premierePage(true);
-    expect(element().querySelector('.compteur')?.textContent).toContain('11 commande(s)');
+    expect(element().querySelector('.compteur')?.textContent).toContain('11 commandes');
     expect(element().querySelectorAll('article.commande')).toHaveLength(1);
     const carte = element().querySelector('article.commande')!;
-    for (const texte of ['Client Test', 'Destinataire Test', 'client@example.com', '770000002', '770000003', '30000.00', '13/11/2026 16:00', 'UTC']) {
+    for (const texte of ['Client Test', 'Destinataire Test', 'client@example.com', '770000002', '770000003', '30\u00a0000 FCFA', '13/11/2026']) {
       expect(carte.textContent).toContain(texte);
     }
     expect(carte.querySelectorAll('dl > div')).toHaveLength(8);
@@ -198,7 +198,7 @@ describe('Design des commandes reçues', () => {
   it('affiche un état vide sans carte fictive ni montant inventé', async () => {
     requetePage(1).flush({ count: 0, next: null, previous: null, results: [] });
     await fixture.whenStable();
-    expect(element().querySelector('.compteur')?.textContent).toContain('0 commande(s)');
+    expect(element().querySelector('.compteur')?.textContent).toContain('0 commande');
     expect(element().querySelector('.vide')?.textContent).toContain('Aucune commande ne correspond');
     expect(element().querySelector('article.commande')).toBeNull();
     expect(bouton('Précédente').disabled).toBe(true);
