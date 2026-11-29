@@ -44,6 +44,7 @@
         </section>
       }
       @if (p.role === 'CLIENT') { <app-application-mobile /> }
+      @if (p.role === 'VENDEUR') { <app-application-desktop /> }
       <div class="secondaires">
         @if (p.role === 'VENDEUR') {
           <section class="carte identite-depot" aria-labelledby="titre-depot">

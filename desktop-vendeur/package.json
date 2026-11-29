@@ -1,0 +1,22 @@
+{
+    "name":  "nafore-diama-desktop-vendeur",
+    "version":  "0.3.0",
+    "private":  true,
+    "description":  "Prototype connecte Windows de l\u0027espace vendeur NAFORE DIAMA",
+    "main":  "src/main.cjs",
+    "engines":  {
+                    "node":  "\u003e=24 \u003c25"
+                },
+    "scripts":  {
+                    "start":  "electron .",
+                    "check":  "node --check src/main.cjs \u0026\u0026 node --check src/security.cjs \u0026\u0026 node --check src/status.js",
+                    "test":  "node --test tests/security.test.cjs tests/identite.test.cjs",
+                    "dist:win":  "electron-builder --win nsis --x64 --publish never"
+                },
+    "devDependencies":  {
+                            "electron":  "45.4.1",
+                            "electron-builder":  "26.18.0"
+                        },
+    "author":  "NAFORE DIAMA",
+    "productName":  "NAFORE DIAMA"
+}
