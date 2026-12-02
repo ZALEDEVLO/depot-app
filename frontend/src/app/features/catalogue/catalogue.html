@@ -50,7 +50,7 @@
           <a class="carte-categorie" [routerLink]="['/catalogue/categories', categorie.id]">
             <span class="vignette">
               @if (visuelCategorie(categorie); as visuel) {
-              <img [src]="visuel.url" alt="" loading="lazy" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
+              <img [src]="visuel.url" alt="" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
               } @else {
               <span class="initiale" aria-hidden="true">{{ categorie.nom.charAt(0) }}</span>
               }
