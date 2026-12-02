@@ -1,0 +1,100 @@
+<section class="accueil" aria-labelledby="titre-accueil">
+  <header class="entete">
+    <div class="ligne-bienvenue">
+      <h2 id="titre-accueil">
+        <span class="texte">{{ messageBienvenue() }}</span>
+        <svg class="salut" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+      </h2>
+      <app-bouton-panier />
+    </div>
+    <app-barre-recherche-icone invite="Que souhaitez-vous commander ?" (recherche)="rechercher($event)" />
+  </header>
+
+  @if (!rechercheActive() && produitsBandeau().length > 0) {
+  <div class="bandeau" role="region" aria-roledescription="carrousel" aria-label="Produits disponibles"
+    (mouseenter)="arreterBandeau()" (mouseleave)="reprendreBandeau()"
+    (touchstart)="arreterBandeau()" (touchend)="reprendreBandeau()"
+    (focusin)="arreterBandeau()" (focusout)="reprendreBandeau()">
+    <div class="piste" #piste (scroll)="surDefilement()">
+      @for (produit of produitsBandeau(); track produit.id; let i = $index) {
+      <article class="diapo" [attr.aria-label]="(i + 1) + ' sur ' + produitsBandeau().length">
+        <div class="texte-diapo">
+          <h3>{{ produit.nom }}</h3>
+          @if (produit.description) {
+          <p>{{ produit.description }}</p>
+          }
+          <a class="voir" [routerLink]="['/catalogue/produits', produit.id]">Voir</a>
+        </div>
+        @if (visuels.produit(produit); as visuel) {
+        <img class="image-diapo" [src]="visuel.url" [alt]="visuel.alternatif" decoding="async" (error)="visuels.signalerErreur(produit.id, visuel.url)" />
+        }
+      </article>
+      }
+    </div>
+    <div class="points" role="group" aria-label="Choisir un produit du bandeau">
+      @for (produit of produitsBandeau(); track produit.id; let i = $index) {
+      <button type="button" [class.actif]="i === indexBandeau()" [attr.aria-label]="'Afficher le produit ' + (i + 1)"
+        [attr.aria-current]="i === indexBandeau() ? 'true' : null" (click)="aller(i)"></button>
+      }
+    </div>
+  </div>
+  }
+
+  @if (!rechercheActive()) {
+    @if (categories().length > 0) {
+    <section class="section" aria-labelledby="titre-categories">
+      <h3 id="titre-categories" class="titre-section">Cat&eacute;gories</h3>
+      <ul class="categories">
+        @for (categorie of categories(); track categorie.id) {
+        <li>
+          <a class="carte-categorie" [routerLink]="['/catalogue/categories', categorie.id]">
+            <span class="vignette">
+              @if (visuelCategorie(categorie); as visuel) {
+              <img [src]="visuel.url" alt="" loading="lazy" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
+              } @else {
+              <span class="initiale" aria-hidden="true">{{ categorie.nom.charAt(0) }}</span>
+              }
+            </span>
+            <span class="nom-categorie">{{ categorie.nom }}</span>
+          </a>
+        </li>
+        }
+      </ul>
+    </section>
+    } @else if (erreurCategories()) {
+    <p class="message erreur" role="alert">{{ erreurCategories() }}</p>
+    }
+  }
+
+  <section class="section" aria-labelledby="titre-produits" [attr.aria-busy]="chargement()">
+    <h3 id="titre-produits" class="titre-section">
+      @if (rechercheActive()) { R&eacute;sultats } @else { Produits }
+    </h3>
+
+    @if (erreur()) {
+    <div class="message erreur">
+      <p role="alert">{{ erreur() }}</p>
+      <button type="button" (click)="reessayer()">R&eacute;essayer</button>
+    </div>
+    }
+
+    @if (produits().length > 0) {
+    <p class="visuellement-masque" role="status">{{ total() }} produit(s) trouv&eacute;(s)</p>
+    <div class="grille">
+      @for (produit of produits(); track produit.id) {
+      <app-carte-produit [produit]="produit" />
+      }
+    </div>
+    @if (autresProduits()) {
+    <button class="secondaire" type="button" (click)="chargerPlus()" [disabled]="chargement()">Voir plus de produits</button>
+    }
+    } @else if (chargement()) {
+    <p role="status">Chargement des produits...</p>
+    } @else if (!erreur()) {
+    <div class="message vide">
+      <h4>Aucun produit &agrave; afficher</h4>
+      <p>Aucun produit ne correspond &agrave; cette recherche, ou le d&eacute;p&ocirc;t n&rsquo;a pas encore publi&eacute; de produits.</p>
+    </div>
+    }
+  </section>
+</section>

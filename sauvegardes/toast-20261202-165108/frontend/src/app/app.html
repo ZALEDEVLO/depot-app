@@ -1,0 +1,131 @@
+@if (demarrageEnCours()) { <app-demarrage-application /> }
+<svg class="symboles" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="dp-box" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9M7.5 5.5l9 5" /></symbol>
+    <symbol id="dp-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="dp-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-6h4v6" /></symbol>
+    <symbol id="dp-list" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM8 12h8M8 16h6"/></symbol>
+    <symbol id="dp-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M21 21v-3a6 6 0 0 0-3-5"/></symbol>
+    <symbol id="dp-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/></symbol>
+    <symbol id="dp-bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7ZM8 8V6a4 4 0 0 1 8 0v2"/></symbol>
+    <symbol id="dp-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="19" cy="20" r="1.5"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></symbol>
+    <symbol id="dp-arrow-left" viewBox="0 0 24 24"><path d="m15 19-7-7 7-7"/></symbol>
+    <symbol id="dp-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="dp-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="dp-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </defs>
+</svg>
+<a class="evitement" href="#contenu-principal">Aller au contenu</a>
+
+<div class="app-shell" [attr.inert]="demarrageEnCours() ? '' : null" [attr.data-theme]="!inscriptionSeule() && afficherEspaceVendeur() ? 'vendeur-inverse' : null" [class.shell-inscription]="inscriptionSeule()" [class.shell-vendeur]="!inscriptionSeule() && afficherEspaceVendeur()" [class.shell-client]="!inscriptionSeule() && afficherCatalogue()">
+  @if (!inscriptionSeule() && afficherEspaceVendeur()) {
+    <aside class="sidebar" id="navigation-vendeur" [class.ouverte]="menuOuvert()" aria-label="Espace vendeur">
+      <div class="marque">
+        <span class="logo logo-vendeur" aria-hidden="true"><svg class="icone"><use href="#dp-box" /></svg><img src="icons/nafore-diama-logo.png" width="72" height="72" alt="" /></span>
+        <div class="marque-entreprise">
+          <h1 [attr.title]="identiteDepot.nom() || null">
+            @if (identiteDepot.nom()) {
+              <span>{{ identiteDepot.lignes()[0] }}</span>
+              <span>{{ identiteDepot.lignes()[1] }}</span>
+            } @else {
+              <span>{{ identiteDepot.erreur() ? 'Nom indisponible' : 'Chargement…' }}</span>
+              <span aria-hidden="true">&nbsp;</span>
+            }
+          </h1>
+        </div>
+        <button class="bouton-icone fermeture" type="button" aria-label="Fermer le menu vendeur" (click)="fermerMenu()">
+          <svg class="icone" aria-hidden="true"><use href="#dp-close" /></svg>
+        </button>
+      </div>
+      <p class="rubrique">ESPACE VENDEUR</p>
+      <nav class="navigation-vendeur" aria-label="Navigation principale">
+        @for (lien of liensVendeur; track lien.chemin) {
+          <a [routerLink]="lien.chemin" routerLinkActive="actif" ariaCurrentWhenActive="page"
+            [routerLinkActiveOptions]="{ exact: lien.exact }" (click)="fermerMenu()">
+            <svg class="icone" aria-hidden="true"><use [attr.href]="'#' + lien.icone" /></svg>
+            <span>{{ lien.libelle }}</span>
+          </a>
+        }
+      </nav>
+      <div class="bas-sidebar">
+        <a class="lien-compte" routerLink="/connexion" routerLinkActive="actif" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }" (click)="fermerMenu()">
+          <svg class="icone" aria-hidden="true"><use href="#dp-user" /></svg>Mon compte
+        </a>
+      </div>
+    </aside>
+    @if (menuOuvert()) {
+      <button type="button" class="voile" aria-label="Masquer le menu vendeur" (click)="fermerMenu()"></button>
+    }
+    <header class="topbar">
+      <button type="button" class="bouton-icone ouverture" aria-label="Ouvrir le menu vendeur"
+        aria-controls="navigation-vendeur" [attr.aria-expanded]="menuOuvert()" (click)="basculerMenu()">
+        <svg class="icone" aria-hidden="true"><use href="#dp-menu" /></svg>
+      </button>
+      <div class="titre-page"><strong>{{ titrePage() }}</strong></div>
+      <div class="identite"><a class="avatar lien-avatar" routerLink="/connexion" aria-label="Ouvrir mon compte vendeur" (click)="fermerMenu()">{{ initiales() }}</a>
+        <span class="nom-compte">{{ nomUtilisateur() }}</span>
+        <button class="deconnexion" type="button" [disabled]="deconnexionEnCours()" (click)="deconnecter()">
+          {{ deconnexionEnCours() ? 'Déconnexion…' : 'Se déconnecter' }}
+        </button>
+      </div>
+    </header>
+  } @else if (!inscriptionSeule() && !connexionSansBarre()) {
+    <header class="barre-client">
+      <div class="entete-mobile-client">
+        @if (estSurPageSecondaireClient()) {
+          <a class="bouton-retour-client" [routerLink]="lienRetourClient()" aria-label="Retour">
+            <svg class="icone" aria-hidden="true"><use href="#dp-arrow-left" /></svg>
+          </a>
+        }
+        @if (afficherCatalogue()) {
+          <h1 class="titre-mobile-client nom-entreprise-client" [attr.title]="identiteClient.nom() || null">
+            @if (identiteClient.nom()) {
+              <span>{{ identiteClient.lignes()[0] }}</span><span>{{ identiteClient.lignes()[1] }}</span>
+            } @else { <span>{{ identiteClient.erreur() ? 'Dépôt indisponible' : 'Votre dépôt' }}</span> }
+          </h1>
+        } @else { <h1 class="titre-mobile-client">{{ titreClient() }}</h1> }
+      </div>
+      <div class="marque">
+        <span class="logo logo-identite-client" aria-hidden="true"><img src="icons/nafore-diama-logo.png" width="44" height="44" alt="" /></span>
+        <div><h2 class="nom-app-desktop">{{ afficherCatalogue() ? (identiteClient.nom() || 'Votre dépôt') : 'Dépôt' }}</h2><p>Votre espace de commande</p></div>
+      </div>
+      @if (afficherCatalogue()) {
+        <nav class="client-desktop" aria-label="Navigation principale">
+          @for (lien of liensClient; track lien.chemin) {
+            <a [routerLink]="lien.chemin" routerLinkActive="actif" ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: lien.exact }">{{ lien.libelle }}</a>
+          }
+        </nav>
+      }
+      <div class="identite">
+        @if (estConnecte()) {
+          <span class="avatar" aria-hidden="true">{{ initiales() }}</span>
+          <button class="deconnexion" type="button" [disabled]="deconnexionEnCours()" (click)="deconnecter()">
+            {{ deconnexionEnCours() ? 'Déconnexion…' : 'Se déconnecter' }}
+          </button>
+        } @else {
+          <a class="lien-compte" routerLink="/connexion">Mon compte</a>
+        }
+      </div>
+    </header>
+  }
+
+  <main id="contenu-principal" class="workspace" tabindex="-1">
+    @if (!inscriptionSeule() && messageGlobal()) { <p class="message-global" role="alert">{{ messageGlobal() }}</p> }
+    <router-outlet />
+  </main>
+
+  @if (!inscriptionSeule() && afficherCatalogue()) {
+    <nav class="client-bottom" aria-label="Navigation mobile client">
+      @for (lien of liensClient; track lien.chemin) {
+        <a [routerLink]="lien.chemin" [routerLinkActive]="etapeCoordonnees() ? '' : 'actif'"
+          [ariaCurrentWhenActive]="etapeCoordonnees() ? undefined : 'page'"
+          [class.actif]="etapeCoordonnees() && lien.chemin === '/panier'"
+          [routerLinkActiveOptions]="{ exact: lien.exact }">
+          <svg class="icone" aria-hidden="true"><use [attr.href]="'#' + lien.icone" /></svg>
+          <span>{{ lien.libelle }}</span>
+        </a>
+      }
+    </nav>
+  }
+</div>

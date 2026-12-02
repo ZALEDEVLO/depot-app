@@ -1,0 +1,65 @@
+<form
+  class="ajout-panier"
+  [class.compact]="compact"
+  [formGroup]="formulaire"
+  (ngSubmit)="ajouter()"
+  [attr.aria-busy]="enCours()"
+>
+  <fieldset [disabled]="enCours() || !disponible()">
+    <legend class="visuellement-masque">
+      Ajouter {{ produit.nom }} au panier
+    </legend>
+
+    @if (!compact) {
+    <label [for]="'quantite-' + produit.id">
+      Quantité à ajouter
+    </label>
+
+    <input
+      [id]="'quantite-' + produit.id"
+      type="text"
+      inputmode="decimal"
+      formControlName="quantite"
+      autocomplete="off"
+      required
+      [attr.aria-describedby]="'aide-quantite-' + produit.id"
+    />
+
+    <p
+      class="aide"
+      [id]="'aide-quantite-' + produit.id"
+    >
+      Quantités autorisées : 0,5 puis 1, 2, 3…
+      Unité : {{ produit.unite_vente }}.
+    </p>
+
+    }
+
+    <button
+      type="submit"
+      [disabled]="enCours() || !disponible()"
+      [attr.aria-label]="compact ? (disponible() ? 'Ajouter ' + produit.nom + ' au panier' : 'Indisponible : ' + produit.nom + ' — Rupture de stock') : null"
+      [attr.title]="compact ? 'Quantité ajoutée : 1 ' + produit.unite_vente : null"
+    >
+      @if (enCours()) {
+      Ajout en cours…
+      } @else if (!disponible()) {
+      Indisponible
+      } @else {
+      {{ compact ? 'Ajouter' : 'Ajouter au panier' }}
+      }
+    </button>
+  </fieldset>
+
+  @if (erreur()) {
+  <p class="message erreur" role="alert">
+    {{ erreur() }}
+  </p>
+  }
+
+  @if (confirmation()) {
+  <p class="message succes" role="status">
+    {{ confirmation() }}
+  </p>
+  }
+</form>

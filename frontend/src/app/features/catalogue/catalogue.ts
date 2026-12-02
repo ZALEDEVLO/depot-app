@@ -1,236 +1,183 @@
-import { DOCUMENT } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
-  Component,
-  DestroyRef,
-  inject,
-  signal,
+  Component, DestroyRef, ElementRef, computed, effect, inject, signal, untracked, viewChild,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import {
-  FormBuilder,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
-import {
-  Subscription,
-  finalize,
-} from 'rxjs';
+import { Subscription, finalize } from 'rxjs';
 
-import {
-  Categorie,
-  FiltresProduits,
-  PageCatalogue,
-  Produit,
-} from '../../core/catalogue/catalogue.models';
+import { AuthService } from '../../core/auth/auth.service';
+import { Categorie, Produit } from '../../core/catalogue/catalogue.models';
 import { CatalogueService } from '../../core/catalogue/catalogue.service';
-import { API_BASE_URL } from '../../core/config/api.config';
-import { VisuelCatalogue, cleImageCatalogue, selectionnerImageCatalogue } from './catalogue.images';
-
-import { AjoutPanier } from './components/ajout-panier/ajout-panier';
+import { BarreRechercheIcone } from './components/barre-recherche-icone/barre-recherche-icone';
+import { BoutonPanier } from './components/bouton-panier/bouton-panier';
+import { CarteProduit } from './components/carte-produit/carte-produit';
+import { VisuelCatalogue } from './catalogue.images';
+import { VisuelsProduit } from './visuels-produit.service';
 
 @Component({
   selector: 'app-catalogue',
-  imports: [
-    ReactiveFormsModule,
-    AjoutPanier,
-  ],
+  imports: [RouterLink, BarreRechercheIcone, BoutonPanier, CarteProduit],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss',
 })
 export class Catalogue {
   private readonly service = inject(CatalogueService);
-  private readonly baseApiImages = inject(API_BASE_URL);
-  private readonly documentImages = inject(DOCUMENT);
-  private readonly imagesIndisponibles = signal<ReadonlySet<string>>(new Set<string>());
-  private readonly formBuilder = inject(FormBuilder);
+  private readonly auth = inject(AuthService);
   private readonly destroyRef = inject(DestroyRef);
+  readonly visuels = inject(VisuelsProduit);
 
   private requeteProduits?: Subscription;
-  private pageCategoriesChargee = 0;
+  private minuteur?: ReturnType<typeof setInterval>;
+  private recherche = '';
 
-  private filtresAppliques: FiltresProduits = {};
-
-  readonly page = signal<PageCatalogue<Produit> | null>(null);
-  readonly pageCourante = signal(1);
+  readonly produits = signal<readonly Produit[]>([]);
+  readonly categoriesBandeau = computed(() => this.categories().slice(0, 6));
+  readonly categories = signal<readonly Categorie[]>([]);
+  readonly total = signal(0);
+  readonly pageCourante = signal(0);
+  readonly autresProduits = signal(false);
   readonly chargement = signal(false);
   readonly erreur = signal('');
-
-  readonly categories = signal<readonly Categorie[]>([]);
-  readonly chargementCategories = signal(false);
   readonly erreurCategories = signal('');
-  readonly autresCategories = signal(false);
+  readonly rechercheActive = signal(false);
+  readonly indexBandeau = signal(0);
 
-  readonly formulaire = this.formBuilder.nonNullable.group({
-    search: '',
-    categorie: '',
+  readonly piste = viewChild<ElementRef<HTMLElement>>('piste');
+
+  readonly messageBienvenue = computed(() => {
+    const nom = this.auth.utilisateur()?.nom?.trim();
+    return nom ? `Bienvenue, ${nom}` : 'Bienvenue';
   });
 
   constructor() {
     this.chargerCategories();
     this.chargerProduits(1);
+    effect(() => {
+      const nombre = this.categoriesBandeau().length;
+      untracked(() => this.demarrerBandeau(nombre));
+    });
+    this.destroyRef.onDestroy(() => this.arreterBandeau());
   }
 
-  rechercher(): void {
-    this.filtresAppliques = {
-      search: this.formulaire.controls.search.value.trim(),
-      categorie: this.formulaire.controls.categorie.value,
-    };
-
+  rechercher(texte: string): void {
+    this.recherche = texte.trim();
+    this.rechercheActive.set(this.recherche !== '');
     this.chargerProduits(1);
   }
 
-  selectionnerCategorie(categorieId: string): void {
-    this.formulaire.controls.categorie.setValue(categorieId);
-    this.rechercher();
-  }
-
-  reessayer(): void {
-    this.chargerProduits(this.pageCourante());
-  }
-
-  suivante(): void {
-    if (
-      !this.chargement() &&
-      this.page()?.next
-    ) {
+  chargerPlus(): void {
+    if (!this.chargement() && this.autresProduits()) {
       this.chargerProduits(this.pageCourante() + 1);
     }
   }
 
-  precedente(): void {
-    if (
-      !this.chargement() &&
-      this.page()?.previous &&
-      this.pageCourante() > 1
-    ) {
-      this.chargerProduits(this.pageCourante() - 1);
+  reessayer(): void {
+    this.chargerProduits(this.pageCourante() + 1);
+  }
+
+  surDefilement(): void {
+    const piste = this.piste()?.nativeElement;
+    if (!piste || piste.clientWidth === 0) return;
+    this.indexBandeau.set(Math.round(piste.scrollLeft / piste.clientWidth));
+  }
+
+  aller(index: number): void {
+    const piste = this.piste()?.nativeElement;
+    if (!piste) return;
+    this.indexBandeau.set(index);
+    if (typeof piste.scrollTo === 'function') {
+      piste.scrollTo({ left: index * piste.clientWidth, behavior: 'smooth' });
     }
   }
 
-  chargerCategories(): void {
-    if (this.chargementCategories()) {
-      return;
+  arreterBandeau(): void {
+    if (this.minuteur !== undefined) {
+      clearInterval(this.minuteur);
+      this.minuteur = undefined;
     }
+  }
 
-    const prochainePage = this.pageCategoriesChargee + 1;
+  reprendreBandeau(): void {
+    this.demarrerBandeau(this.categoriesBandeau().length);
+  }
 
-    this.chargementCategories.set(true);
-    this.erreurCategories.set('');
+  visuelCategorie(categorie: Categorie): VisuelCatalogue | null {
+    const propre = this.visuels.categorie(categorie);
+    if (propre) return propre;
+    for (const produit of this.produits()) {
+      if (produit.categorie.id === categorie.id) {
+        const visuel = this.visuels.produit(produit);
+        if (visuel) return visuel;
+      }
+    }
+    return null;
+  }
 
+  signalerErreurCategorie(categorie: Categorie, url: string): void {
+    this.visuels.signalerErreur('categorie-' + categorie.id, url);
+    for (const produit of this.produits()) {
+      if (produit.categorie.id === categorie.id) {
+        this.visuels.signalerErreur(produit.id, url);
+      }
+    }
+  }
+
+  private demarrerBandeau(nombre: number): void {
+    this.arreterBandeau();
+    if (nombre < 2) return;
+    if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    this.minuteur = setInterval(() => {
+      this.aller((this.indexBandeau() + 1) % this.categoriesBandeau().length);
+    }, 4500);
+  }
+
+  private chargerCategories(): void {
     this.service
-      .listerCategories({
-        page: prochainePage,
-        page_size: 100,
-      })
-      .pipe(
-        takeUntilDestroyed(this.destroyRef),
-        finalize(() => {
-          this.chargementCategories.set(false);
-        }),
-      )
+      .listerCategories({ page: 1, page_size: 100 })
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (reponse) => {
-          const categoriesParId = new Map(
-            this.categories().map(
-              (categorie) => [categorie.id, categorie],
-            ),
-          );
-
-          for (const categorie of reponse.results) {
-            categoriesParId.set(categorie.id, categorie);
-          }
-
-          this.categories.set([
-            ...categoriesParId.values(),
-          ]);
-          this.pageCategoriesChargee = prochainePage;
-          this.autresCategories.set(
-            reponse.next !== null,
-          );
-        },
-        error: () => {
-          this.erreurCategories.set(
-            'Impossible de charger les catégories.',
-          );
-        },
+        next: (reponse) => this.categories.set(reponse.results),
+        error: () => this.erreurCategories.set('Impossible de charger les cat\u00e9gories.'),
       });
   }
 
-  visuelProduit(produit: Produit): VisuelCatalogue | null {
-    return selectionnerImageCatalogue(produit, this.baseApiImages, this.documentImages.baseURI, this.imagesIndisponibles());
-  }
-
-  signalerErreurImage(produitId: string, url: string): void {
-    const cle = cleImageCatalogue(produitId, url);
-    if (this.imagesIndisponibles().has(cle)) return;
-    this.imagesIndisponibles.update((courantes) => new Set([...courantes, cle]));
-  }
-
-  stockDisponible(produit: Produit): boolean {
-    return Number(produit.stock) > 0;
-  }
-
-  private chargerProduits(numeroPage: number): void {
+  private chargerProduits(numero: number): void {
     this.requeteProduits?.unsubscribe();
-
     this.chargement.set(true);
     this.erreur.set('');
-    this.page.set(null);
-    this.pageCourante.set(numeroPage);
-
+    if (numero === 1) {
+      this.produits.set([]);
+      this.pageCourante.set(0);
+    }
     this.requeteProduits = this.service
-      .listerProduits({
-        ...this.filtresAppliques,
-        page: numeroPage,
-        page_size: 20,
-      })
+      .listerProduits({ search: this.recherche, page: numero, page_size: 20 })
       .pipe(
         takeUntilDestroyed(this.destroyRef),
-        finalize(() => {
-          this.chargement.set(false);
-        }),
+        finalize(() => this.chargement.set(false)),
       )
       .subscribe({
         next: (reponse) => {
-          this.page.set(reponse);
-        },
-        error: (erreur: unknown) => {
-          this.erreur.set(
-            this.messageErreur(erreur),
+          this.total.set(reponse.count);
+          this.pageCourante.set(numero);
+          this.autresProduits.set(reponse.next !== null);
+          this.produits.update((actuels) =>
+            numero === 1 ? [...reponse.results] : [...actuels, ...reponse.results],
           );
+          
         },
+        error: (erreur: unknown) => this.erreur.set(this.messageErreur(erreur)),
       });
   }
 
   private messageErreur(erreur: unknown): string {
     if (erreur instanceof HttpErrorResponse) {
-      if (erreur.status === 0) {
-        return 'Impossible de joindre le serveur.';
-      }
-
-      if (
-        erreur.status === 401 ||
-        erreur.status === 403
-      ) {
-        return (
-          'Accès au catalogue refusé. ' +
-          'Vérifiez votre connexion avec un compte client ' +
-          'rattaché à un dépôt actif.'
-        );
-      }
-
-      if (erreur.status === 404) {
-        return (
-          'Cette page du catalogue n’est plus disponible. ' +
-          'Relancez une recherche.'
-        );
+      if (erreur.status === 0) return 'Impossible de joindre le serveur.';
+      if (erreur.status === 401 || erreur.status === 403) {
+        return 'Acc\u00e8s au catalogue refus\u00e9. V\u00e9rifiez votre connexion avec un compte client rattach\u00e9 \u00e0 un d\u00e9p\u00f4t actif.';
       }
     }
-
-    return (
-      'Impossible de charger les produits. ' +
-      'Veuillez réessayer.'
-    );
+    return 'Impossible de charger les produits. Veuillez r\u00e9essayer.';
   }
 }

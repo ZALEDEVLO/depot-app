@@ -109,3 +109,61 @@ input:focus-visible, button:focus-visible {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Bouton + rond (carte produit) : integre a la grille de la carte. */
+.compact { display: contents; }
+.compact fieldset { display: contents; }
+.compact button {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  min-width: 2.4rem;
+  height: 2.4rem;
+  min-height: 2.4rem;
+  padding: 0;
+  border-radius: 50%;
+}
+.compact button svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.compact .message { grid-column: 1 / -1; }
+.compact .succes {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Detail produit : selecteur de quantite et gros bouton. */
+.detail fieldset { display: grid; gap: 0.75rem; }
+.stepper {
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+.stepper input { text-align: center; font-weight: 700; font-size: 1rem; }
+.stepper .rond {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--mobile-primary, #145e48);
+  border: 1.5px solid var(--mobile-border, #dce7df);
+  font-size: 1.25rem;
+}
+.stepper .rond.plus { border-color: var(--mobile-primary, #145e48); }
+.detail .valider { min-height: 3rem; border-radius: 999px; font-size: 0.95rem; }
+.detail .aide { margin: 0; }
