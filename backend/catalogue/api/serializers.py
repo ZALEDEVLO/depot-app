@@ -1,9 +1,32 @@
 from rest_framework import serializers
 
 from catalogue.models import Categorie, ImageProduit, Produit
+from .images_categories_vendeur import image_representative
 
 
 class CategorieClientSerializer(serializers.ModelSerializer):
+    image = serializers.SerializerMethodField()
+
+    def get_image(self, categorie):
+        return image_representative(
+            categorie, self.context.get("request"), publies_seulement=True,
+        )
+
+    class Meta:
+        model = Categorie
+
+        fields = (
+            "id",
+            "nom",
+            "description",
+            "image",
+            "ordre_affichage",
+        )
+
+        read_only_fields = fields
+
+
+class CategorieProduitClientSerializer(serializers.ModelSerializer):
     class Meta:
         model = Categorie
 
@@ -34,7 +57,7 @@ class ImageProduitClientSerializer(serializers.ModelSerializer):
 
 
 class ProduitClientSerializer(serializers.ModelSerializer):
-    categorie = CategorieClientSerializer(
+    categorie = CategorieProduitClientSerializer(
         read_only=True,
     )
 
