@@ -346,3 +346,23 @@
 :host .shell-vendeur .titre-page strong { font-size: 1.65rem; font-weight: 800; letter-spacing: -.01em; }
 :host .shell-vendeur .topbar .avatar { background: #e4eefb; color: var(--v-nav, #092852); }
 @media (max-width: 760px) { :host .shell-vendeur .titre-page strong { font-size: 1.15rem; } }
+
+/* Pages client : categorie et detail produit. */
+@media (max-width: 900px) {
+  :host .shell-client:has(app-categorie-catalogue),
+  :host .shell-client:has(app-detail-produit) {
+    --mobile-primary: #145c43;
+    --mobile-border: #dce7df;
+  }
+  :host .shell-client:has(app-categorie-catalogue) .workspace,
+  :host .shell-client:has(app-detail-produit) .workspace {
+    padding: .65rem .85rem calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* Message flottant en haut de l'ecran. */
+.zone-toast{position:fixed;top:calc(env(safe-area-inset-top, 0px) + .75rem);left:0;right:0;z-index:1000;display:flex;justify-content:center;padding:0 1rem;pointer-events:none}
+.toast{max-width:28rem;padding:.75rem 1.1rem;border-radius:999px;background:#135c46;color:#fff;font-size:.9rem;font-weight:600;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:toast-entree .25s ease-out}
+.toast.erreur{border-radius:.9rem;background:#8a1a1a}
+@keyframes toast-entree{from{opacity:0;transform:translateY(-.75rem)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.toast{animation:none}}

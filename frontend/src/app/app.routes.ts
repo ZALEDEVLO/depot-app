@@ -33,6 +33,22 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'catalogue/categories/:id',
+    canActivate: [sessionWebGuard],
+    loadComponent: () =>
+      import('./features/catalogue/categorie/categorie-catalogue').then(
+        (module) => module.CategorieCatalogue,
+      ),
+  },
+  {
+    path: 'catalogue/produits/:id',
+    canActivate: [sessionWebGuard],
+    loadComponent: () =>
+      import('./features/catalogue/detail-produit/detail-produit').then(
+        (module) => module.DetailProduit,
+      ),
+  },
+  {
     path: 'panier',
     canActivate: [sessionWebGuard],
     loadComponent: () =>

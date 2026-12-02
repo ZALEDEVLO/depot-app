@@ -5,6 +5,7 @@ import { API_BASE_URL } from '../../core/config/api.config';
 import { ArticlePanier } from '../../core/panier/panier.models';
 import { VisuelCatalogue, cleImageCatalogue, selectionnerImageCatalogue } from '../catalogue/catalogue.images';
 import { milliemesPanier, quantiteAvecPas } from './panier.quantites';
+import { formaterPrix } from '../catalogue/catalogue.format';
 import { HttpErrorResponse } from '@angular/common/http';
 import {
   Component,
@@ -84,6 +85,18 @@ export class Panier {
     return total.trim() !== '' && Number.isFinite(montant)
       ? this.formatSousTotal.format(montant)
       : total;
+  }
+
+  montant(valeur: string): string {
+    return formaterPrix(valeur);
+  }
+
+  private formaterQuantite(valeur: string): string {
+    const nombre = Number(valeur);
+    if (!Number.isFinite(nombre)) {
+      return valeur;
+    }
+    return Number.isInteger(nombre) ? String(nombre) : String(nombre).replace('.', ',');
   }
 
   controleQuantite(ligneId: string): FormControl<string> {
@@ -224,7 +237,7 @@ export class Panier {
     const produit = this.detailsProduits()[article.produit_id]!;
     const valeur = quantiteAvecPas(this.controleQuantite(article.ligne_id).value, produit.pas_quantite, produit.quantite_minimale, sens);
     if (valeur === null) return;
-    this.controleQuantite(article.ligne_id).setValue(valeur);
+    this.controleQuantite(article.ligne_id).setValue(this.formaterQuantite(valeur));
     this.modifier(article.ligne_id);
   }
 
@@ -302,7 +315,7 @@ export class Panier {
       this.quantites.addControl(
         article.ligne_id,
         new FormControl(
-          article.quantite,
+          this.formaterQuantite(article.quantite),
           { nonNullable: true },
         ),
       );

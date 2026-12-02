@@ -6,6 +6,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationCancel, NavigationCancellationCode, NavigationEnd, NavigationError, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { finalize } from 'rxjs';
 import { AuthService } from './core/auth/auth.service';
+import { ToastService } from './core/notifications/toast.service';
 
 interface LienNavigation {
   readonly chemin: string;
@@ -23,6 +24,7 @@ interface LienNavigation {
 })
 export class App {
   private readonly auth = inject(AuthService);
+  readonly toast = inject(ToastService);
   readonly identiteDepot = inject(IdentiteDepotService);
   readonly identiteClient = inject(IdentiteClientService);
   private readonly router = inject(Router);
@@ -53,7 +55,7 @@ export class App {
     { chemin: '/vendeur/clients', libelle: 'Mes clients', icone: 'dp-users', exact: false },
   ];
   readonly liensClient: readonly LienNavigation[] = [
-    { chemin: '/catalogue', libelle: 'Catalogue', icone: 'dp-grid', exact: false },
+    { chemin: '/catalogue', libelle: 'Accueil', icone: 'dp-home', exact: false },
     { chemin: '/panier', libelle: 'Panier', icone: 'dp-cart', exact: false },
     { chemin: '/commandes', libelle: 'Commandes', icone: 'dp-list', exact: false },
     { chemin: '/connexion', libelle: 'Compte', icone: 'dp-user', exact: true },
@@ -77,7 +79,7 @@ export class App {
   });
   readonly estSurPageSecondaireClient = computed(() => {
     const chemin = this.cheminCourant().split(/[?#]/)[0];
-    return chemin.startsWith('/commandes/nouvelle') || /^\/commandes\/[^/]+/.test(chemin);
+    return chemin.startsWith('/commandes/nouvelle') || /^\/commandes\/[^/]+/.test(chemin) || /^\/catalogue\/(categories|produits)\//.test(chemin);
   });
   readonly etapeCoordonnees = computed(() => /^\/commandes\/nouvelle\/?$/.test(this.cheminCourant().split(/[?#]/)[0]));
 

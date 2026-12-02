@@ -23,6 +23,7 @@ import {
 import { Produit } from '../../../../core/catalogue/catalogue.models';
 import { Panier } from '../../../../core/panier/panier.models';
 import { PanierService } from '../../../../core/panier/panier.service';
+import { ToastService } from '../../../../core/notifications/toast.service';
 
 @Component({
   selector: 'app-ajout-panier',
@@ -34,6 +35,7 @@ export class AjoutPanier implements OnChanges {
   private readonly service = inject(PanierService);
   private readonly formBuilder = inject(FormBuilder);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly toast = inject(ToastService);
 
   private requeteAjout?: Subscription;
 
@@ -42,6 +44,9 @@ export class AjoutPanier implements OnChanges {
 
   @Input()
   compact = false;
+
+  @Input()
+  detail = false;
 
   readonly panierMisAJour = output<Panier>();
 
@@ -134,14 +139,58 @@ export class AjoutPanier implements OnChanges {
             `Total du panier : ${panier.total}.`,
           );
 
+          this.toast.afficher('Produit ajout\u00e9 au panier.');
           this.panierMisAJour.emit(panier);
         },
         error: (erreur: unknown) => {
+          this.toast.afficher(this.messageErreur(erreur), 'erreur', 4000);
           this.erreur.set(
             this.messageErreur(erreur),
           );
         },
       });
+  }
+
+  etiquetteBouton(): string | null {
+    if (!this.compact) {
+      return null;
+    }
+    return this.disponible()
+      ? 'Ajouter ' + this.produit.nom + ' au panier'
+      : 'Indisponible : ' + this.produit.nom + ' \u2014 Rupture de stock';
+  }
+
+  titreBouton(): string | null {
+    return this.compact
+      ? 'Quantit\u00e9 ajout\u00e9e : 1 ' + this.produit.unite_vente
+      : null;
+  }
+
+  augmenter(): void {
+    this.changerQuantite(1);
+  }
+
+  diminuer(): void {
+    this.changerQuantite(-1);
+  }
+
+  private changerQuantite(sens: 1 | -1): void {
+    const brute = this.formulaire.controls.quantite.value.trim().replace(',', '.');
+    const actuelle = Number(brute);
+    let suivante: number;
+    if (!Number.isFinite(actuelle) || actuelle <= 0) {
+      suivante = 1;
+    } else if (sens === 1) {
+      suivante = actuelle < 1 ? 1 : Math.floor(actuelle) + 1;
+    } else if (actuelle > 1) {
+      suivante = Math.ceil(actuelle) - 1;
+    } else if (actuelle === 1 && Number(this.produit.quantite_minimale) <= 0.5) {
+      suivante = 0.5;
+    } else {
+      suivante = actuelle;
+    }
+    this.formulaire.controls.quantite.setValue(String(suivante));
+    this.erreur.set('');
   }
 
   private messageErreur(erreur: unknown): string {

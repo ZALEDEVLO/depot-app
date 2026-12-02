@@ -1,127 +1,100 @@
-<section aria-labelledby="titre-catalogue">
+<section class="accueil" aria-labelledby="titre-accueil">
   <header class="entete">
-    <h2 id="titre-catalogue">Catalogue</h2>
+    <div class="ligne-bienvenue">
+      <h2 id="titre-accueil">
+        <span class="texte">{{ messageBienvenue() }}</span>
+        <svg class="salut" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+      </h2>
+      <app-bouton-panier />
+    </div>
+    <app-barre-recherche-icone invite="Que souhaitez-vous commander ?" (recherche)="rechercher($event)" />
   </header>
 
-  <form class="filtres" [formGroup]="formulaire" (ngSubmit)="rechercher()">
-    <label class="visuellement-masque" for="recherche">Rechercher un produit par nom ou référence</label>
-    <div class="barre-recherche">
-      <button class="loupe-recherche" type="submit" aria-label="Rechercher" title="Rechercher">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-      </button>
-      <input id="recherche" type="search" formControlName="search" placeholder="Rechercher un produit" enterkeyhint="search" />
-    </div>
-  </form>
-
-  <div class="categories-catalogue" role="group" aria-label="Filtrer les produits par catégorie">
-    <button class="pastille-categorie" type="button" data-categorie=""
-      [class.selectionnee]="formulaire.controls.categorie.value === ''"
-      [attr.aria-pressed]="formulaire.controls.categorie.value === ''"
-      (click)="selectionnerCategorie('')">Tous</button>
-    @for (categorie of categories(); track categorie.id) {
-      <button class="pastille-categorie" type="button" [attr.data-categorie]="categorie.id"
-        [class.selectionnee]="formulaire.controls.categorie.value === categorie.id"
-        [attr.aria-pressed]="formulaire.controls.categorie.value === categorie.id"
-        (click)="selectionnerCategorie(categorie.id)">{{ categorie.nom }}</button>
-    }
-  </div>
-
-  @if (chargementCategories()) {
-  <p role="status">Chargement des catégories…</p>
-  }
-
-  @if (erreurCategories()) {
-  <div class="message erreur">
-    <p role="alert">{{ erreurCategories() }}</p>
-
-    <button
-      type="button"
-      (click)="chargerCategories()"
-      [disabled]="chargementCategories()"
-    >
-      Réessayer les catégories
-    </button>
-  </div>
-  } @else if (autresCategories()) {
-  <button
-    type="button"
-    class="secondaire"
-    (click)="chargerCategories()"
-    [disabled]="chargementCategories()"
-  >
-    Charger plus de catégories
-  </button>
-  }
-
-  <div
-    class="resultats"
-    [attr.aria-busy]="chargement()"
-  >
-    @if (chargement()) {
-    <p role="status">Chargement des produits…</p>
-    } @else if (erreur()) {
-    <div class="message erreur">
-      <p role="alert">{{ erreur() }}</p>
-
-      <button type="button" (click)="reessayer()">
-        Réessayer
-      </button>
-    </div>
-    } @else if (page(); as resultat) {
-    <p class="compteur visuellement-masque" role="status">
-      {{ resultat.count }} produit(s) trouvé(s)
-    </p>
-
-    @if (resultat.results.length === 0) {
-    <div class="message vide">
-      <h3>Aucun produit à afficher</h3>
-      <p>
-        Aucun produit ne correspond à cette recherche,
-        ou le dépôt n’a pas encore publié de produits.
-      </p>
-    </div>
-    } @else {
-    <div class="grille">
-      @for (produit of resultat.results; track produit.id) {
-      <article class="produit">
-        <div class="photo-produit">
-          @if (visuelProduit(produit); as visuel) {
-            <img [src]="visuel.url" [alt]="visuel.alternatif" loading="lazy" decoding="async" (error)="signalerErreurImage(produit.id, visuel.url)" />
-          } @else {
-            <div class="sans-photo" role="img" [attr.aria-label]="'Photo indisponible pour ' + produit.nom">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9" /></svg>
-              <span>Photo indisponible</span>
-            </div>
+  @if (!rechercheActive() && categoriesBandeau().length > 0) {
+  <div class="bandeau" role="region" aria-roledescription="carrousel" aria-label="Cat&eacute;gories disponibles"
+    (mouseenter)="arreterBandeau()" (mouseleave)="reprendreBandeau()"
+    (touchstart)="arreterBandeau()" (touchend)="reprendreBandeau()"
+    (focusin)="arreterBandeau()" (focusout)="reprendreBandeau()">
+    <div class="piste" #piste (scroll)="surDefilement()">
+      @for (categorie of categoriesBandeau(); track categorie.id; let i = $index) {
+      <article class="diapo" [attr.aria-label]="(i + 1) + ' sur ' + categoriesBandeau().length">
+        <div class="texte-diapo">
+          <h3>{{ categorie.nom }}</h3>
+          @if (categorie.description) {
+          <p>{{ categorie.description }}</p>
           }
+          <a class="voir" [routerLink]="['/catalogue/categories', categorie.id]">Voir</a>
         </div>
-
-        <h3>{{ produit.nom }}</h3>
-        <p class="prix-produit"><span class="visuellement-masque">Prix unitaire : </span><strong>{{ produit.prix }}</strong><span class="unite-produit"> / {{ produit.unite_vente }}</span></p>
-        <app-ajout-panier [produit]="produit" [compact]="true" />
+        @if (visuelCategorie(categorie); as visuel) {
+        <img class="image-diapo" [src]="visuel.url" alt="" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
+        }
       </article>
       }
     </div>
-    }
-
-    <nav class="pagination" aria-label="Pages des produits">
-      <button
-        type="button"
-        [disabled]="!resultat.previous"
-        (click)="precedente()"
-      >
-        Précédente
-      </button>
-
-      <span>Page {{ pageCourante() }}</span>
-
-      <button
-        type="button"
-        [disabled]="!resultat.next"
-        (click)="suivante()"
-      >
-        Suivante
-      </button>
-    </nav>
-    }
+    <div class="points" role="group" aria-label="Choisir une diapositive du bandeau">
+      @for (categorie of categoriesBandeau(); track categorie.id; let i = $index) {
+      <button type="button" [class.actif]="i === indexBandeau()" [attr.aria-label]="'Afficher la diapositive ' + (i + 1)"
+        [attr.aria-current]="i === indexBandeau() ? 'true' : null" (click)="aller(i)"></button>
+      }
+    </div>
   </div>
+  }
+
+  @if (!rechercheActive()) {
+    @if (categories().length > 0) {
+    <section class="section" aria-labelledby="titre-categories">
+      <h3 id="titre-categories" class="titre-section">Cat&eacute;gories</h3>
+      <ul class="categories">
+        @for (categorie of categories(); track categorie.id) {
+        <li>
+          <a class="carte-categorie" [routerLink]="['/catalogue/categories', categorie.id]">
+            <span class="vignette">
+              @if (visuelCategorie(categorie); as visuel) {
+              <img [src]="visuel.url" alt="" loading="lazy" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
+              } @else {
+              <span class="initiale" aria-hidden="true">{{ categorie.nom.charAt(0) }}</span>
+              }
+            </span>
+            <span class="nom-categorie">{{ categorie.nom }}</span>
+          </a>
+        </li>
+        }
+      </ul>
+    </section>
+    } @else if (erreurCategories()) {
+    <p class="message erreur" role="alert">{{ erreurCategories() }}</p>
+    }
+  }
+
+  <section class="section" aria-labelledby="titre-produits" [attr.aria-busy]="chargement()">
+    <h3 id="titre-produits" class="titre-section">
+      @if (rechercheActive()) { R&eacute;sultats } @else { Produits }
+    </h3>
+
+    @if (erreur()) {
+    <div class="message erreur">
+      <p role="alert">{{ erreur() }}</p>
+      <button type="button" (click)="reessayer()">R&eacute;essayer</button>
+    </div>
+    }
+
+    @if (produits().length > 0) {
+    <p class="visuellement-masque" role="status">{{ total() }} produit(s) trouv&eacute;(s)</p>
+    <div class="grille">
+      @for (produit of produits(); track produit.id) {
+      <app-carte-produit [produit]="produit" />
+      }
+    </div>
+    @if (autresProduits()) {
+    <button class="secondaire" type="button" (click)="chargerPlus()" [disabled]="chargement()">Voir plus de produits</button>
+    }
+    } @else if (chargement()) {
+    <p role="status">Chargement des produits...</p>
+    } @else if (!erreur()) {
+    <div class="message vide">
+      <h4>Aucun produit &agrave; afficher</h4>
+      <p>Aucun produit ne correspond &agrave; cette recherche, ou le d&eacute;p&ocirc;t n&rsquo;a pas encore publi&eacute; de produits.</p>
+    </div>
+    }
+  </section>
 </section>
