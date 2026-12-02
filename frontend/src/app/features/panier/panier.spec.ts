@@ -131,11 +131,11 @@ describe('Panier', () => {
 
     expect(element().textContent).toContain('Sac de riz');
     expect(element().textContent).toContain('15000.00');
-    expect(element().textContent).toContain('30000.00');
+    expect(element().textContent?.replace(/\s/g, ' ')).toContain('30 000 FCFA');
 
     expect(
       composant.controleQuantite(ligneId).value,
-    ).toBe('2.000');
+    ).toBe('2');
   });
 
   it('modifie une quantité et affiche le panier actualisé', async () => {
@@ -168,10 +168,10 @@ describe('Panier', () => {
     expect(element().textContent).toContain(
       'Quantité mise à jour.',
     );
-    expect(element().textContent).toContain('45000.00');
+    expect(element().textContent?.replace(/\s/g, ' ')).toContain('45 000 FCFA');
     expect(
       composant.controleQuantite(ligneId).value,
-    ).toBe('3.000');
+    ).toBe('3');
   });
 
   it('refuse les quantités localement invalides', async () => {

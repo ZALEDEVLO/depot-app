@@ -75,3 +75,6 @@ Thumbs.db
 # Sauvegardes et journaux locaux des lots
 /sauvegarde-*/
 /validation-*.txt
+
+sauvegardes/
+audit-*.txt

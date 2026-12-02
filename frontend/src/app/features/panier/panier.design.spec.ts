@@ -125,7 +125,7 @@ describe('Design mobile et raccordements du panier', () => {
     expect(ligne.querySelector('h3')?.textContent).toBe('Sac de riz');
     expect(ligne.querySelector('.prix')?.textContent).toContain('15000.00 / sac');
     expect(element().querySelector('.compteur')?.textContent).toContain('1 article(s)');
-    expect(element().querySelector('.total strong')?.textContent).toBe('30\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('30 000 FCFA');
     expect(element().querySelector('.frais')?.textContent).toBe('Frais de livraison précisés à la commande');
     expect(element().querySelector('.commander[href="/commandes/nouvelle"]')).not.toBeNull();
     expect(element().querySelector('.continuer[href="/catalogue"]')).not.toBeNull();
@@ -138,21 +138,21 @@ describe('Design mobile et raccordements du panier', () => {
     expect(image.alt).toBe('Photo du sac');
     expect(element().textContent).not.toContain('Nom actuel du catalogue');
     expect(element().querySelector('.prix')?.textContent).toContain('15000.00 / sac');
-    expect(element().querySelector('.total strong')?.textContent).toBe('30\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('30 000 FCFA');
   });
   it('augmente de deux à trois indépendamment de l’ancien pas produit', async () => {
     await charger(panierRempli, { ...detail, pas_quantite: '0.125', quantite_minimale: '0.125' });
     pas(1).click();
     const requete = httpTesting.expectOne(urlLigne);
     expect(requete.request.method).toBe('PATCH');
-    expect(requete.request.body).toEqual({ quantite: '3.000' });
+    expect(requete.request.body).toEqual({ quantite: '3' });
     requete.flush({
       ...panierRempli,
       articles: [{ ...panierRempli.articles[0], quantite: '3.000', total_ligne: '45000.00' }],
       total: '45000.00',
     });
     await fixture.whenStable();
-    expect(element().querySelector('.total strong')?.textContent).toBe('45\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('45 000 FCFA');
     httpTesting.expectNone(urlDetail);
   });
   it('ne diminue pas sous la demi-unité et ne transforme pas moins en suppression', async () => {
@@ -225,7 +225,7 @@ describe('Design mobile et raccordements du panier', () => {
     expect(pas(1).disabled).toBe(true); expect(pas(-1).disabled).toBe(true);
     expect(element().querySelector('input')).not.toBeNull();
     expect(bouton('Retirer').disabled).toBe(false);
-    expect(element().querySelector('.total strong')?.textContent).toBe('30\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('30 000 FCFA');
     expect(element().querySelector('a[href="/commandes/nouvelle"]')).not.toBeNull();
     httpTesting.expectNone(urlDetail);
   });
@@ -250,12 +250,12 @@ describe('Design mobile et raccordements du panier', () => {
   it('empêche les doubles clics sur plus et ne recalcule pas le total en attendant', async () => {
     await charger(); pas(1).click(); pas(1).click();
     const requete=httpTesting.expectOne(urlLigne);
-    expect(requete.request.body).toEqual({quantite:'3.000'});
+    expect(requete.request.body).toEqual({quantite:'3'});
     await fixture.whenStable();
-    expect(element().querySelector('.total strong')?.textContent).toBe('30\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('30 000 FCFA');
     expect(element().querySelector('a[href="/commandes/nouvelle"]')).toBeNull();
     requete.flush({...panierRempli,total:'45000.00',articles:[{...panierRempli.articles[0],quantite:'3.000'}]});
     await fixture.whenStable();
-    expect(element().querySelector('.total strong')?.textContent).toBe('45\u202f000,00');
+    expect(element().querySelector('.total strong')?.textContent?.replace(/\s/g, ' ')).toBe('45 000 FCFA');
   });
 });

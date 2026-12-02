@@ -55,7 +55,7 @@ describe('Structure mobile client - lot catalogue', () => {
 
   it('conserve les quatre onglets et la destination du compte', async () => {
     utilisateur.set(client); await fixture.whenStable();
-    expect(Array.from(element().querySelectorAll('.client-bottom a span')).map((s)=>s.textContent?.trim())).toEqual(['Catalogue','Panier','Commandes','Compte']);
+    expect(Array.from(element().querySelectorAll('.client-bottom a span')).map((s)=>s.textContent?.trim())).toEqual(['Accueil','Panier','Commandes','Compte']);
     expect(element().querySelector('.client-bottom a[href="/connexion"]')).not.toBeNull();
     expect(element().querySelector('.app-shell.shell-client')).not.toBeNull();
     expect(element().querySelector('.sidebar')).toBeNull();
