@@ -1,0 +1,1 @@
+function e(t){let r=Number(t);return Number.isFinite(r)?`${new Intl.NumberFormat(`fr-FR`,{minimumFractionDigits:0,maximumFractionDigits:2}).format(r).replace(/\u202f/g,`\xA0`)}\xA0FCFA`:t}export{e as t};
