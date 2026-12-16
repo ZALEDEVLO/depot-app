@@ -40,6 +40,7 @@ def demander_reinitialisation(*, email):
         email_template_name=(
             "comptes/emails/reset_password_email.txt"
         ),
+        html_email_template_name="comptes/emails/reset_password_email.html",
         extra_email_context={
             "reset_base_url": (
                 settings.FRONTEND_PASSWORD_RESET_URL

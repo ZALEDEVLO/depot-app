@@ -64,6 +64,22 @@ class MotDePasseServiceTests(TestCase):
             mail.outbox[0].body,
         )
 
+    def test_email_a_sujet_court_et_version_html(self):
+        demander_reinitialisation(email="reset@example.com")
+
+        message = mail.outbox[0]
+
+        self.assertEqual(
+            message.subject,
+            "Réinitialisation de votre mot de passe",
+        )
+        self.assertEqual(len(message.alternatives), 1)
+
+        contenu_html, type_contenu = message.alternatives[0]
+
+        self.assertEqual(type_contenu, "text/html")
+        self.assertIn("Choisir un nouveau mot de passe", contenu_html)
+        self.assertIn("&amp;token=", contenu_html)
     def test_email_inconnu_meme_message_sans_envoi(self):
         message_connu = demander_reinitialisation(
             email="reset@example.com"
