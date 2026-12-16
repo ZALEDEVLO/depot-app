@@ -19,6 +19,8 @@ from .views_images_vendeur import (
 )
 
 
+from .views_produits_vendeur import PromotionProduitAPIView
+
 app_name = "catalogue_vendeur_api"
 
 
@@ -78,6 +80,7 @@ urlpatterns = [
         ),
         name="produit-archiver",
     ),
+    path("produits/<uuid:pk>/promotion/", PromotionProduitAPIView.as_view(), name="produit-promotion"),
     path(
         "produits/<uuid:pk>/stock/",
         AjusterStockProduitAPIView.as_view(),

@@ -3,6 +3,7 @@ from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 
 from comptes.models import Client, Utilisateur, Vendeur
+from comptes.telephone import normaliser_telephone
 
 
 def _compte_verrouille(acteur):
@@ -43,6 +44,24 @@ def consulter_profil(*, acteur):
     return donnees_profil(utilisateur, profil)
 
 
+def _appliquer_telephone(utilisateur, profil, donnees):
+    saisi = donnees["telephone"].strip()
+    if not isinstance(profil, Client) or saisi == profil.telephone:
+        profil.telephone = saisi
+        return
+    try:
+        numero = normaliser_telephone(saisi, donnees.get("indicatif"))
+    except ValidationError as erreur:
+        raise ValidationError({"telephone": erreur.messages}) from erreur
+    if numero == profil.telephone:
+        return
+    if not utilisateur.check_password(donnees.get("mot_de_passe_actuel", "")):
+        raise ValidationError({"mot_de_passe_actuel": "Confirmez votre mot de passe actuel pour modifier votre numéro de téléphone."})
+    if Client.objects.filter(telephone=numero).exclude(pk=profil.pk).exists():
+        raise ValidationError({"telephone": "Ce numéro de téléphone est déjà utilisé."})
+    profil.telephone = numero
+
+
 @transaction.atomic
 def modifier_profil(*, acteur, donnees):
     utilisateur, profil = _compte_verrouille(acteur)
@@ -56,9 +75,10 @@ def modifier_profil(*, acteur, donnees):
         utilisateur.email = email
     if "nom" in donnees:
         utilisateur.nom = donnees["nom"].strip()
-    for champ in ("telephone", "adresse"):
-        if champ in donnees:
-            setattr(profil, champ, donnees[champ].strip())
+    if "telephone" in donnees:
+        _appliquer_telephone(utilisateur, profil, donnees)
+    if "adresse" in donnees:
+        profil.adresse = donnees["adresse"].strip()
     utilisateur.full_clean(exclude=["password"])
     profil.full_clean()
     try:

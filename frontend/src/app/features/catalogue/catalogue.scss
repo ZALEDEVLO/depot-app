@@ -52,3 +52,11 @@ a:focus-visible,button:focus-visible{outline:3px solid #1675c5;outline-offset:3p
 .points{margin-top:.75rem}
 .points button{width:.55rem;height:.55rem}
 .points button.actif{width:1.6rem}
+
+/* design v2 : titres et cartes de categories. */
+.titre-section{font-size:1.5rem;color:var(--accent);letter-spacing:-.01em}
+.categories li{flex:0 0 6.8rem}
+.carte-categorie{border-radius:1rem;box-shadow:0 3px 12px #17392d12}
+.vignette{background:#fff}
+.vignette img{object-fit:contain;padding:.4rem}
+.nom-categorie{padding:.2rem .35rem .65rem;font-size:.8rem;font-weight:700}

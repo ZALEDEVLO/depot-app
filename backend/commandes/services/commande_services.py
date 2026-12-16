@@ -111,7 +111,7 @@ def creer_commande_depuis_panier(
             })
 
         total_ligne = _arrondir_montant(
-            produit.prix * ligne.quantite,
+            produit.prix_effectif * ligne.quantite,
             )
 
         donnees_articles.append({
@@ -120,7 +120,7 @@ def creer_commande_depuis_panier(
             "nom_produit": produit.nom,
             "unite_vente": produit.unite_vente,
             "quantite": ligne.quantite,
-            "prix_unitaire": produit.prix,
+            "prix_unitaire": produit.prix_effectif,
             "total_ligne": total_ligne,
         })
 

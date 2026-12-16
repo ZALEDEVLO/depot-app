@@ -60,8 +60,11 @@ export class App {
     { chemin: '/commandes', libelle: 'Commandes', icone: 'dp-list', exact: false },
     { chemin: '/connexion', libelle: 'Compte', icone: 'dp-user', exact: true },
   ];
-  readonly inscriptionSeule = computed(() =>
+  private readonly inscriptionCreation = computed(() =>
     this.cheminCourant().split(/[?#]/)[0].replace(/\/$/, '') === '/creer-un-compte',
+  );
+  readonly inscriptionSeule = computed(
+    () => this.inscriptionCreation() || /^\/?(mot-de-passe-oublie|reinitialiser-mot-de-passe)(?:[?#/]|$)/.test(this.cheminCourant()),
   );
   readonly connexionSansBarre = computed(() => {
     const chemin = this.cheminCourant().split(/[?#]/)[0].replace(/\/$/, '');

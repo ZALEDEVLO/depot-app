@@ -7,6 +7,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Observable, finalize } from 'rxjs';
 import { ProfilCompte, ProfilCompteService } from '../../../core/auth/profil-compte.service';
+import { INDICATIFS } from '../../../core/auth/indicatifs';
 
 @Component({
   selector: 'app-fiche-compte',
@@ -30,10 +31,13 @@ export class FicheCompte {
   readonly mode = signal<'lecture' | 'profil' | 'depot' | 'securite'>('lecture');
   readonly champs = ['nom', 'email', 'telephone', 'adresse'] as const;
   readonly libelles = { nom: 'Nom complet', email: 'Adresse e-mail', telephone: 'Téléphone', adresse: 'Adresse' };
+  readonly indicatifs = INDICATIFS;
+  readonly visibles = signal<Record<string, boolean>>({});
   readonly formulaire = this.fb.nonNullable.group({
     nom: ['', [Validators.required, Validators.maxLength(150)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     telephone: ['', [Validators.required, Validators.maxLength(30)]],
+    indicatif: ['224'],
     adresse: [''],
     mot_de_passe_actuel: ['', Validators.maxLength(1024)],
   });
@@ -62,7 +66,9 @@ export class FicheCompte {
     const profil = this.profil();
     if (!profil || this.envoi() || this.bloque() || (mode === 'depot' && profil.role !== 'VENDEUR')) { return; }
     this.effacerSecrets();
-    this.formulaire.reset({ nom: profil.nom, email: profil.email, telephone: profil.telephone, adresse: profil.adresse, mot_de_passe_actuel: '' });
+    const [indicatif, numero] = profil.role === 'CLIENT' ? this.separerTelephone(profil.telephone) : ['224', profil.telephone];
+    this.formulaire.reset({ nom: profil.nom, email: profil.email, indicatif, telephone: numero, adresse: profil.adresse, mot_de_passe_actuel: '' });
+    this.visibles.set({});
     this.depot.reset({ nom_depot: profil.depot.nom_depot });
     this.mode.set(mode);
     this.information.set(''); this.erreur.set('');
@@ -84,11 +90,18 @@ export class FicheCompte {
     if (this.formulaire.invalid || (profil.role === 'VENDEUR' && !v.adresse)) {
       this.erreur.set('Vérifiez les champs obligatoires et les formats. L’adresse du vendeur est obligatoire.'); return;
     }
-    if (v.email !== profil.email && !v.mot_de_passe_actuel) {
-      this.erreur.set('Confirmez votre mot de passe actuel pour modifier l’adresse e-mail.'); return;
+    const client = profil.role === 'CLIENT';
+    const telephoneChange = client && this.canoniqueSaisi(v.indicatif, v.telephone) !== this.canoniqueStocke(profil.telephone);
+    const confirmation = v.email !== profil.email || telephoneChange;
+    if (confirmation && !v.mot_de_passe_actuel) {
+      this.erreur.set(telephoneChange
+        ? 'Confirmez votre mot de passe actuel pour modifier votre numéro de téléphone ou votre adresse e-mail.'
+        : 'Confirmez votre mot de passe actuel pour modifier l’adresse e-mail.');
+      return;
     }
-    const { mot_de_passe_actuel, ...donnees } = v;
-    this.enregistrer(this.api.modifier(v.email !== profil.email ? { ...donnees, mot_de_passe_actuel } : donnees), 'Vos informations ont été enregistrées.');
+    const { mot_de_passe_actuel, indicatif, ...base } = v;
+    const donnees = client ? (telephoneChange ? { ...base, indicatif } : { ...base, telephone: profil.telephone }) : base;
+    this.enregistrer(this.api.modifier(confirmation ? { ...donnees, mot_de_passe_actuel } : donnees), 'Vos informations ont été enregistrées.');
   }
 
   enregistrerDepot(): void {
@@ -114,6 +127,73 @@ export class FicheCompte {
       .subscribe({ next: reponse => { this.profil.set(null); this.motDePasseChange.emit(reponse.detail); }, error: erreur => this.echec(erreur) });
   }
 
+  initiales(nom: string): string {
+    const lettres = nom.trim().split(/\s+/).filter(Boolean).slice(0, 2).map(mot => mot.charAt(0));
+    return lettres.join('').toUpperCase() || '?';
+  }
+
+  formaterTelephone(tel: string): string {
+    const [code, reste] = this.separerTelephone(tel);
+    if (!tel.trim().startsWith('+') || !INDICATIFS.some(i => i.code === code)) { return tel; }
+    const groupes = [reste.slice(0, 3), ...(reste.slice(3).match(/\d{1,2}/g) ?? [])];
+    return `+${code} ${groupes.join(' ')}`.trim();
+  }
+
+  basculer(cle: string): void {
+    this.visibles.update(etat => ({ ...etat, [cle]: !etat[cle] }));
+  }
+
+  visible(cle: string): boolean {
+    return this.visibles()[cle] === true;
+  }
+
+  confirmationRequise(): boolean {
+    const profil = this.profil();
+    if (!profil) { return false; }
+    const v = this.formulaire.getRawValue();
+    const telephone = profil.role === 'CLIENT'
+      && this.canoniqueSaisi(v.indicatif, v.telephone) !== this.canoniqueStocke(profil.telephone);
+    return v.email.trim() !== profil.email || telephone;
+  }
+
+  forceMotDePasse(): { niveau: number; libelle: string } {
+    const v = this.securite.controls.nouveau_mot_de_passe.value;
+    let score = 0;
+    if (v.length >= 8) { score++; }
+    if (v.length >= 12) { score++; }
+    if (/[a-z]/.test(v) && /[A-Z]/.test(v)) { score++; }
+    if (/\d/.test(v)) { score++; }
+    if (/[^A-Za-z0-9]/.test(v)) { score++; }
+    const niveau = v.length < 8 ? 1 : score <= 2 ? 2 : score === 3 ? 3 : 4;
+    const libelles = ['', 'Mot de passe faible', 'Mot de passe moyen', 'Mot de passe correct', 'Mot de passe solide'];
+    return { niveau, libelle: libelles[niveau] };
+  }
+
+  private separerTelephone(tel: string): [string, string] {
+    const t = tel.trim();
+    if (t.startsWith('+')) {
+      const chiffres = t.slice(1);
+      const trouve = [...INDICATIFS].sort((a, b) => b.code.length - a.code.length).find(i => chiffres.startsWith(i.code));
+      if (trouve) { return [trouve.code, chiffres.slice(trouve.code.length)]; }
+    }
+    return ['224', t.replace(/^\+/, '')];
+  }
+
+  private canoniqueSaisi(indicatif: string, numero: string): string {
+    const brut = numero.trim();
+    const chiffres = brut.replace(/\D/g, '');
+    if (brut.startsWith('+')) { return `+${chiffres}`; }
+    if (brut.startsWith('00')) { return `+${chiffres.slice(2)}`; }
+    const national = chiffres.startsWith('0') && chiffres.length > 8 ? chiffres.slice(1) : chiffres;
+    return `+${indicatif}${national}`;
+  }
+
+  private canoniqueStocke(tel: string): string {
+    const t = tel.trim();
+    const chiffres = t.replace(/\D/g, '');
+    return t.startsWith('+') ? `+${chiffres}` : `+224${chiffres}`;
+  }
+
   private enregistrer(requete: Observable<ProfilCompte>, message: string): void {
     this.envoi.set(true); this.erreur.set(''); this.information.set('');
     requete.pipe(takeUntilDestroyed(this.destroyRef), finalize(() => { this.envoi.set(false); this.effacerSecrets(); }))
@@ -129,7 +209,7 @@ export class FicheCompte {
   }
 
   private effacerSecrets(): void {
-    this.formulaire.controls.mot_de_passe_actuel.reset(''); this.securite.reset();
+    this.formulaire.controls.mot_de_passe_actuel.reset(''); this.securite.reset(); this.visibles.set({});
   }
 
   private message(erreur: unknown): string {

@@ -167,3 +167,31 @@ input:focus-visible, button:focus-visible {
 .stepper .rond.plus { border-color: var(--mobile-primary, #145e48); }
 .detail .valider { min-height: 3rem; border-radius: 999px; font-size: 0.95rem; }
 .detail .aide { margin: 0; }
+
+/* design v2 : selecteur arrondi et bandeau de total (fiche produit). */
+.detail .stepper {
+  display: inline-grid;
+  grid-template-columns: 2.6rem 3.4rem 2.6rem;
+  justify-self: center;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 2px 10px #17392d1f;
+}
+.detail .stepper input { min-height: 2.6rem; padding: 0; border: 0; background: transparent; }
+.detail .stepper .rond {
+  background: var(--mobile-primary, #145e48);
+  border-color: var(--mobile-primary, #145e48);
+  color: #fff;
+}
+.total-ligne {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  border-radius: 0.7rem;
+  background: #d9ebd9;
+  color: var(--mobile-primary, #145e48);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+}

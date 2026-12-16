@@ -57,6 +57,14 @@ class ConnexionAdresseEmailThrottle(SimpleRateThrottle):
 
         email = email.strip().casefold()
 
+        if email and "@" not in email:
+            from comptes.telephone import normaliser_telephone
+
+            try:
+                email = normaliser_telephone(email)
+            except Exception:
+                pass
+
         if not email:
             return None
 
@@ -68,4 +76,55 @@ class ConnexionAdresseEmailThrottle(SimpleRateThrottle):
         return self.cache_format % {
             "scope": self.scope,
             "ident": identifiant,
+        }
+
+
+class ReinitialisationAdresseThrottle(SimpleRateThrottle):
+    scope = "reinitialisation_adresse"
+    rate = "20/hour"
+
+    def get_cache_key(self, request, view):
+        if request.method != "POST":
+            return None
+
+        return self.cache_format % {
+            "scope": self.scope,
+            "ident": _empreinte_identifiant(_adresse_reseau(request)),
+        }
+
+
+class ReinitialisationIdentifiantThrottle(SimpleRateThrottle):
+    scope = "reinitialisation_identifiant"
+    rate = "5/hour"
+
+    def get_cache_key(self, request, view):
+        if request.method != "POST":
+            return None
+
+        donnees = request.data
+
+        if not isinstance(donnees, Mapping):
+            return None
+
+        identifiant = donnees.get("identifiant")
+
+        if not isinstance(identifiant, str) or not identifiant.strip():
+            return None
+
+        identifiant = identifiant.strip().casefold()
+
+        if "@" not in identifiant:
+            from comptes.telephone import normaliser_telephone
+
+            try:
+                identifiant = normaliser_telephone(identifiant)
+            except Exception:
+                pass
+
+        return self.cache_format % {
+            "scope": self.scope,
+            "ident": _empreinte_identifiant(
+                _adresse_reseau(request),
+                identifiant,
+            ),
         }

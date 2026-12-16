@@ -18,6 +18,7 @@ class ModificationProfilSerializer(ChampsStrictsSerializer):
     nom = serializers.CharField(max_length=150, required=False)
     email = serializers.EmailField(max_length=254, required=False)
     telephone = serializers.CharField(max_length=30, required=False)
+    indicatif = serializers.CharField(max_length=6, required=False)
     adresse = serializers.CharField(allow_blank=True, required=False)
     mot_de_passe_actuel = serializers.CharField(
         write_only=True, trim_whitespace=False, max_length=1024, required=False,

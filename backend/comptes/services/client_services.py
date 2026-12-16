@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 
 from comptes.models import Client, Utilisateur, Vendeur
+from comptes.telephone import normaliser_telephone
 
 
 @transaction.atomic
@@ -14,6 +15,7 @@ def inscrire_client(
         telephone,
         adresse="",
         vendeur=None,
+        indicatif=None,
 ):
     if vendeur is None:
         vendeur = Vendeur.objects.select_related("utilisateur").first()
@@ -37,6 +39,16 @@ def inscrire_client(
     if Utilisateur.objects.filter(email__iexact=email).exists():
         raise ValidationError({
             "email": "Un compte utilise déjà cette adresse e-mail.",
+        })
+
+    try:
+        telephone = normaliser_telephone(telephone, indicatif)
+    except ValidationError as erreur:
+        raise ValidationError({"telephone": erreur.messages}) from erreur
+
+    if Client.objects.filter(telephone=telephone).exists():
+        raise ValidationError({
+            "telephone": "Ce numéro de téléphone est déjà utilisé.",
         })
 
     utilisateur = Utilisateur(
@@ -70,7 +82,7 @@ def inscrire_client(
     client = Client(
         utilisateur=utilisateur,
         vendeur=vendeur,
-        telephone=telephone.strip(),
+        telephone=telephone,
         adresse=adresse.strip(),
     )
 

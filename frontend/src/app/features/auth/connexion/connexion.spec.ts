@@ -51,6 +51,7 @@ describe('Connexion', () => {
 
     fixture = TestBed.createComponent(Connexion);
     composant = fixture.componentInstance;
+    composant.choisirMode('email');
 
     httpTesting = TestBed.inject(
       HttpTestingController,
@@ -68,7 +69,7 @@ describe('Connexion', () => {
     email = 'awa@example.com',
     motDePasse = 'Client!9-Mangue#72-Kilo',
   ): void {
-    composant.formulaire.setValue({
+    composant.formulaire.patchValue({
       email,
       mot_de_passe: motDePasse,
     });
@@ -252,7 +253,7 @@ describe('Connexion', () => {
       element().querySelector('[role="alert"]')
         ?.textContent,
     ).toContain(
-      'Adresse e-mail ou mot de passe incorrect.',
+      'Identifiant ou mot de passe incorrect.',
     );
 
     const bouton =

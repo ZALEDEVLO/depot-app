@@ -3,6 +3,8 @@ from rest_framework.exceptions import MethodNotAllowed
 from rest_framework.response import Response
 
 from catalogue.models import Produit
+from catalogue.services.produit_services import definir_promotion, retirer_promotion
+from .serializers_produits_vendeur import PromotionProduitSerializer
 from catalogue.services.produit_services import (
     ajuster_stock,
     archiver_produit,
@@ -185,4 +187,25 @@ class AjusterStockProduitAPIView(
             **serializer.validated_data,
         )
 
+        return self.reponse_produit(produit)
+
+
+class PromotionProduitAPIView(ProduitVendeurMixin, generics.GenericAPIView):
+    def post(self, request, *args, **kwargs):
+        produit = self.get_object()
+        serializer = PromotionProduitSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        donnees = serializer.validated_data
+        produit = definir_promotion(
+            acteur=request.user,
+            produit_id=produit.pk,
+            pourcentage=donnees["pourcentage"],
+            debut=donnees["debut"],
+            fin=donnees["fin"],
+        )
+        return self.reponse_produit(produit)
+
+    def delete(self, request, *args, **kwargs):
+        produit = self.get_object()
+        produit = retirer_promotion(acteur=request.user, produit_id=produit.pk)
         return self.reponse_produit(produit)

@@ -1,0 +1,167 @@
+/* Design authentification : connexion, creation de compte, mot de passe oublie. */
+:host { display: block; min-width: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.visuellement-masque { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.ecran-auth { position: relative; overflow: hidden; margin: 0 0 1rem; padding: 5.2rem 1.15rem 4.6rem; border-radius: 1.6rem; background: #fff; box-shadow: 0 2px 14px rgba(9, 40, 82, .08); color: var(--mobile-text, #17392d); }
+.ecran-auth::before, .ecran-auth::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; }
+.ecran-auth::before { top: 0; height: 4.4rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='%23145e48' d='M0 0H400V38C330 88 230 14 150 46C90 70 40 74 0 52Z'/%3E%3C/svg%3E"); }
+.ecran-auth::after { bottom: 0; height: 3.6rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='%23145e48' d='M0 90H400V52C330 2 230 76 150 44C90 20 40 16 0 38Z'/%3E%3C/svg%3E"); }
+.ecran-auth > * { position: relative; z-index: 1; }
+.ecran-auth.avec-icone { padding-top: 8.6rem; }
+.ecran-auth.avec-icone::before { height: 7.4rem; }
+.ecran-auth > .bandeau-icone { position: absolute; top: 1.7rem; left: 50%; width: 3.2rem; height: 3.2rem; margin-left: -1.6rem; fill: #fff; }
+.ecran-auth > .retour { position: absolute; top: 1.3rem; left: 1.1rem; z-index: 2; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; }
+.retour svg { width: 1.7rem; height: 1.7rem; fill: #fff; }
+
+.ecran-auth h2 { margin: .2rem 0 1rem; text-align: center; font-size: 1.7rem; font-weight: 800; letter-spacing: -.01em; color: #12392c; }
+.ecran-auth .introduction { margin: 0 0 1rem; text-align: center; font-size: .92rem; line-height: 1.5; color: #526e5d; }
+.ecran-auth label:not(.visuellement-masque) { display: block; margin: .2rem 0 .35rem; font-size: .85rem; font-weight: 600; color: #45614f; }
+
+.logo-auth { display: flex; flex-direction: column; align-items: center; margin: 0 0 .6rem; }
+.logo-svg { width: 5.2rem; height: 4rem; }
+.logo-nom { margin: 0; font-size: 1.5rem; font-weight: 900; letter-spacing: .02em; color: #145e48; }
+.logo-sous { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .8rem; font-weight: 700; letter-spacing: .45em; color: #145e48; }
+.logo-sous::before, .logo-sous::after { content: ''; width: 2rem; height: 2px; background: #145e48; }
+
+.pastille-depot { width: fit-content; margin: 0 auto 1rem; padding: .3rem .9rem; border-radius: 999px; background: #e8f1eb; color: var(--mobile-primary, #145e48); font-size: .85rem; font-weight: 700; }
+.aide-verrou { margin: -.4rem 0 .9rem; text-align: center; font-size: .8rem; color: #526e5d; }
+
+.ecran-auth .champ-icone { display: flex; align-items: center; gap: .6rem; min-height: 3.1rem; margin: 0 0 .8rem; padding: 0 .9rem; border: 1px solid #cfe0d6; border-radius: 1rem; background: #fbfdfb; }
+.ecran-auth .champ-icone:focus-within { border-color: var(--mobile-primary, #145e48); box-shadow: 0 0 0 3px rgba(20, 94, 72, .15); }
+.ecran-auth .champ-icone > svg { flex: 0 0 1.3rem; width: 1.3rem; height: 1.3rem; fill: var(--mobile-primary, #145e48); }
+.ecran-auth .champ-icone input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 3rem; padding: 0; border: 0; outline: 0; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: max(1rem, 16px); }
+.ecran-auth .champ-icone.verrouille { background: #eef4f0; color: #45614f; }
+.ecran-auth .etoile { color: #c53030; font-weight: 800; }
+.ecran-auth .oeil { flex: 0 0 auto; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; box-shadow: none; cursor: pointer; }
+.ecran-auth .oeil svg { width: 1.3rem; height: 1.3rem; fill: var(--mobile-primary, #145e48); }
+
+.ecran-auth textarea { width: 100%; min-height: 4.2rem; margin: 0 0 .8rem; padding: .7rem .9rem; border: 1px solid #cfe0d6; border-radius: 1rem; background: #fbfdfb; font: inherit; font-size: max(1rem, 16px); resize: vertical; }
+
+.ecran-auth .ligne-telephone { display: grid; grid-template-columns: minmax(8.5rem, 10.5rem) minmax(0, 1fr); gap: .5rem; margin: 0 0 .8rem; }
+.ecran-auth .ligne-telephone .champ-icone { margin: 0; }
+.ecran-auth .ligne-telephone select { width: 100%; min-height: 3.1rem; padding: 0 .8rem; border: 1px solid #cfe0d6; border-radius: 1rem; background: #fbfdfb; color: inherit; font: inherit; font-size: max(.95rem, 16px); }
+
+.ecran-auth .choix-mode { display: grid; grid-template-columns: 1fr 1fr; gap: .25rem; margin: 0 0 1rem; padding: .25rem; border-radius: 999px; background: #e8f1eb; }
+.ecran-auth .choix-mode button { min-height: 2.5rem; margin: 0; border: 0; border-radius: 999px; background: transparent; color: var(--mobile-primary, #145e48); font: inherit; font-weight: 700; cursor: pointer; }
+.ecran-auth .choix-mode button.actif { background: var(--mobile-primary, #145e48); color: #fff; }
+
+.ecran-auth button[type='submit'] { display: block; width: 100%; min-height: 3.1rem; margin: .4rem 0 0; padding: .6rem 1rem; border: 0; border-radius: 999px; background: var(--mobile-primary, #145e48); color: #fff; font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.ecran-auth button[type='submit']:disabled { opacity: .55; cursor: not-allowed; }
+.ecran-auth .lien-oubli { display: block; margin: -.3rem 0 .8rem; text-align: right; font-size: .9rem; font-weight: 600; color: var(--mobile-primary, #145e48); text-decoration: underline; }
+.ecran-auth .precision, .ecran-auth .retour-connexion, .ecran-auth .lien-retour { display: block; margin: 1rem 0 0; text-align: center; font-size: .92rem; }
+.ecran-auth a { color: var(--mobile-primary, #145e48); font-weight: 600; }
+.ecran-auth a:focus-visible, .ecran-auth button:focus-visible, .ecran-auth select:focus-visible { outline: 3px solid #1675c5; outline-offset: 3px; }
+
+.ecran-auth .message { margin: 0 0 1rem; padding: .7rem .8rem; border-radius: .8rem; font-size: .85rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ecran-auth .message.erreur, .ecran-auth p.erreur { background: #fff0f0; color: #8a1a1a; }
+.ecran-auth .message.succes { background: #e8f5ee; color: #135c46; }
+.bandeau-succes { display: flex; align-items: center; gap: .8rem; margin: 1rem 0 0; padding: .9rem 1rem; border-radius: 1rem; background: #dfeee1; color: #135c46; font-size: .9rem; line-height: 1.4; }
+.bandeau-succes svg { flex: 0 0 2rem; width: 2rem; height: 2rem; fill: #1d6b4f; }
+.bandeau-succes p { margin: 0; }
+
+/* animations : arriere-plan vivant et apparition douce des formulaires. */
+.ecran-auth {
+  border: 1px solid rgba(20, 94, 72, .08);
+  box-shadow: 0 8px 28px rgba(20, 94, 72, .14);
+  background-color: #f7fbf8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='%2368b18a' fill-opacity='.28' d='M0 0H400V50C320 96 240 24 160 58C90 86 40 84 0 62Z'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cpath fill='%2368b18a' fill-opacity='.26' d='M0 90H400V44C320-4 240 66 160 34C90 8 40 8 0 28Z'/%3E%3C/svg%3E"),
+    radial-gradient(circle at center, rgba(104, 177, 138, .20) 0, rgba(104, 177, 138, 0) 55%),
+    radial-gradient(circle at center, rgba(20, 94, 72, .10) 0, rgba(20, 94, 72, 0) 55%),
+    linear-gradient(180deg, #ffffff 0%, #f1f8f3 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 6.6rem, 100% 5.6rem, 120% 90%, 110% 80%, 100% 100%;
+  background-position: top, bottom, 0% 10%, 100% 90%, 0 0;
+  animation: derive 14s ease-in-out infinite alternate;
+}
+.ecran-auth::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23145e48'/%3E%3Cstop offset='1' stop-color='%232a8a67'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 0H400V38C330 88 230 14 150 46C90 70 40 74 0 52Z'/%3E%3C/svg%3E");
+  transform-origin: top center;
+  animation: vague-haut 9s ease-in-out infinite alternate;
+}
+.ecran-auth::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 90' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%232a8a67'/%3E%3Cstop offset='1' stop-color='%23145e48'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0 90H400V52C330 2 230 76 150 44C90 20 40 16 0 38Z'/%3E%3C/svg%3E");
+  transform-origin: bottom center;
+  animation: vague-bas 11s ease-in-out infinite alternate;
+}
+
+@keyframes derive {
+  from { background-position: top, bottom, 0% 10%, 100% 90%, 0 0; }
+  to { background-position: top, bottom, 100% 70%, 0% 20%, 0 0; }
+}
+@keyframes vague-haut {
+  from { transform: scaleX(1) translateX(0) scaleY(1); }
+  to { transform: scaleX(1.1) translateX(-3%) scaleY(1.08); }
+}
+@keyframes vague-bas {
+  from { transform: scaleX(1.1) translateX(-3%) scaleY(1.06); }
+  to { transform: scaleX(1) translateX(0) scaleY(1); }
+}
+@keyframes monter {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes flotter {
+  from { transform: translateY(0); }
+  to { transform: translateY(-5px); }
+}
+@keyframes pulsation {
+  from { transform: scale(1); }
+  to { transform: scale(1.1); }
+}
+@keyframes pop {
+  0% { opacity: 0; transform: scale(.9); }
+  60% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.ecran-auth .logo-auth,
+.ecran-auth h2,
+.ecran-auth .introduction,
+.ecran-auth .pastille-depot,
+.ecran-auth .aide-verrou,
+.ecran-auth .precision,
+.ecran-auth .retour-connexion,
+.ecran-auth .lien-retour { animation: monter .6s ease both; }
+.ecran-auth h2 { animation-delay: .08s; }
+.ecran-auth .introduction, .ecran-auth .pastille-depot { animation-delay: .14s; }
+.ecran-auth fieldset > * { animation: monter .55s ease both; }
+.ecran-auth fieldset > :nth-child(1) { animation-delay: .10s; }
+.ecran-auth fieldset > :nth-child(2) { animation-delay: .16s; }
+.ecran-auth fieldset > :nth-child(3) { animation-delay: .22s; }
+.ecran-auth fieldset > :nth-child(4) { animation-delay: .28s; }
+.ecran-auth fieldset > :nth-child(5) { animation-delay: .34s; }
+.ecran-auth fieldset > :nth-child(6) { animation-delay: .40s; }
+.ecran-auth fieldset > :nth-child(7) { animation-delay: .46s; }
+.ecran-auth fieldset > :nth-child(8) { animation-delay: .52s; }
+.ecran-auth fieldset > :nth-child(n + 9) { animation-delay: .58s; }
+.ecran-auth > form > * { animation: monter .55s ease both; animation-delay: .16s; }
+.ecran-auth .precision, .ecran-auth .retour-connexion, .ecran-auth .lien-retour { animation-delay: .6s; }
+
+.logo-svg { animation: flotter 3.6s ease-in-out infinite alternate; }
+.ecran-auth > .bandeau-icone { animation: pulsation 2.8s ease-in-out infinite alternate; }
+.bandeau-succes { animation: pop .5s ease both; }
+
+.ecran-auth .champ-icone { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.ecran-auth .champ-icone:focus-within { transform: translateY(-1px); box-shadow: 0 0 0 3px rgba(20, 94, 72, .16), 0 6px 14px rgba(20, 94, 72, .12); }
+.ecran-auth button[type='submit'] {
+  background-image: linear-gradient(135deg, #145e48 0%, #23805f 100%);
+  box-shadow: 0 8px 18px rgba(20, 94, 72, .28);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+}
+.ecran-auth button[type='submit']:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 22px rgba(20, 94, 72, .34); filter: brightness(1.05); }
+.ecran-auth button[type='submit']:active:not(:disabled) { transform: scale(.98); }
+.ecran-auth .choix-mode button { transition: background-color .25s ease, color .25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ecran-auth, .ecran-auth::before, .ecran-auth::after, .ecran-auth *, .logo-svg, .bandeau-succes {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* messages d'erreur visibles des champs */
+.ecran-auth .erreur-champ { margin: -.5rem 0 .8rem .4rem; font-size: .82rem; font-weight: 600; color: #b63434; }

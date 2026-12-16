@@ -32,7 +32,8 @@ describe('Destination après connexion réussie', () => {
   afterEach(() => http.verify());
   async function connecter(role: 'VENDEUR' | 'CLIENT'): Promise<void> {
     const fixture = TestBed.createComponent(Connexion); await fixture.whenStable();
-    fixture.componentInstance.formulaire.setValue({ email: 'compte@example.com', mot_de_passe: 'Secret!42' });
+    fixture.componentInstance.choisirMode('email');
+    fixture.componentInstance.formulaire.patchValue({ email: 'compte@example.com', mot_de_passe: 'Secret!42' });
     fixture.componentInstance.connecter();
     http.expectOne({ method: 'GET', url: '/api/comptes/session-web/' }).flush({ csrf: 'csrf' });
     const utilisateur = { id: 'compte', nom: 'Compte', email: 'compte@example.com', role };

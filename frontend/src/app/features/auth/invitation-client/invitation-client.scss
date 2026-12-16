@@ -20,3 +20,10 @@ a { color: #145c43; }
 .inscription-client fieldset:disabled button { opacity: .6; }
 .retour-connexion { margin: 1rem 0 0; text-align: center; }
 .inscription-client :is(input, textarea, button, a):focus-visible { outline: 3px solid #1675c5; outline-offset: 2px; }
+
+/* indicatif : liste des pays a cote du numero. */
+select { display: block; width: 100%; box-sizing: border-box; min-height: 2.75rem; border: 1px solid #b7cfc0; border-radius: .5rem; padding: .6rem; background: #fff; font: inherit; }
+.inscription-client select { padding: .7rem .8rem; font-size: max(1rem, 16px); }
+.inscription-client :is(select):focus-visible { outline: 3px solid #1675c5; outline-offset: 2px; }
+.ligne-telephone { display: grid; grid-template-columns: minmax(8.5rem, 11rem) minmax(0, 1fr); gap: .5rem; }
+.ligne-telephone select, .ligne-telephone input { width: 100%; box-sizing: border-box; }

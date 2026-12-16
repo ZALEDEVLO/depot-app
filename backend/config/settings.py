@@ -230,3 +230,24 @@ FRONTEND_PASSWORD_RESET_URL = (
 )
 
 PASSWORD_RESET_TIMEOUT = 30 * 60
+
+# --- E-mail (Brevo SMTP) et connexion par telephone (lot authentification) ---
+_cle_smtp = os.environ.get("BREVO_SMTP_CLE", "").strip()
+if _cle_smtp:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+    EMAIL_HOST = os.environ.get("BREVO_SMTP_HOTE", "smtp-relay.brevo.com")
+    EMAIL_PORT = int(os.environ.get("BREVO_SMTP_PORT", "587"))
+    EMAIL_USE_TLS = True
+    EMAIL_HOST_USER = os.environ.get("BREVO_SMTP_LOGIN", "")
+    EMAIL_HOST_PASSWORD = _cle_smtp
+    EMAIL_TIMEOUT = 15
+
+_expediteur = os.environ.get("BREVO_EXPEDITEUR", "").strip()
+if _expediteur:
+    DEFAULT_FROM_EMAIL = _expediteur
+
+FRONTEND_PASSWORD_RESET_URL = os.environ.get(
+    "FRONTEND_PASSWORD_RESET_URL",
+    FRONTEND_PASSWORD_RESET_URL,
+)
+INDICATIF_PAYS_DEFAUT = os.environ.get("INDICATIF_PAYS_DEFAUT", "224")

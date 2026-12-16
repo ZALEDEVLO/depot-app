@@ -187,6 +187,20 @@ export const routes: Routes = [
       ),
   },
   {
+    path: 'mot-de-passe-oublie',
+    loadComponent: () =>
+      import('./features/auth/mot-de-passe-oublie/mot-de-passe-oublie').then(
+        (module) => module.MotDePasseOublie,
+      ),
+  },
+  {
+    path: 'reinitialiser-mot-de-passe',
+    loadComponent: () =>
+      import('./features/auth/reinitialiser-mot-de-passe/reinitialiser-mot-de-passe').then(
+        (module) => module.ReinitialiserMotDePasse,
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'connexion',
   },

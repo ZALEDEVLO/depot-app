@@ -9,7 +9,11 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from comptes.models import Utilisateur, Vendeur
-from comptes.services.invitations_client import creer_invitation, lire_invitation
+from comptes.services.invitations_client import (
+    creer_invitation,
+    creer_invitation_telephone,
+    lire_invitation,
+)
 
 
 class EmailInvitationSerializer(serializers.Serializer):
@@ -18,6 +22,11 @@ class EmailInvitationSerializer(serializers.Serializer):
 
 class JetonInvitationSerializer(serializers.Serializer):
     invitation = serializers.CharField(max_length=128)
+
+
+class TelephoneInvitationSerializer(serializers.Serializer):
+    telephone = serializers.CharField(max_length=30)
+    indicatif = serializers.CharField(max_length=5, required=False, allow_blank=True)
 
 
 @method_decorator(never_cache, name='dispatch')
@@ -32,12 +41,24 @@ class CreerInvitationClientAPIView(APIView):
         ).first()
         if vendeur is None:
             raise PermissionDenied()
-        donnees = EmailInvitationSerializer(data=request.data)
-        donnees.is_valid(raise_exception=True)
-        try:
-            jeton = creer_invitation(vendeur, donnees.validated_data['email'])
-        except DjangoValidationError as erreur:
-            raise ValidationError(erreur.message_dict) from erreur
+        if 'telephone' in request.data:
+            donnees = TelephoneInvitationSerializer(data=request.data)
+            donnees.is_valid(raise_exception=True)
+            try:
+                jeton = creer_invitation_telephone(
+                    vendeur,
+                    donnees.validated_data['telephone'],
+                    donnees.validated_data.get('indicatif') or None,
+                )
+            except DjangoValidationError as erreur:
+                raise ValidationError(erreur.message_dict) from erreur
+        else:
+            donnees = EmailInvitationSerializer(data=request.data)
+            donnees.is_valid(raise_exception=True)
+            try:
+                jeton = creer_invitation(vendeur, donnees.validated_data['email'])
+            except DjangoValidationError as erreur:
+                raise ValidationError(erreur.message_dict) from erreur
         return Response({'chemin': f'/creer-un-compte#invitation={jeton}', 'expire_dans_heures': 48},
                         status=status.HTTP_201_CREATED)
 
@@ -59,4 +80,4 @@ class VerifierInvitationClientAPIView(APIView):
                 or not lien.vendeur.utilisateur.is_active
                 or lien.vendeur.utilisateur.role != Utilisateur.Role.VENDEUR):
             raise ValidationError({'depot': 'Les inscriptions sont actuellement indisponibles.'})
-        return Response({'email': lien.email, 'nom_depot': lien.vendeur.nom_depot})
+        return Response({'email': lien.email, 'telephone': lien.telephone, 'nom_depot': lien.vendeur.nom_depot})

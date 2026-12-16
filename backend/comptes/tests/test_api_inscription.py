@@ -86,7 +86,7 @@ class InscriptionClientAPITests(APITestCase):
         ).get()
 
         self.assertEqual(client.vendeur_id, self.vendeur.pk)
-        self.assertEqual(client.telephone, "770000002")
+        self.assertEqual(client.telephone, "+224770000002")
         self.assertEqual(client.adresse, "Rufisque")
 
         self.assertTrue(
@@ -244,7 +244,7 @@ class InscriptionClientAPITests(APITestCase):
                 "invitation",
                 "mot_de_passe",
                 "confirmation_mot_de_passe",
-                "telephone",
+                
         ):
             self.assertIn(champ, reponse.data)
 

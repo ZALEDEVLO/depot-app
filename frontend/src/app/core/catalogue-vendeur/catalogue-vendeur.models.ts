@@ -18,6 +18,9 @@ export interface ProduitVendeur {
   readonly id: string;
   readonly categorie_id: string;
   readonly categorie_nom: string;
+  readonly promo_pourcentage?: string | null;
+  readonly promo_active?: boolean;
+  readonly prix_promo?: string | null;
   readonly reference: string;
   readonly nom: string;
   readonly description: string;
