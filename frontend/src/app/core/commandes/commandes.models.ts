@@ -1,3 +1,5 @@
+import type { ResumePaiement } from '../paiements/paiements.models';
+
 export type StatutCommande =
   | 'EN_ATTENTE'
   | 'CONFIRMEE'
@@ -44,6 +46,8 @@ export interface Commande {
   readonly modifie_le: string;
 
   readonly articles: readonly ArticleCommande[];
+
+  readonly paiement?: ResumePaiement | null;
 }
 
 export interface PageCommandes {

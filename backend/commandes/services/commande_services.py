@@ -425,6 +425,14 @@ def annuler_commande(*, acteur, commande_id, motif=""):
             ),
         })
 
+    if commande.paiements.filter(statut="PAYE").exists():
+        raise ValidationError({
+            "paiement": (
+                "Cette commande est déjà payée en ligne. "
+                "Un remboursement est nécessaire avant l'annulation."
+            ),
+        })
+
     if commande.statut == Commande.Statut.CONFIRMEE:
         articles = list(
             commande.articles
