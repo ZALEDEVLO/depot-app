@@ -42,6 +42,7 @@
       </dl>
     </section>
   }
+  <app-paiement-commande [commande]="commande()" />
   <button type="button" class="actualiser" [disabled]="chargement() || envoi()" (click)="actualiser()">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 3M4 15l2 3a7 7 0 0 0 12-1"/></svg>Actualiser le détail
   </button>

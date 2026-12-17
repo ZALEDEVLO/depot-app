@@ -1,0 +1,149 @@
+:host {
+  display: block;
+}
+
+.bloc-paiement {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+  margin: 0 0 8px;
+  color: #145e48;
+}
+
+.montant {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+.note {
+  color: #444;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.message {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+
+.succes {
+  background: #e6f4ee;
+  color: #145e48;
+}
+
+.erreur {
+  background: #fdecea;
+  color: #a12622;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  margin: 0 0 12px;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.paye {
+  background: #e6f4ee;
+  color: #145e48;
+}
+
+dl {
+  margin: 0;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  dt {
+    color: #555;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  min-height: 48px;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.principal {
+  background: #145e48;
+  border: 2px solid #145e48;
+  color: #fff;
+}
+
+.secondaire {
+  background: #fff;
+  border: 2px solid #145e48;
+  color: #145e48;
+}
+
+.attente {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #cfe6dc;
+  border-top-color: #145e48;
+  border-radius: 50%;
+  animation: tourner 0.9s linear infinite;
+}
+
+@keyframes tourner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 3s;
+  }
+}

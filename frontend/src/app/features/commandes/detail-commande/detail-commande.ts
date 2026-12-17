@@ -33,12 +33,14 @@ import {
 } from '../../../core/commandes/commandes.service';
 
 import { PhotoProduitCommande } from './photo-produit-commande/photo-produit-commande';
+import { PaiementCommande } from './paiement-commande/paiement-commande';
 
 @Component({
   selector: 'app-detail-commande',
   imports: [
     ReactiveFormsModule,
     PhotoProduitCommande,
+    PaiementCommande,
   ],
   templateUrl: './detail-commande.html',
   styleUrl: './detail-commande.scss',

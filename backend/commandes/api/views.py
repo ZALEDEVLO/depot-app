@@ -44,7 +44,7 @@ class CommandeClientMixin:
                 client_id=client.pk,
                 vendeur_id=client.vendeur_id,
             )
-            .prefetch_related("articles")
+            .prefetch_related("articles", "paiements")
             .order_by("-date_commande", "id")
         )
 

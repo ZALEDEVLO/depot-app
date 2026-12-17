@@ -1,0 +1,56 @@
+@if (commande()) {
+  @if (estPaye()) {
+    <section class="bloc-paiement" aria-labelledby="titre-paiement">
+      <h3 id="titre-paiement">Paiement</h3>
+      <p class="badge paye" role="status">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
+        Payée en ligne
+      </p>
+      <dl>
+        <div><dt>Montant</dt><dd>{{ montantAffiche() }}</dd></div>
+        @if (datePaiement()) {
+          <div><dt>Date</dt><dd>{{ datePaiement() }}</dd></div>
+        }
+      </dl>
+      @if (information()) {
+        <p class="message succes" role="status">{{ information() }}</p>
+      }
+    </section>
+  } @else if (peutPayer()) {
+    <section class="bloc-paiement" aria-labelledby="titre-paiement">
+      <h3 id="titre-paiement">Paiement</h3>
+      <p class="montant">{{ montantAffiche() }}</p>
+
+      @if (information()) {
+        <p class="message succes" role="status">{{ information() }}</p>
+      }
+      @if (erreur()) {
+        <p class="message erreur" role="alert">{{ erreur() }}</p>
+      }
+
+      @if (verification()) {
+        <p class="attente" role="status">
+          <span class="spinner" aria-hidden="true"></span>
+          Vérification du paiement… Ne fermez pas cet écran.
+        </p>
+      } @else if (statutPaiement() === 'EN_ATTENTE') {
+        <p class="note">
+          Un paiement est en cours pour cette commande. Si vous avez déjà payé,
+          vérifiez-le ci-dessous et ne payez pas une deuxième fois.
+        </p>
+        <div class="actions">
+          <button type="button" class="principal" (click)="verifier()">Vérifier mon paiement</button>
+          <button type="button" class="secondaire" [disabled]="chargement()" (click)="payer()">Ouvrir la page de paiement</button>
+        </div>
+      } @else {
+        <p class="note">
+          Vous serez redirigé vers PayDunya pour choisir votre moyen de paiement.
+          Vous pouvez aussi payer au retrait.
+        </p>
+        <button type="button" class="principal" [disabled]="chargement()" (click)="payer()">
+          {{ libelleBouton() }}
+        </button>
+      }
+    </section>
+  }
+}
