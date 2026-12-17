@@ -61,6 +61,14 @@ urlpatterns = [
         "api/vendeur/clients/",
         include("comptes.api.urls_vendeur"),
     ),
+    path(
+        "api/paiements/",
+        include("paiements.urls"),
+    ),
+    path(
+        "paiement/",
+        include("paiements.urls_pages"),
+    ),
 ]
 
 # Medias televerses : serveur Django local uniquement (DEBUG=True).
