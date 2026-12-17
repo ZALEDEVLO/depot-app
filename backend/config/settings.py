@@ -66,6 +66,7 @@ INSTALLED_APPS = [
     "catalogue.apps.CatalogueConfig",
     "paniers.apps.PaniersConfig",
     "commandes.apps.CommandesConfig",
+    "paiements.apps.PaiementsConfig",
     "administration.apps.AdministrationConfig",
 ]
 
@@ -251,3 +252,19 @@ FRONTEND_PASSWORD_RESET_URL = os.environ.get(
     FRONTEND_PASSWORD_RESET_URL,
 )
 INDICATIF_PAYS_DEFAUT = os.environ.get("INDICATIF_PAYS_DEFAUT", "224")
+
+# --- PayDunya (paiement en ligne) ---
+PAYDUNYA_MODE = os.environ.get("PAYDUNYA_MODE", "test").strip().lower()
+if PAYDUNYA_MODE not in {"test", "live"}:
+    PAYDUNYA_MODE = "test"
+
+PAYDUNYA_MASTER_KEY = os.environ.get("PAYDUNYA_MASTER_KEY", "").strip()
+PAYDUNYA_PRIVATE_KEY = os.environ.get("PAYDUNYA_PRIVATE_KEY", "").strip()
+PAYDUNYA_TOKEN = os.environ.get("PAYDUNYA_TOKEN", "").strip()
+
+PAYDUNYA_API_BASE_URL = (
+    "https://app.paydunya.com/api/v1"
+    if PAYDUNYA_MODE == "live"
+    else "https://app.paydunya.com/sandbox-api/v1"
+)
+PAYDUNYA_TIMEOUT_SECONDES = 15
