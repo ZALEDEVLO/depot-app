@@ -233,7 +233,7 @@ def consulter_panier(*, acteur):
         produit = ligne.produit
 
         total_ligne = (
-                produit.prix * ligne.quantite
+                produit.prix_effectif * ligne.quantite
         ).quantize(
             Decimal("0.01"),
             rounding=ROUND_HALF_UP,
@@ -259,7 +259,7 @@ def consulter_panier(*, acteur):
             "nom": produit.nom,
             "unite_vente": produit.unite_vente,
             "quantite": ligne.quantite,
-            "prix_unitaire": produit.prix,
+            "prix_unitaire": produit.prix_effectif,
             "total_ligne": total_ligne,
             "disponible": disponible,
         })

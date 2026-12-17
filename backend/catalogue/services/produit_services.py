@@ -254,3 +254,28 @@ def lister_mes_produits(
         produits = produits.filter(archive=False)
 
     return produits.order_by("-cree_le", "id")
+
+
+@transaction.atomic
+def definir_promotion(*, acteur, produit_id, pourcentage, debut, fin):
+    vendeur = obtenir_vendeur_actif(acteur=acteur)
+    produit = _produit_verrouille(vendeur=vendeur, produit_id=produit_id)
+    _refuser_si_archive(produit)
+    produit.promo_pourcentage = pourcentage
+    produit.promo_debut = debut
+    produit.promo_fin = fin
+    produit.full_clean()
+    produit.save(update_fields=["promo_pourcentage", "promo_debut", "promo_fin", "modifie_le"])
+    return produit
+
+
+@transaction.atomic
+def retirer_promotion(*, acteur, produit_id):
+    vendeur = obtenir_vendeur_actif(acteur=acteur)
+    produit = _produit_verrouille(vendeur=vendeur, produit_id=produit_id)
+    _refuser_si_archive(produit)
+    produit.promo_pourcentage = None
+    produit.promo_debut = None
+    produit.promo_fin = None
+    produit.save(update_fields=["promo_pourcentage", "promo_debut", "promo_fin", "modifie_le"])
+    return produit

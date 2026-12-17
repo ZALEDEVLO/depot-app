@@ -101,9 +101,9 @@ describe('FicheCompte client et vendeur', () => {
   });
   it('respecte l’ordre profil, dépôt et application mobile dans la maquette client', () => {
     const e = element();
-    expect(e.querySelector('#titre-profil')?.textContent).toBe('Mon profil');
-    expect(e.querySelector('.informations-depot')?.nextElementSibling?.tagName.toLowerCase()).toBe('app-application-mobile');
-    expect(e.querySelector('.actions-profil')?.textContent).toContain('Changer mon mot de passe');
+    expect(e.querySelector('#titre-profil')?.textContent?.trim()).toBe('Client Test');
+    expect(e.querySelector('.lien-securite')?.nextElementSibling?.tagName.toLowerCase()).toBe('app-application-mobile');
+    expect(e.querySelector('.lien-securite')?.textContent).toContain('Changer mon mot de passe');
   });
   it('émet une demande de déconnexion', async () => {
     const sortie = vi.fn(); page.deconnexion.subscribe(sortie);

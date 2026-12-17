@@ -1,0 +1,45 @@
+<section class="carte promo" aria-labelledby="titre-promotion">
+  <h3 id="titre-promotion">Promotion</h3>
+  @if (produit().promo_active) {
+    <p class="etat actif">Promotion en cours : -{{ produit().promo_pourcentage }} % ({{ produit().prix_promo }} au lieu de {{ produit().prix }})</p>
+  } @else if (produit().promo_pourcentage) {
+    <p class="etat">Promotion programmée ou terminée.</p>
+  } @else {
+    <p class="etat">Aucune promotion sur ce produit.</p>
+  }
+
+  <form [formGroup]="formulaire" (ngSubmit)="enregistrer()" novalidate>
+    <div class="champs">
+      <div class="champ">
+        <label for="promo-pourcentage">Remise (%)</label>
+        <input id="promo-pourcentage" type="text" inputmode="decimal" formControlName="pourcentage" placeholder="10" />
+      </div>
+      <div class="champ">
+        <label for="promo-debut">Début</label>
+        <input id="promo-debut" type="datetime-local" formControlName="debut" />
+      </div>
+      <div class="champ">
+        <label for="promo-fin">Fin</label>
+        <input id="promo-fin" type="datetime-local" formControlName="fin" />
+      </div>
+    </div>
+
+    @if (apercu(); as prixApercu) {
+      <p class="apercu">Aperçu : <s>{{ produit().prix }}</s> <strong>{{ prixApercu }}</strong></p>
+    }
+
+    @if (erreur()) {
+      <p class="message erreur" role="alert">{{ erreur() }}</p>
+    }
+    @if (information()) {
+      <p class="message succes" role="status">{{ information() }}</p>
+    }
+
+    <div class="actions">
+      <button type="submit" [disabled]="envoi()">Enregistrer la promotion</button>
+      @if (produit().promo_pourcentage) {
+        <button type="button" class="secondaire" [disabled]="envoi()" (click)="retirer()">Retirer la promotion</button>
+      }
+    </div>
+  </form>
+</section>

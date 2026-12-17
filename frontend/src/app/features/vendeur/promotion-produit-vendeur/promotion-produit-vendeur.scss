@@ -1,0 +1,17 @@
+:host { display: block; margin: 1rem 0; }
+.promo { padding: 1rem; border: 1px solid #e2ebe5; border-radius: 1rem; background: #fff; }
+h3 { margin: 0 0 0.5rem; font-size: 1.05rem; color: #17392d; }
+.etat { margin: 0 0 0.75rem; color: #526e5f; font-size: 0.9rem; }
+.etat.actif { color: #c53030; font-weight: 700; }
+.champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; }
+.champ label { display: block; margin-bottom: 0.3rem; font-size: 0.8rem; font-weight: 600; color: #45614f; }
+.champ input { width: 100%; min-height: 2.6rem; padding: 0.5rem 0.7rem; border: 1px solid #dce7df; border-radius: 0.6rem; font: inherit; box-sizing: border-box; }
+.apercu { margin: 0.75rem 0 0; color: #17392d; }
+.apercu strong { color: #c53030; }
+.message { margin: 0.75rem 0 0; padding: 0.6rem 0.8rem; border-radius: 0.6rem; font-size: 0.85rem; }
+.erreur { background: #fff0f0; color: #8a1a1a; }
+.succes { background: #e8f5ee; color: #135c46; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.actions button { min-height: 2.6rem; padding: 0.5rem 1.1rem; border: 1px solid #164e3c; border-radius: 999px; background: #164e3c; color: #fff; font-weight: 600; cursor: pointer; }
+.actions .secondaire { background: #fff; color: #164e3c; }
+.actions button:disabled { opacity: 0.5; cursor: not-allowed; }

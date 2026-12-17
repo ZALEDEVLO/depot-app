@@ -73,7 +73,7 @@ describe('Design de la liste produits vendeur', () => {
   });
   it('conserve le prix sans arrondi de présentation et retire le stock de la liste', async () => {
     await charger();
-    expect(element().querySelector('.prix')?.textContent).toBe('15000.00');
+    expect(element().querySelector('.prix')?.textContent?.trim()).toBe('15000.00');
     expect(element().querySelector('.stock')).toBeNull();
     expect(composant.page()?.results[0].stock).toBe('10.000');
   });

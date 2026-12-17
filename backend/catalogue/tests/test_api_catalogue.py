@@ -189,6 +189,51 @@ class CatalogueClientAPITests(APITestCase):
             "Alimentation",
         )
 
+    def test_categorie_expose_image_du_produit_publie(self):
+        reponse = self.client.get(self.url_categories)
+
+        self.assertEqual(reponse.status_code, 200)
+        categorie = reponse.data["results"][0]
+        self.assertTrue(categorie["image"])
+        self.assertIn("tests/riz.jpg", categorie["image"])
+
+    def test_categorie_ignore_images_produits_non_publies(self):
+        categorie = Categorie.objects.create(
+            vendeur=self.vendeur,
+            nom="Boissons",
+            ordre_affichage=2,
+        )
+        masque = Produit.objects.create(
+            vendeur=self.vendeur,
+            categorie=categorie,
+            reference="API-IMG-MASQUE-001",
+            nom="Boisson masquee",
+            prix=Decimal("500"),
+            publie=False,
+        )
+        archive = Produit.objects.create(
+            vendeur=self.vendeur,
+            categorie=categorie,
+            reference="API-IMG-ARCHIVE-001",
+            nom="Boisson archivee",
+            prix=Decimal("500"),
+            publie=False,
+            archive=True,
+        )
+        for produit in (masque, archive):
+            ImageProduit.objects.create(
+                produit=produit,
+                image=f"tests/{produit.reference}.jpg",
+                texte_alternatif=produit.nom,
+                est_principale=True,
+            )
+
+        reponse = self.client.get(self.url_categories)
+
+        self.assertEqual(reponse.status_code, 200)
+        par_nom = {c["nom"]: c for c in reponse.data["results"]}
+        self.assertFalse(par_nom["Boissons"]["image"])
+        self.assertTrue(par_nom["Alimentation"]["image"])
     def test_liste_produits_visibles_et_stock_nul(self):
         reponse = self.client.get(self.url_produits)
 

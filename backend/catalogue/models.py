@@ -1,9 +1,10 @@
 import uuid
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from django.core.exceptions import ValidationError
-from django.core.validators import MinValueValidator
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 
 class Categorie(models.Model):
@@ -138,6 +139,15 @@ class Produit(models.Model):
         validators=[MinValueValidator(Decimal("0"))],
     )
 
+    promo_pourcentage = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(Decimal("0.01")), MaxValueValidator(Decimal("90"))],
+    )
+    promo_debut = models.DateTimeField(null=True, blank=True)
+    promo_fin = models.DateTimeField(null=True, blank=True)
     publie = models.BooleanField(
         default=False,
     )
@@ -187,6 +197,20 @@ class Produit(models.Model):
             ),
         ]
 
+    def promo_est_active(self, maintenant=None):
+        if self.promo_pourcentage is None or self.promo_debut is None or self.promo_fin is None:
+            return False
+        maintenant = maintenant or timezone.now()
+        return self.promo_debut <= maintenant < self.promo_fin
+
+    @property
+    def prix_effectif(self):
+        if not self.promo_est_active():
+            return self.prix
+        remise = self.prix * self.promo_pourcentage / Decimal("100")
+        arrondi = (self.prix - remise).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+        return arrondi.quantize(Decimal("0.01"))
+
     def __str__(self):
         return f"{self.reference} - {self.nom}"
 
@@ -201,6 +225,11 @@ class Produit(models.Model):
                         "au même vendeur que le produit."
                     ),
                 })
+        if self.promo_pourcentage is not None:
+            if self.promo_debut is None or self.promo_fin is None:
+                raise ValidationError({"promo_fin": "Indiquez les dates de debut et de fin de la promotion."})
+            if self.promo_fin <= self.promo_debut:
+                raise ValidationError({"promo_fin": "La fin doit etre apres le debut."})
 
 
 class ImageProduit(models.Model):

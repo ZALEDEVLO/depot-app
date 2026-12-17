@@ -26,6 +26,9 @@
       />
       <button type="button" class="rond plus" (click)="augmenter()" aria-label="Augmenter la quantit&eacute;">+</button>
     </div>
+    @if (totalLibelle(); as total) {
+    <p class="total-ligne" aria-live="polite">{{ total }}</p>
+    }
     <p class="aide" [id]="'aide-quantite-' + produit.id">
       Quantit&eacute;s autoris&eacute;es : 0,5 puis 1, 2, 3... Unit&eacute; : {{ produit.unite_vente }}.
     </p>

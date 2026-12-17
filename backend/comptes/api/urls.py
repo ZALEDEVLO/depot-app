@@ -30,6 +30,11 @@ from .views_profil import (
     MonProfilAPIView,
 )
 
+from .views_reinitialisation import (
+    ConfirmerReinitialisationAPIView,
+    DemandeReinitialisationAPIView,
+)
+
 app_name = "comptes_api"
 
 
@@ -42,6 +47,8 @@ urlpatterns = [
     path("profil/", MonProfilAPIView.as_view(), name="mon-profil"),
     path("depot/", MonDepotAPIView.as_view(), name="mon-depot"),
     path("mot-de-passe/changer/", ChangerMotDePasseAPIView.as_view(), name="changer-mot-de-passe"),
+    path("mot-de-passe/oublie/", DemandeReinitialisationAPIView.as_view(), name="mot-de-passe-oublie"),
+    path("mot-de-passe/reinitialiser/", ConfirmerReinitialisationAPIView.as_view(), name="mot-de-passe-reinitialiser"),
     # Authentification web par session
 
     path(

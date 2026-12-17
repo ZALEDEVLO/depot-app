@@ -25,5 +25,5 @@ def angular_file(request, filename="index.html"):
 urlpatterns = [
     *backend_patterns,
     re_path(r"^(?P<filename>(?:(?:main|chunk)-[A-Za-z0-9_-]+\.js|styles-[A-Za-z0-9_-]+\.css|favicon\.ico))$", angular_file),
-    re_path(r"^(?:|(?:connexion|creer-un-compte|catalogue|panier|commandes|vendeur)(?:/[^./]+)*/?)$", angular_file),
+    re_path(r"^(?:|(?:connexion|creer-un-compte|mot-de-passe-oublie|reinitialiser-mot-de-passe|catalogue|panier|commandes|vendeur)(?:/[^./]+)*/?)$", angular_file),
 ]

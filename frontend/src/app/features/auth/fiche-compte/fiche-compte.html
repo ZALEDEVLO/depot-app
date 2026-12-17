@@ -1,4 +1,4 @@
-<div class="fiche" [class.vendeur]="profil()?.role === 'VENDEUR'">
+<div class="fiche" [class.vendeur]="profil()?.role === 'VENDEUR'" [class.client]="profil()?.role === 'CLIENT'">
   <header class="entete"><div><p class="surtitre">VOTRE ESPACE PERSONNEL</p><h2 id="titre-espace">Mon compte</h2></div></header>
   @if (information()) { <p class="message succes" role="status">{{ information() }}</p> }
   @if (erreur()) { <p class="message erreur" role="alert">{{ erreur() }}</p> }
@@ -6,30 +6,22 @@
   @if (!profil() && !chargement()) { <button type="button" (click)="charger()" [disabled]="bloque()">Réessayer</button> }
   @if (profil(); as p) {
     @if (mode() === 'lecture') {
-      <section class="carte" aria-labelledby="titre-profil">
-        <div class="profil-entete"><span class="avatar" aria-hidden="true">{{ p.nom.charAt(0) }}</span><div><h3 id="titre-profil">{{ p.role === 'CLIENT' ? 'Mon profil' : p.nom }}</h3><span class="badge">{{ p.role === 'VENDEUR' ? 'Vendeur' : 'Client' }}</span><span class="visuellement-masque">{{ p.role }}</span></div></div>
-        @if (p.role === 'CLIENT') {
-          <details class="details-profil"><summary>Mes informations personnelles</summary>
-        <dl class="coordonnees">
-          <div><dt>Nom complet</dt><dd>{{ p.nom }}</dd></div>
-          <div><dt>Adresse e-mail</dt><dd>{{ p.email }}</dd></div>
-          <div><dt>Téléphone</dt><dd>{{ p.telephone || 'Non renseigné' }}</dd></div>
-          <div><dt>Adresse</dt><dd>{{ p.adresse || 'Non renseignée' }}</dd></div>
-        </dl>
-          </details>
-          <div class="actions-profil"><button type="button" class="secondaire" (click)="ouvrir('profil')" [disabled]="envoi() || bloque()">Modifier mon profil</button><button type="button" class="lien-securite" (click)="ouvrir('securite')" [disabled]="envoi() || bloque()"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Changer mon mot de passe</button></div>
-        } @else {
-        <h4>Informations personnelles</h4>
-        <dl class="coordonnees">
-          <div><dt>Nom complet</dt><dd>{{ p.nom }}</dd></div>
-          <div><dt>Adresse e-mail</dt><dd>{{ p.email }}</dd></div>
-          <div><dt>Téléphone</dt><dd>{{ p.telephone || 'Non renseigné' }}</dd></div>
-          <div><dt>Adresse</dt><dd>{{ p.adresse || 'Non renseignée' }}</dd></div>
-        </dl>
-        <button type="button" (click)="ouvrir('profil')" [disabled]="envoi() || bloque()">Modifier mes informations</button>
-        }
-      </section>
       @if (p.role === 'CLIENT') {
+        <section class="hero-compte" aria-labelledby="titre-profil">
+          <span class="avatar-hero" aria-hidden="true">{{ initiales(p.nom) }}</span>
+          <h3 id="titre-profil">{{ p.nom }}</h3>
+          <span class="badge-hero">Client</span><span class="visuellement-masque">{{ p.role }}</span>
+        </section>
+        <section class="carte carte-infos" aria-labelledby="titre-infos">
+          <h3 id="titre-infos">Mes informations personnelles</h3>
+          <dl class="coordonnees">
+            <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>Nom complet</dt><dd>{{ p.nom }}</dd></div>
+            <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>Adresse e-mail</dt><dd>{{ p.email }}</dd></div>
+            <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" /></svg>Téléphone</dt><dd>{{ formaterTelephone(p.telephone) || 'Non renseigné' }}</dd></div>
+            <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" /></svg>Adresse</dt><dd>{{ p.adresse || 'Non renseignée' }}</dd></div>
+          </dl>
+          <div class="actions-profil"><button type="button" class="secondaire" (click)="ouvrir('profil')" [disabled]="envoi() || bloque()">Modifier mon profil</button></div>
+        </section>
         <section class="carte depot-client informations-depot" aria-labelledby="titre-informations-depot" [attr.aria-busy]="identiteClient.chargement()">
           <h3 id="titre-informations-depot">Informations du dépôt</h3>
           <div class="identite-entreprise"><img src="icons/nafore-diama-logo.png" width="64" height="64" alt="" /><div><h4>{{ identiteClient.nom() || p.depot.nom_depot }}</h4><p>Votre dépôt au quotidien</p></div></div>
@@ -39,48 +31,103 @@
             <button type="button" class="secondaire" (click)="identiteClient.charger(true)" [disabled]="identiteClient.chargement()">Réessayer les coordonnées</button>
           }
           @if (identiteClient.donnees(); as depotClient) {
-            <dl class="coordonnees coordonnees-depot"><div><dt>Adresse du dépôt</dt><dd>{{ depotClient.adresse || 'Non renseignée' }}</dd></div><div><dt>Téléphone du dépôt</dt><dd>{{ depotClient.telephone || 'Non renseigné' }}</dd></div></dl>
+            <dl class="coordonnees coordonnees-depot"><div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z" /></svg>Adresse du dépôt</dt><dd>{{ depotClient.adresse || 'Non renseignée' }}</dd></div><div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" /></svg>Téléphone du dépôt</dt><dd>{{ depotClient.telephone || 'Non renseigné' }}</dd></div></dl>
           }
         </section>
-      }
-      @if (p.role === 'CLIENT') { <app-application-mobile /> }
-      @if (p.role === 'VENDEUR') { <app-application-desktop /> }
-      <div class="secondaires">
-        @if (p.role === 'VENDEUR') {
+        <button type="button" class="ligne-action lien-securite" (click)="ouvrir('securite')" [disabled]="envoi() || bloque()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" /></svg><span>Changer mon mot de passe</span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" /></svg></button>
+        <app-application-mobile />
+      } @else {
+        <section class="carte" aria-labelledby="titre-profil">
+          <div class="profil-entete"><span class="avatar" aria-hidden="true">{{ p.nom.charAt(0) }}</span><div><h3 id="titre-profil">{{ p.nom }}</h3><span class="badge">Vendeur</span><span class="visuellement-masque">{{ p.role }}</span></div></div>
+          <h4>Informations personnelles</h4>
+          <dl class="coordonnees">
+            <div><dt>Nom complet</dt><dd>{{ p.nom }}</dd></div>
+            <div><dt>Adresse e-mail</dt><dd>{{ p.email }}</dd></div>
+            <div><dt>Téléphone</dt><dd>{{ p.telephone || 'Non renseigné' }}</dd></div>
+            <div><dt>Adresse</dt><dd>{{ p.adresse || 'Non renseignée' }}</dd></div>
+          </dl>
+          <button type="button" (click)="ouvrir('profil')" [disabled]="envoi() || bloque()">Modifier mes informations</button>
+        </section>
+        <app-application-desktop />
+        <div class="secondaires">
           <section class="carte identite-depot" aria-labelledby="titre-depot">
             <h3 id="titre-depot">Identité du dépôt</h3><p class="aide">Nom du dépôt</p><p class="nom-depot">{{ p.depot.nom_depot }}</p><p class="aide">Nom affiché à vos clients.</p>
             <button type="button" class="secondaire" (click)="ouvrir('depot')" [disabled]="envoi() || bloque()">Modifier le nom du dépôt</button>
           </section>
-        }
-        @if (p.role === 'VENDEUR') {
-        <section class="carte" aria-labelledby="titre-securite"><h3 id="titre-securite">Sécurité</h3><p>Mot de passe confidentiel</p><p class="aide">Votre mot de passe n’est jamais affiché.</p><button type="button" class="secondaire" (click)="ouvrir('securite')" [disabled]="envoi() || bloque()">Changer mon mot de passe</button></section>
-        }
-      </div>
+          <section class="carte" aria-labelledby="titre-securite"><h3 id="titre-securite">Sécurité</h3><p>Mot de passe confidentiel</p><p class="aide">Votre mot de passe n’est jamais affiché.</p><button type="button" class="secondaire" (click)="ouvrir('securite')" [disabled]="envoi() || bloque()">Changer mon mot de passe</button></section>
+        </div>
+      }
     } @else if (mode() === 'profil') {
-      <section class="carte"><h3>Modifier mes informations</h3>
-        <form [formGroup]="formulaire" (ngSubmit)="enregistrerProfil()" [attr.aria-busy]="envoi()" novalidate>
-          <fieldset [disabled]="envoi() || bloque()"><legend class="visuellement-masque">Informations personnelles</legend>
-            <div class="champs">
-              @for (champ of champs; track champ) {
-                <div class="champ" [class.large]="champ === 'adresse'">
-                  <label [for]="'profil-' + champ">{{ libelles[champ] }}{{ champ !== 'adresse' || p.role === 'VENDEUR' ? ' *' : '' }}</label>
-                  @if (champ === 'adresse') {
-                    <textarea [id]="'profil-' + champ" [formControlName]="champ" rows="3" autocomplete="street-address" [attr.aria-required]="p.role === 'VENDEUR'"></textarea>
-                  } @else {
-                    <input [id]="'profil-' + champ" [formControlName]="champ" [type]="champ === 'email' ? 'email' : champ === 'telephone' ? 'tel' : 'text'" [attr.autocomplete]="champ === 'nom' ? 'name' : champ === 'email' ? 'email' : 'tel'" [attr.maxlength]="champ === 'nom' ? 150 : champ === 'telephone' ? 30 : 254" required
-                      [attr.aria-invalid]="formulaire.controls[champ].touched && formulaire.controls[champ].invalid" [attr.aria-describedby]="'aide-profil-' + champ" />
-                  }
-                  <p class="aide" [id]="'aide-profil-' + champ">{{ formulaire.controls[champ].touched && formulaire.controls[champ].invalid ? 'Vérifiez ce champ.' : champ === 'adresse' && p.role === 'CLIENT' ? 'Facultative.' : 'Information de votre compte.' }}</p>
-                </div>
-              }
+      @if (p.role === 'CLIENT') {
+        <section class="hero-compte hero-compact">
+          <button type="button" class="retour-hero" aria-label="Retour à mon compte" (click)="annuler()" [disabled]="envoi() || bloque()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg></button>
+          <h3>Modifier mon profil</h3>
+        </section>
+        <section class="carte">
+          <form [formGroup]="formulaire" (ngSubmit)="enregistrerProfil()" [attr.aria-busy]="envoi()" novalidate>
+            <fieldset [disabled]="envoi() || bloque()"><legend class="visuellement-masque">Informations personnelles</legend>
+            <div class="champ">
+              <label for="profil-nom">Nom complet *</label>
+              <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg><input id="profil-nom" formControlName="nom" type="text" autocomplete="name" maxlength="150" required [attr.aria-invalid]="formulaire.controls.nom.touched && formulaire.controls.nom.invalid" aria-describedby="aide-profil-nom" /></div>
+              <p class="aide" id="aide-profil-nom">{{ formulaire.controls.nom.touched && formulaire.controls.nom.invalid ? 'Vérifiez ce champ.' : 'Information de votre compte.' }}</p>
             </div>
-            @if (formulaire.controls.email.value.trim() !== p.email) {
-              <div class="champ"><label for="profil-confirmation">Mot de passe actuel *</label><input id="profil-confirmation" type="password" formControlName="mot_de_passe_actuel" autocomplete="current-password" maxlength="1024" aria-describedby="aide-confirmation" /><p class="aide" id="aide-confirmation">Requis pour confirmer le changement d’adresse e-mail.</p></div>
+            <div class="champ">
+              <label for="profil-email">Adresse e-mail *</label>
+              <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg><input id="profil-email" formControlName="email" type="email" autocomplete="email" maxlength="254" required [attr.aria-invalid]="formulaire.controls.email.touched && formulaire.controls.email.invalid" aria-describedby="aide-profil-email" /></div>
+              <p class="aide" id="aide-profil-email">{{ formulaire.controls.email.touched && formulaire.controls.email.invalid ? 'Vérifiez ce champ.' : 'Information de votre compte.' }}</p>
+            </div>
+            <div class="champ">
+              <label for="profil-telephone">Téléphone *</label>
+              <div class="ligne-telephone ligne-telephone-compacte">
+                <div class="champ-indicatif"><span class="indicatif-valeur" aria-hidden="true">+{{ formulaire.controls.indicatif.value }}</span><select id="profil-indicatif" formControlName="indicatif" aria-label="Indicatif du pays">
+                  @for (pays of indicatifs; track pays.code) { <option [value]="pays.code">{{ pays.nom }} +{{ pays.code }}</option> }
+                </select></div>
+                <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" /></svg><input id="profil-telephone" formControlName="telephone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required [attr.aria-invalid]="formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid" aria-describedby="aide-profil-telephone" /></div>
+              </div>
+              <p class="aide" id="aide-profil-telephone">{{ formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid ? 'Vérifiez ce champ.' : 'Ce numéro vous sert aussi à vous connecter.' }}</p>
+            </div>
+            <div class="champ">
+              <label for="profil-adresse">Adresse (facultative)</label>
+              <textarea id="profil-adresse" formControlName="adresse" rows="3" autocomplete="street-address" aria-describedby="aide-profil-adresse"></textarea>
+              <p class="aide" id="aide-profil-adresse">Facultative.</p>
+            </div>
+            @if (confirmationRequise()) {
+              <div class="champ">
+                <label for="profil-confirmation">Mot de passe actuel *</label>
+                <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" /></svg><input id="profil-confirmation" [type]="visible('profil') ? 'text' : 'password'" formControlName="mot_de_passe_actuel" autocomplete="current-password" maxlength="1024" aria-describedby="aide-confirmation" /><button type="button" class="oeil" (click)="basculer('profil')" [attr.aria-pressed]="visible('profil')" [attr.aria-label]="visible('profil') ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">@if (visible('profil')) { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" /></svg> } @else { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" /></svg> }</button></div>
+                <p class="aide" id="aide-confirmation">Requis pour confirmer le changement d’adresse e-mail ou de téléphone.</p>
+              </div>
             }
             <div class="actions"><button type="submit">Enregistrer mes informations</button><button type="button" class="secondaire" (click)="annuler()">Annuler</button></div>
-          </fieldset>
-        </form>
-      </section>
+            </fieldset>
+          </form>
+        </section>
+      } @else {
+        <section class="carte"><h3>Modifier mes informations</h3>
+          <form [formGroup]="formulaire" (ngSubmit)="enregistrerProfil()" [attr.aria-busy]="envoi()" novalidate>
+            <fieldset [disabled]="envoi() || bloque()"><legend class="visuellement-masque">Informations personnelles</legend>
+              <div class="champs">
+                @for (champ of champs; track champ) {
+                  <div class="champ" [class.large]="champ === 'adresse'">
+                    <label [for]="'profil-' + champ">{{ libelles[champ] }}{{ champ !== 'adresse' || p.role === 'VENDEUR' ? ' *' : '' }}</label>
+                    @if (champ === 'adresse') {
+                      <textarea [id]="'profil-' + champ" [formControlName]="champ" rows="3" autocomplete="street-address" [attr.aria-required]="p.role === 'VENDEUR'"></textarea>
+                    } @else {
+                      <input [id]="'profil-' + champ" [formControlName]="champ" [type]="champ === 'email' ? 'email' : champ === 'telephone' ? 'tel' : 'text'" [attr.autocomplete]="champ === 'nom' ? 'name' : champ === 'email' ? 'email' : 'tel'" [attr.maxlength]="champ === 'nom' ? 150 : champ === 'telephone' ? 30 : 254" required
+                        [attr.aria-invalid]="formulaire.controls[champ].touched && formulaire.controls[champ].invalid" [attr.aria-describedby]="'aide-profil-' + champ" />
+                    }
+                    <p class="aide" [id]="'aide-profil-' + champ">{{ formulaire.controls[champ].touched && formulaire.controls[champ].invalid ? 'Vérifiez ce champ.' : 'Information de votre compte.' }}</p>
+                  </div>
+                }
+              </div>
+              @if (confirmationRequise()) {
+                <div class="champ"><label for="profil-confirmation">Mot de passe actuel *</label><input id="profil-confirmation" type="password" formControlName="mot_de_passe_actuel" autocomplete="current-password" maxlength="1024" aria-describedby="aide-confirmation" /><p class="aide" id="aide-confirmation">Requis pour confirmer le changement d’adresse e-mail.</p></div>
+              }
+              <div class="actions"><button type="submit">Enregistrer mes informations</button><button type="button" class="secondaire" (click)="annuler()">Annuler</button></div>
+            </fieldset>
+          </form>
+        </section>
+      }
     } @else if (mode() === 'depot' && p.role === 'VENDEUR') {
       <section class="carte"><h3>Identité du dépôt</h3>
         <form [formGroup]="depot" (ngSubmit)="enregistrerDepot()" [attr.aria-busy]="envoi()" novalidate>
@@ -88,13 +135,27 @@
         </form>
       </section>
     } @else if (mode() === 'securite') {
-      <section class="carte"><h3>Changer mon mot de passe</h3><p class="aide">Après enregistrement, reconnectez-vous avec votre nouveau mot de passe.</p>
+      @if (p.role === 'CLIENT') {
+        <section class="hero-compte hero-compact">
+          <button type="button" class="retour-hero" aria-label="Retour à mon compte" (click)="annuler()" [disabled]="envoi() || bloque()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" /></svg></button>
+          <h3>Changer mon mot de passe</h3>
+        </section>
+      }
+      <section class="carte">
+        @if (p.role !== 'CLIENT') { <h3>Changer mon mot de passe</h3> }
         <form [formGroup]="securite" (ngSubmit)="changerMotDePasse()" [attr.aria-busy]="envoi()" novalidate>
           <fieldset [disabled]="envoi() || bloque()"><legend class="visuellement-masque">Changement du mot de passe</legend>
-            <label for="securite-actuel">Mot de passe actuel *</label><input id="securite-actuel" type="password" formControlName="mot_de_passe_actuel" autocomplete="current-password" maxlength="1024" required />
-            <label for="securite-nouveau">Nouveau mot de passe *</label><input id="securite-nouveau" type="password" formControlName="nouveau_mot_de_passe" autocomplete="new-password" maxlength="1024" required aria-describedby="aide-securite" />
+            <label for="securite-actuel">Mot de passe actuel *</label>
+            <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" /></svg><input id="securite-actuel" [type]="visible('actuel') ? 'text' : 'password'" formControlName="mot_de_passe_actuel" autocomplete="current-password" maxlength="1024" required /><button type="button" class="oeil" (click)="basculer('actuel')" [attr.aria-pressed]="visible('actuel')" [attr.aria-label]="visible('actuel') ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">@if (visible('actuel')) { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" /></svg> } @else { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" /></svg> }</button></div>
+            <label for="securite-nouveau">Nouveau mot de passe *</label>
+            <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" /></svg><input id="securite-nouveau" [type]="visible('nouveau') ? 'text' : 'password'" formControlName="nouveau_mot_de_passe" autocomplete="new-password" maxlength="1024" required aria-describedby="aide-securite" /><button type="button" class="oeil" (click)="basculer('nouveau')" [attr.aria-pressed]="visible('nouveau')" [attr.aria-label]="visible('nouveau') ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">@if (visible('nouveau')) { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" /></svg> } @else { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" /></svg> }</button></div>
+            @if (securite.controls.nouveau_mot_de_passe.value) {
+              <div class="force" [attr.data-niveau]="forceMotDePasse().niveau"><div class="barres" aria-hidden="true"><span></span><span></span><span></span><span></span></div><p class="force-texte" role="status">{{ forceMotDePasse().libelle }}</p></div>
+            }
             <p class="aide" id="aide-securite">Choisissez un mot de passe différent. Le serveur vérifiera sa robustesse.</p>
-            <label for="securite-confirmation">Confirmer le nouveau mot de passe *</label><input id="securite-confirmation" type="password" formControlName="confirmation_mot_de_passe" autocomplete="new-password" maxlength="1024" required />
+            <label for="securite-confirmation">Confirmer le nouveau mot de passe *</label>
+            <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9z" /></svg><input id="securite-confirmation" [type]="visible('confirmation') ? 'text' : 'password'" formControlName="confirmation_mot_de_passe" autocomplete="new-password" maxlength="1024" required /><button type="button" class="oeil" (click)="basculer('confirmation')" [attr.aria-pressed]="visible('confirmation')" [attr.aria-label]="visible('confirmation') ? 'Masquer le mot de passe' : 'Afficher le mot de passe'">@if (visible('confirmation')) { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z" /></svg> } @else { <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" /></svg> }</button></div>
+            <p class="aide">Après enregistrement, reconnectez-vous avec votre nouveau mot de passe.</p>
             <div class="actions"><button type="submit">Changer le mot de passe</button><button type="button" class="secondaire" (click)="annuler()">Annuler</button></div>
           </fieldset>
         </form>

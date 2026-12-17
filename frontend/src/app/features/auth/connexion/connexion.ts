@@ -18,12 +18,13 @@ import { Capacitor } from '@capacitor/core';
 import { Observable, finalize } from 'rxjs';
 
 import { AuthService } from '../../../core/auth/auth.service';
+import { INDICATIFS } from '../../../core/auth/indicatifs';
 
 @Component({
   selector: 'app-connexion',
   imports: [ReactiveFormsModule, FicheCompte],
   templateUrl: './connexion.html',
-  styleUrl: './connexion.scss',
+  styleUrls: ['./connexion.scss', '../auth-design.scss'],
 })
 export class Connexion {
   private readonly auth = inject(AuthService);
@@ -60,12 +61,19 @@ export class Connexion {
   readonly erreur = signal('');
   readonly information = signal('');
 
+  readonly indicatifs = INDICATIFS;
+  readonly mdpVisible = signal(false);
+  readonly mode = signal<'email' | 'telephone'>(Connexion.modeInitial());
+
   readonly formulaire = this.formBuilder.nonNullable.group({
+    indicatif: '221',
+    telephone: '',
     email: [
       '',
       [
         Validators.required,
         Validators.email,
+        Validators.maxLength(254),
       ],
     ],
     mot_de_passe: [
@@ -76,6 +84,66 @@ export class Connexion {
       ],
     ],
   });
+
+  constructor() {
+    this.appliquerValidateurs(this.mode());
+  }
+
+  private static modeInitial(): 'email' | 'telephone' {
+    try {
+      return localStorage.getItem('mode-connexion') === 'email' ? 'email' : 'telephone';
+    } catch {
+      return 'telephone';
+    }
+  }
+
+  choisirMode(mode: 'email' | 'telephone'): void {
+    if (this.enCours()) {
+      return;
+    }
+
+    this.mode.set(mode);
+    this.erreur.set('');
+    this.appliquerValidateurs(mode);
+
+    try {
+      localStorage.setItem('mode-connexion', mode);
+    } catch {
+      // stockage indisponible : le choix n'est pas conserve
+    }
+  }
+
+  private appliquerValidateurs(mode: 'email' | 'telephone'): void {
+    const champs = this.formulaire.controls;
+
+    if (mode === 'telephone') {
+      champs.email.clearValidators();
+      champs.telephone.setValidators([Validators.required, Validators.maxLength(30)]);
+    } else {
+      champs.email.setValidators([Validators.required, Validators.email, Validators.maxLength(254)]);
+      champs.telephone.clearValidators();
+    }
+
+    champs.email.updateValueAndValidity();
+    champs.telephone.updateValueAndValidity();
+  }
+
+  private numeroComplet(): string {
+    const { indicatif, telephone } = this.formulaire.getRawValue();
+    const saisie = telephone.trim();
+
+    if (saisie.startsWith('+') || saisie.startsWith('00')) {
+      return saisie;
+    }
+
+    const national = /^0\d{8,}/.test(saisie) ? saisie.slice(1) : saisie;
+
+    return `+${indicatif}${national}`;
+  }
+
+  basculerMdp(): void {
+    this.mdpVisible.update((valeur) => !valeur);
+  }
 
   apresChangementMotDePasse(message: string): void {
     this.formulaire.controls.mot_de_passe.reset('');
@@ -102,7 +170,12 @@ export class Connexion {
 
     this.enCours.set(true);
 
-    const identifiants = this.formulaire.getRawValue();
+    const valeurs = this.formulaire.getRawValue();
+
+    const identifiants = {
+      email: this.mode() === 'telephone' ? this.numeroComplet() : valeurs.email,
+      mot_de_passe: valeurs.mot_de_passe,
+    };
 
     const connexion$: Observable<unknown> = Capacitor.isNativePlatform()
       ? this.auth.connecter(identifiants)
@@ -176,7 +249,7 @@ export class Connexion {
     }
 
     if (erreur.status === 401) {
-      return 'Adresse e-mail ou mot de passe incorrect.';
+      return 'Identifiant ou mot de passe incorrect.';
     }
 
     if (erreur.status === 429) {

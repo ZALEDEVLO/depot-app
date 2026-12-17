@@ -62,7 +62,7 @@
             <thead><tr><th scope="col">Produit</th><th scope="col">Catégorie</th><th scope="col" class="nombre">Prix</th><th scope="col">Action</th></tr></thead>
             <tbody>
               @for (produit of resultat.results; track produit.id) {
-                <tr [class.archive]="produit.archive">
+                <tr [class.archive]="produit.archive" [class.en-promo]="produit.promo_active">
                   <th scope="row"><div class="identite-produit">
                     <span class="vignette">
                       @if (imageProduit(produit); as photo) {
@@ -71,11 +71,14 @@
                       } @else {
                         <span class="sans-photo" role="img" aria-label="Sans photo"><svg class="picto" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5ZM3 8v9l9 5 9-5V8M12 13v9" /></svg></span>
                       }
+                    @if (produit.promo_active && produit.promo_pourcentage; as pct) {
+                      <span class="badge-promo">PROMO -{{ +pct }} %</span>
+                    }
                     </span>
                     <div><h4 class="nom-produit">{{ produit.nom }}</h4><p class="reference">{{ produit.reference }}</p></div>
                   </div></th>
                   <td>{{ produit.categorie_nom }}</td>
-                  <td class="nombre prix">{{ produit.prix }}</td>
+                  <td class="nombre prix">@if (produit.promo_active && produit.prix_promo; as prixPromo) { <s class="prix-barre">{{ produit.prix }}</s>{{ prixPromo }} } @else { {{ produit.prix }} }</td>
                   <td><a class="voir" [routerLink]="['/vendeur/produits', produit.id]" [attr.aria-label]="'Voir la fiche produit de ' + produit.nom">Voir</a></td>
                 </tr>
               }

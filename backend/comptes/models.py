@@ -171,6 +171,7 @@ class Client(models.Model):
 
     telephone = models.CharField(
         max_length=30,
+        unique=True,
     )
 
     adresse = models.TextField(
@@ -208,7 +209,8 @@ class Client(models.Model):
 
 class InvitationClient(models.Model):
     vendeur = models.ForeignKey(Vendeur, on_delete=models.CASCADE)
-    email = models.EmailField()
+    email = models.EmailField(blank=True, default="")
+    telephone = models.CharField(max_length=30, blank=True, default="")
     empreinte = models.CharField(max_length=64, unique=True)
     expire_le = models.DateTimeField()
     utilisee_le = models.DateTimeField(null=True, blank=True)

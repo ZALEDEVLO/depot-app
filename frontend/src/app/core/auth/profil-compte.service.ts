@@ -16,6 +16,7 @@ export interface ModificationProfil {
   readonly nom: string;
   readonly email: string;
   readonly telephone: string;
+  readonly indicatif?: string;
   readonly adresse: string;
   readonly mot_de_passe_actuel?: string;
 }
@@ -50,6 +51,9 @@ export class ProfilCompteService {
       nom: donnees.nom.trim(), email: donnees.email.trim(),
       telephone: donnees.telephone.trim(), adresse: donnees.adresse.trim(),
     };
+    if (donnees.indicatif !== undefined) {
+      corps['indicatif'] = donnees.indicatif;
+    }
     if (donnees.mot_de_passe_actuel !== undefined) {
       corps['mot_de_passe_actuel'] = donnees.mot_de_passe_actuel;
     }

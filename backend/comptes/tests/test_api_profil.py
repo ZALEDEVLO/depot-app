@@ -83,10 +83,10 @@ class ProfilCompteAPITests(APITestCase):
         self.assertIn(self.changer().status_code, (401, 403))
 
     def test_client_modifie_ses_informations_uniquement(self):
-        reponse = self.patch({"nom": " Nouveau nom ", "telephone": " 771234567 ", "adresse": " Nouvelle adresse "})
+        reponse = self.patch({"nom": " Nouveau nom ", "adresse": " Nouvelle adresse "})
         self.assertEqual(reponse.status_code, 200, reponse.data)
         self.assertEqual(reponse.data["nom"], "Nouveau nom")
-        self.assertEqual(reponse.data["telephone"], "771234567")
+        self.assertEqual(reponse.data["telephone"], "770000002")
         self.autre_user.refresh_from_db()
         self.depot.refresh_from_db()
         self.assertEqual(self.autre_user.nom, "Autre Client")

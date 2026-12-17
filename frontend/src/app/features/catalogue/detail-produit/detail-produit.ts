@@ -32,6 +32,12 @@ import { VisuelsProduit } from '../visuels-produit.service';
           <a routerLink="/catalogue">Retour &agrave; l&rsquo;accueil</a>
         </div>
       } @else if (produit(); as p) {
+        <div class="pastilles">
+          <span class="pastille stock" [class.rupture-pastille]="!disponible()">{{ disponible() ? 'En stock' : 'Rupture de stock' }}</span>
+          @if (promoActive()) {
+            <span class="pastille promo">PROMO -{{ pourcentage() }}%</span>
+          }
+        </div>
         <div class="galerie">
           @if (galerie().length > 0) {
             <div class="piste" #piste (scroll)="surDefilement()">
@@ -59,7 +65,7 @@ import { VisuelsProduit } from '../visuels-produit.service';
         <div class="infos">
           <h3 class="nom">{{ p.nom }}</h3>
           <p class="etiquette">{{ p.unite_vente }}</p>
-          <p class="prix"><span class="masque">Prix : </span>{{ prix() }}</p>
+          <p class="prix"><span class="masque">Prix : </span>@if (promoActive()) { <s class="prix-barre">{{ prix() }}</s> <span class="prix-promo">{{ prixPromo() }}</span> } @else { {{ prix() }} }</p>
           @if (p.description) {
             <p class="description">{{ p.description }}</p>
           }
@@ -112,6 +118,19 @@ import { VisuelsProduit } from '../visuels-produit.service';
     .erreur{background:#fff0f0;color:#8a1a1a}
     .masque{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
     a:focus-visible,button:focus-visible{outline:3px solid #1675c5;outline-offset:3px}
+    .galerie{position:relative}
+    .badge-promo{position:absolute;top:.7rem;left:.7rem;z-index:1;padding:.2rem .7rem;border-radius:999px;background:#c53030;color:#fff;font-size:.8rem;font-weight:800}
+    .prix-barre{margin-right:.4rem;color:#71877a;font-size:1rem;font-weight:500;text-decoration:line-through}
+    .prix-promo{color:#c53030}
+    .pastilles{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}
+    .pastille{display:inline-block;padding:.3rem .9rem;border-radius:999px;color:#fff;font-size:.85rem;font-weight:800}
+    .pastille.stock{background:#1f7a3a}
+    .pastille.rupture-pastille{background:#8a1a1a}
+    .pastille.promo{background:#d62828}
+    .prix-promo{color:inherit}
+    .prix{font-size:1.9rem}
+    .prix .prix-barre{display:block;margin:0 0 .1rem;font-size:1.1rem}
+    .description{color:var(--mobile-text,#17392d);font-size:1.05rem;line-height:1.4}
   `,
 })
 export class DetailProduit {
@@ -136,6 +155,9 @@ export class DetailProduit {
     return p ? this.visuels.toutes(p) : [];
   });
   readonly prix = computed(() => formaterPrix(this.produit()?.prix ?? '0'));
+  readonly promoActive = computed(() => this.produit()?.promo_active === true && !!this.produit()?.prix_promo);
+  readonly prixPromo = computed(() => formaterPrix(this.produit()?.prix_promo ?? this.produit()?.prix ?? '0'));
+  readonly pourcentage = computed(() => Number(Number(this.produit()?.promo_pourcentage ?? 0).toFixed(2)));
   readonly disponible = computed(() => Number(this.produit()?.stock ?? 0) > 0);
 
   constructor() {

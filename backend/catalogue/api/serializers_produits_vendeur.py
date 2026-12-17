@@ -22,6 +22,15 @@ class ProduitVendeurSerializer(serializers.ModelSerializer):
         read_only=True,
     )
 
+    promo_active = serializers.SerializerMethodField()
+    prix_promo = serializers.SerializerMethodField()
+
+    def get_promo_active(self, produit):
+        return produit.promo_est_active()
+
+    def get_prix_promo(self, produit):
+        return produit.prix_effectif if produit.promo_est_active() else None
+
     class Meta:
         model = Produit
 
@@ -43,6 +52,11 @@ class ProduitVendeurSerializer(serializers.ModelSerializer):
             "images",
             "cree_le",
             "modifie_le",
+            "promo_pourcentage",
+            "promo_debut",
+            "promo_fin",
+            "promo_active",
+            "prix_promo",
         )
 
         read_only_fields = fields
@@ -122,3 +136,19 @@ class FiltreProduitsVendeurSerializer(serializers.Serializer):
         required=False,
         default=False,
     )
+
+
+class PromotionProduitSerializer(serializers.Serializer):
+    pourcentage = serializers.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        min_value=Decimal("0.01"),
+        max_value=Decimal("90"),
+    )
+    debut = serializers.DateTimeField()
+    fin = serializers.DateTimeField()
+
+    def validate(self, donnees):
+        if donnees["fin"] <= donnees["debut"]:
+            raise serializers.ValidationError({"fin": "La fin doit etre apres le debut."})
+        return donnees

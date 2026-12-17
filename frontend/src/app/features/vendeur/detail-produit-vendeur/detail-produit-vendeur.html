@@ -37,6 +37,9 @@
       </div>
     </article>
 
+    @if (!contenu.archive) {
+      <app-promotion-produit-vendeur [produit]="contenu" (actualise)="actualiser()" />
+    }
     <section class="carte" aria-labelledby="titre-informations-produit">
       <h3 id="titre-informations-produit">Informations du produit</h3>
       <dl class="details">

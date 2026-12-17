@@ -9,10 +9,11 @@ import { CatalogueVendeurService } from '../../../core/catalogue-vendeur/catalog
 import { ImagesProduitVendeur } from '../images-produit-vendeur/images-produit-vendeur';
 import { StockProduitVendeur } from '../stock-produit-vendeur/stock-produit-vendeur';
 import { PublicationProduitVendeur } from '../publication-produit-vendeur/publication-produit-vendeur';
+import { PromotionProduitVendeur } from '../promotion-produit-vendeur/promotion-produit-vendeur';
 
 @Component({
   selector: 'app-detail-produit-vendeur',
-  imports: [DatePipe, RouterLink, ImagesProduitVendeur, StockProduitVendeur, PublicationProduitVendeur],
+  imports: [PromotionProduitVendeur, DatePipe, RouterLink, ImagesProduitVendeur, StockProduitVendeur, PublicationProduitVendeur],
   templateUrl: './detail-produit-vendeur.html',
   styleUrl: './detail-produit-vendeur.scss',
 })

@@ -24,6 +24,7 @@ import { Produit } from '../../../../core/catalogue/catalogue.models';
 import { Panier } from '../../../../core/panier/panier.models';
 import { PanierService } from '../../../../core/panier/panier.service';
 import { ToastService } from '../../../../core/notifications/toast.service';
+import { formaterPrix } from '../../catalogue.format';
 
 @Component({
   selector: 'app-ajout-panier',
@@ -149,6 +150,19 @@ export class AjoutPanier implements OnChanges {
           );
         },
       });
+  }
+
+  totalLibelle(): string | null {
+    const quantite = Number(this.formulaire.controls.quantite.value.trim().replace(',', '.'));
+    const prix = Number(this.produit.promo_active && this.produit.prix_promo ? this.produit.prix_promo : this.produit.prix);
+    if (!Number.isFinite(quantite) || quantite <= 0 || !Number.isFinite(prix)) {
+      return null;
+    }
+    const unite = (this.produit.unite_vente || 'unit\u00e9').toLowerCase();
+    const pluriel = quantite > 1 && !/s$/i.test(unite) ? unite + 's' : unite;
+    const texteQuantite = String(quantite).replace('.', ',');
+    const total = Math.round(quantite * prix * 100) / 100;
+    return `Total pour ${texteQuantite} ${pluriel} = ${formaterPrix(String(total))}`;
   }
 
   etiquetteBouton(): string | null {

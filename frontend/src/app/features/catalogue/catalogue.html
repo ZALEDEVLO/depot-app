@@ -50,7 +50,7 @@
           <a class="carte-categorie" [routerLink]="['/catalogue/categories', categorie.id]">
             <span class="vignette">
               @if (visuelCategorie(categorie); as visuel) {
-              <img [src]="visuel.url" alt="" loading="lazy" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
+              <img [src]="visuel.url" alt="" decoding="async" (error)="signalerErreurCategorie(categorie, visuel.url)" />
               } @else {
               <span class="initiale" aria-hidden="true">{{ categorie.nom.charAt(0) }}</span>
               }
@@ -68,7 +68,7 @@
 
   <section class="section" aria-labelledby="titre-produits" [attr.aria-busy]="chargement()">
     <h3 id="titre-produits" class="titre-section">
-      @if (rechercheActive()) { R&eacute;sultats } @else { Produits }
+      @if (rechercheActive()) { R&eacute;sultats } @else { Produits en gros }
     </h3>
 
     @if (erreur()) {

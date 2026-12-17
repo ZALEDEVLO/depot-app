@@ -11,7 +11,7 @@ import { AuthService } from '../../../core/auth/auth.service';
   selector: 'app-invitation-client',
   imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './invitation-client.html',
-  styleUrl: './invitation-client.scss',
+  styleUrls: ['./invitation-client.scss', '../auth-design.scss'],
 })
 export class InvitationClientPage {
   private readonly route = inject(ActivatedRoute);
@@ -29,13 +29,36 @@ export class InvitationClientPage {
   readonly erreur = signal('');
   readonly information = signal('');
   readonly lien = signal('');
-  readonly invitation = signal<{ email: string; nom_depot: string } | null>(null);
+  readonly invitation = signal<{ email: string; telephone?: string; nom_depot: string } | null>(null);
   readonly compteCree = signal(false);
   readonly resultatIncertain = signal(false);
-  readonly formulaireVendeur = this.fb.group({ email: ['', [Validators.required, Validators.email]] });
+  readonly indicatifs: readonly { code: string; nom: string }[] = [
+    { code: '224', nom: 'Guinée' },
+    { code: '223', nom: 'Mali' },
+    { code: '221', nom: 'Sénégal' },
+    { code: '225', nom: 'Côte d’Ivoire' },
+    { code: '226', nom: 'Burkina Faso' },
+    { code: '227', nom: 'Niger' },
+    { code: '228', nom: 'Togo' },
+    { code: '229', nom: 'Bénin' },
+    { code: '222', nom: 'Mauritanie' },
+    { code: '232', nom: 'Sierra Leone' },
+    { code: '231', nom: 'Liberia' },
+    { code: '220', nom: 'Gambie' },
+    { code: '245', nom: 'Guinée-Bissau' },
+    { code: '212', nom: 'Maroc' },
+    { code: '213', nom: 'Algérie' },
+    { code: '216', nom: 'Tunisie' },
+    { code: '33', nom: 'France' },
+    { code: '32', nom: 'Belgique' },
+  ];
+  readonly formulaireVendeur = this.fb.group({
+    indicatif: ['221', [Validators.required]],
+    telephone: ['', [Validators.required, Validators.maxLength(30)]],
+  });
   readonly formulaireClient = this.fb.group({
     nom: ['', [Validators.required, Validators.maxLength(150)]],
-    telephone: ['', [Validators.required, Validators.maxLength(30)]],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     adresse: [''],
     mot_de_passe: ['', [Validators.required, Validators.maxLength(1024)]],
     confirmation_mot_de_passe: ['', [Validators.required, Validators.maxLength(1024)]],
@@ -45,16 +68,27 @@ export class InvitationClientPage {
     if (!this.vendeur && this.jeton && !this.utilisateur()) this.verifier();
   }
 
+  readonly mdpVisible = signal(false);
+  readonly confirmationVisible = signal(false);
+
+  basculerMdp(): void {
+    this.mdpVisible.update((valeur) => !valeur);
+  }
+
+  basculerConfirmation(): void {
+    this.confirmationVisible.update((valeur) => !valeur);
+  }
+
   creerInvitation(): void {
     if (this.enCours() || this.utilisateur()?.role !== 'VENDEUR') return;
-    const email = this.formulaireVendeur.controls.email;
-    email.setValue(email.value.trim());
+    const telephone = this.formulaireVendeur.controls.telephone;
+    telephone.setValue(telephone.value.trim());
     this.formulaireVendeur.markAllAsTouched();
     if (this.formulaireVendeur.invalid) return;
     this.lien.set('');
     this.information.set('');
     this.envoyer<{ chemin: string; expire_dans_heures: number }>(
-      'invitations-client/', { email: email.value },
+      'invitations-client/', { indicatif: this.formulaireVendeur.controls.indicatif.value, telephone: telephone.value },
     ).subscribe({
       next: ({ chemin, expire_dans_heures }) => {
         if (!/^\/creer-un-compte#invitation=[A-Za-z0-9_-]{1,128}$/.test(chemin)) {
@@ -79,7 +113,7 @@ export class InvitationClientPage {
 
   verifier(): void {
     if (this.enCours() || !this.jeton || this.utilisateur()) return;
-    this.envoyer<{ email: string; nom_depot: string }>(
+    this.envoyer<{ email: string; telephone?: string; nom_depot: string }>(
       'invitations-client/verifier/', { invitation: this.jeton },
     ).subscribe({
       next: (invitation) => this.invitation.set(invitation),
@@ -90,7 +124,7 @@ export class InvitationClientPage {
   inscrire(): void {
     if (this.enCours() || this.compteCree() || this.resultatIncertain() || !this.invitation() || !this.jeton || this.utilisateur()) return;
     const f = this.formulaireClient;
-    for (const champ of ['nom', 'telephone', 'adresse'] as const) {
+    for (const champ of ['nom', 'email', 'adresse'] as const) {
       f.controls[champ].setValue(f.controls[champ].value.trim());
     }
     f.markAllAsTouched();
@@ -138,7 +172,7 @@ export class InvitationClientPage {
   private afficherErreur(erreur: unknown): void {
     if (erreur instanceof HttpErrorResponse && erreur.status === 400) {
       const corps = erreur.error;
-      const messages = ['invitation', 'depot', 'email', 'nom', 'telephone', 'adresse', 'mot_de_passe', 'confirmation_mot_de_passe', 'non_field_errors']
+      const messages = ['invitation', 'depot', 'email', 'nom', 'indicatif', 'telephone', 'adresse', 'mot_de_passe', 'confirmation_mot_de_passe', 'non_field_errors']
         .flatMap((cle) => [corps?.[cle]].flat())
         .filter((valeur): valeur is string => typeof valeur === 'string');
       this.erreur.set(messages.join(' ') || 'Vérifiez les informations saisies.');

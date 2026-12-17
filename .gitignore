@@ -78,3 +78,7 @@ Thumbs.db
 
 sauvegardes/
 audit-*.txt
+
+# Sauvegardes des lots et audits locaux
+.sauvegarde-*/
+lecture-*.txt

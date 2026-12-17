@@ -33,6 +33,10 @@ export interface Produit {
   readonly pas_quantite: string;
   readonly categorie: Categorie;
   readonly images: readonly ImageProduit[];
+  readonly promo_active?: boolean;
+  readonly prix_promo?: string | null;
+  readonly promo_pourcentage?: string | null;
+  readonly promo_fin?: string | null;
 }
 
 export interface ParametresPaginationCatalogue {

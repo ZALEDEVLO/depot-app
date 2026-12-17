@@ -9,11 +9,15 @@ import {
   selectionnerImageCatalogue,
 } from './catalogue.images';
 
+const DELAI_NOUVEL_ESSAI_MS = 10000;
+const ESSAIS_MAX = 3;
+
 @Injectable({ providedIn: 'root' })
 export class VisuelsProduit {
   private readonly baseApi = inject(API_BASE_URL);
   private readonly document = inject(DOCUMENT);
   private readonly indisponibles = signal<ReadonlySet<string>>(new Set<string>());
+  private readonly essais = new Map<string, number>();
 
   produit(produit: Produit): VisuelCatalogue | null {
     return selectionnerImageCatalogue(
@@ -64,5 +68,17 @@ export class VisuelsProduit {
       return;
     }
     this.indisponibles.update((courantes) => new Set([...courantes, cle]));
+    const deja = this.essais.get(cle) ?? 0;
+    if (deja >= ESSAIS_MAX) {
+      return;
+    }
+    this.essais.set(cle, deja + 1);
+    setTimeout(() => {
+      this.indisponibles.update((courantes) => {
+        const suivantes = new Set(courantes);
+        suivantes.delete(cle);
+        return suivantes;
+      });
+    }, DELAI_NOUVEL_ESSAI_MS);
   }
 }
