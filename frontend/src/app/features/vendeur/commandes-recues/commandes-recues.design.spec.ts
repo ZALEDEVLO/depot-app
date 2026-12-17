@@ -118,7 +118,8 @@ describe('Design des commandes reçues', () => {
     for (const texte of ['Client Test', 'Destinataire Test', 'client@example.com', '770000002', '770000003', '30\u00a0000 FCFA', '13/11/2026']) {
       expect(carte.textContent).toContain(texte);
     }
-    expect(carte.querySelectorAll('dl > div')).toHaveLength(8);
+    expect(carte.querySelectorAll('dl > div')).toHaveLength(9);
+    expect(carte.textContent).toContain('Non payée');
     httpTesting.expectNone((r) => r.method !== 'GET');
   });
 

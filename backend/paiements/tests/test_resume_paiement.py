@@ -1,4 +1,3 @@
-from django.test import override_settings
 from django.urls import reverse
 from rest_framework.test import APIClient
 
@@ -22,12 +21,18 @@ class ResumePaiementTests(BaseTests):
 
         self.assertEqual(resume["statut"], "PAYE")
         self.assertEqual(resume["montant"], 15000)
+        self.assertEqual(resume["origine"], "PAYDUNYA")
 
     def test_sinon_le_plus_recent(self):
         self.creer_paiement(statut=Statut.ECHEC, token="test_ancien")
         self.creer_paiement(statut=Statut.EN_ATTENTE, token="test_recent")
 
         self.assertEqual(resume_paiement(self.commande)["statut"], "EN_ATTENTE")
+
+    def test_origine_especes(self):
+        self.creer_paiement(statut=Statut.PAYE, token=None, mode="especes")
+
+        self.assertEqual(resume_paiement(self.commande)["origine"], "ESPECES")
 
     def test_le_detail_client_contient_le_resume(self):
         api = APIClient()

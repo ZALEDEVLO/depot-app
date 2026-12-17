@@ -1,6 +1,7 @@
 from django.urls import path
 
 from .views import (
+    EncaisserEspecesAPIView,
     IpnPaydunyaAPIView,
     PayerMaCommandeAPIView,
     StatutPaiementAPIView,
@@ -18,6 +19,11 @@ urlpatterns = [
         "commandes/<uuid:pk>/statut/",
         StatutPaiementAPIView.as_view(),
         name="statut",
+    ),
+    path(
+        "vendeur/commandes/<uuid:pk>/encaisser/",
+        EncaisserEspecesAPIView.as_view(),
+        name="encaisser",
     ),
     path(
         "paydunya/ipn/",

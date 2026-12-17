@@ -4,7 +4,7 @@
       <h3 id="titre-paiement">Paiement</h3>
       <p class="badge paye" role="status">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10" /></svg>
-        Payée en ligne
+        {{ resume()?.origine === 'ESPECES' ? 'Payée en espèces' : 'Payée en ligne' }}
       </p>
       <dl>
         <div><dt>Montant</dt><dd>{{ montantAffiche() }}</dd></div>

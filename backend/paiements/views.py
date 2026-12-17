@@ -4,10 +4,13 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from commandes.api.serializers_vendeur import CommandeVendeurSerializer
 from commandes.api.views import CommandeClientMixin
+from commandes.api.views_vendeur import CommandeVendeurMixin
 
 from .serializers import ActionPaiementSerializer, PaiementClientSerializer
 from .services import paydunya
+from .services.especes import enregistrer_encaissement_especes
 from .services.paiement_services import (
     adresses_paydunya,
     consulter_paiement,
@@ -69,6 +72,27 @@ class StatutPaiementAPIView(CommandeClientMixin, generics.GenericAPIView):
                 else None
             ),
         })
+
+
+class EncaisserEspecesAPIView(CommandeVendeurMixin, generics.GenericAPIView):
+    serializer_class = ActionPaiementSerializer
+
+    def post(self, request, *args, **kwargs):
+        commande = self.get_object()
+
+        enregistrer_encaissement_especes(
+            acteur=request.user,
+            commande_id=commande.pk,
+        )
+
+        commande = self.get_queryset().get(pk=commande.pk)
+
+        return Response(
+            CommandeVendeurSerializer(
+                commande,
+                context=self.get_serializer_context(),
+            ).data
+        )
 
 
 class IpnPaydunyaAPIView(APIView):

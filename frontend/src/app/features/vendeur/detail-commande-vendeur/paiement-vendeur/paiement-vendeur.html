@@ -1,0 +1,53 @@
+@if (visible()) {
+  <section class="bloc-paiement" aria-labelledby="titre-paiement-vendeur">
+    <h3 id="titre-paiement-vendeur">Paiement</h3>
+
+    <p class="etat" [attr.data-etat]="statutPaiement() ?? 'AUCUN'" role="status">
+      {{ libelleEtat() }}
+    </p>
+
+    @if (resume()) {
+      <dl>
+        <div><dt>Montant</dt><dd>{{ montantAffiche() }}</dd></div>
+        @if (datePaiement()) {
+          <div><dt>Date</dt><dd>{{ datePaiement() }}</dd></div>
+        }
+      </dl>
+    }
+
+    @if (information()) {
+      <p class="message succes" role="status">{{ information() }}</p>
+    }
+    @if (erreur()) {
+      <p class="message erreur" role="alert">{{ erreur() }}</p>
+    }
+    @if (envoi()) {
+      <p role="status">Enregistrement de l’encaissement…</p>
+    }
+
+    @if (statutPaiement() === 'EN_ATTENTE') {
+      <p class="note">
+        Un paiement en ligne est en cours. Le serveur le vérifiera avant
+        d’enregistrer un encaissement en espèces.
+      </p>
+    }
+
+    @if (peutEncaisser()) {
+      @if (confirmation()) {
+        <div class="confirmation" aria-live="polite">
+          <p>
+            Confirmez-vous avoir encaissé {{ montantAffiche() }} en espèces
+            pour la commande {{ commande()?.numero_commande }} ?
+            Cette action ne peut pas être annulée.
+          </p>
+          <div class="actions">
+            <button type="button" class="principal" (click)="encaisser()">Oui, enregistrer l’encaissement</button>
+            <button type="button" class="secondaire" (click)="revenir()">Revenir sans enregistrer</button>
+          </div>
+        </div>
+      } @else {
+        <button type="button" class="principal" (click)="preparer()">Encaissé à la réception</button>
+      }
+    }
+  </section>
+}

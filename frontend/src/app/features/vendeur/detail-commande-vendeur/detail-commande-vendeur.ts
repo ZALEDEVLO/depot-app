@@ -7,6 +7,7 @@ import { Observable, Subscription, distinctUntilChanged, finalize, map } from 'r
 import { StatutCommande } from '../../../core/commandes/commandes.models';
 import { CommandeVendeur } from '../../../core/commandes-vendeur/commandes-vendeur.models';
 import { CommandesVendeurService } from '../../../core/commandes-vendeur/commandes-vendeur.service';
+import { PaiementVendeur } from './paiement-vendeur/paiement-vendeur';
 
 type ActionVendeur = 'confirmer' | 'refuser' | 'annuler' | 'preparer' | 'prete' | 'terminer';
 interface ConfirmationAction {
@@ -19,7 +20,7 @@ interface ConfirmationAction {
 
 @Component({
   selector: 'app-detail-commande-vendeur',
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, PaiementVendeur],
   templateUrl: './detail-commande-vendeur.html',
   styleUrl: './detail-commande-vendeur.scss',
 })
@@ -251,7 +252,7 @@ export class DetailCommandeVendeur {
         const corps: unknown = erreur.error;
         if (typeof corps === 'object' && corps !== null) {
           const details = corps as Record<string, unknown>;
-          for (const champ of ['stock', 'statut', 'client', 'produit', 'articles', 'total',
+          for (const champ of ['paiement', 'stock', 'statut', 'client', 'produit', 'articles', 'total',
             'motif', 'mode_reception', 'non_field_errors', 'detail']) {
             const valeur = details[champ];
             if (typeof valeur === 'string' && valeur) return valeur;

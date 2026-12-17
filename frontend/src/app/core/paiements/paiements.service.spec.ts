@@ -70,4 +70,16 @@ describe('PaiementsService', () => {
 
     expect(recu).toBeNull();
   });
+
+  it('enregistre un encaissement en especes par un POST vendeur', () => {
+    service.encaisserEspeces(ID).subscribe();
+
+    const requete = http.expectOne((r) =>
+      r.url.endsWith(`/paiements/vendeur/commandes/${ID}/encaisser/`),
+    );
+
+    expect(requete.request.method).toBe('POST');
+
+    requete.flush({});
+  });
 });

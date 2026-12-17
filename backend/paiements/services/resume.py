@@ -11,4 +11,5 @@ def resume_paiement(commande):
         "statut": courant.statut,
         "montant": courant.montant,
         "paye_le": courant.paye_le.isoformat() if courant.paye_le else None,
+        "origine": "ESPECES" if courant.mode == "especes" else "PAYDUNYA",
     }

@@ -6,6 +6,7 @@ import {
 
 import { Observable } from 'rxjs';
 
+import { CommandeVendeur } from '../commandes-vendeur/commandes-vendeur.models';
 import { API_BASE_URL } from '../config/api.config';
 import {
   Paiement,
@@ -19,7 +20,7 @@ export class PaiementsService {
   private readonly http = inject(HttpClient);
 
   private readonly urlPaiements =
-    `${inject(API_BASE_URL).replace(/\/+$/, '')}/paiements/commandes`;
+    `${inject(API_BASE_URL).replace(/\/+$/, '')}/paiements`;
 
   payer(commandeId: string): Observable<Paiement> {
     return this.http.post<Paiement>(
@@ -34,9 +35,17 @@ export class PaiementsService {
     );
   }
 
+  encaisserEspeces(commandeId: string): Observable<CommandeVendeur> {
+    return this.http.post<CommandeVendeur>(
+      `${this.urlPaiements}/vendeur/commandes/` +
+      `${encodeURIComponent(commandeId)}/encaisser/`,
+      {},
+    );
+  }
+
   private urlCommande(commandeId: string): string {
     return (
-      `${this.urlPaiements}/` +
+      `${this.urlPaiements}/commandes/` +
       `${encodeURIComponent(commandeId)}/`
     );
   }

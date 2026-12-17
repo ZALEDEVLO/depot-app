@@ -5,10 +5,13 @@ export type StatutPaiement =
   | 'ECHEC'
   | 'ANNULE';
 
+export type OriginePaiement = 'PAYDUNYA' | 'ESPECES';
+
 export interface ResumePaiement {
   readonly statut: StatutPaiement;
   readonly montant: number;
   readonly paye_le: string | null;
+  readonly origine?: OriginePaiement;
 }
 
 export interface Paiement extends ResumePaiement {

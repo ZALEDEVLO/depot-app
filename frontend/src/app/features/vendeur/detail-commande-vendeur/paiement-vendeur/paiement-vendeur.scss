@@ -1,0 +1,100 @@
+:host {
+  display: block;
+}
+
+.bloc-paiement {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+h3 {
+  margin: 0 0 8px;
+  color: #145e48;
+}
+
+.etat {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-weight: 600;
+  margin: 0 0 12px;
+  background: #fff3e0;
+  color: #8a4b00;
+}
+
+.etat[data-etat='PAYE'] {
+  background: #e6f4ee;
+  color: #145e48;
+}
+
+.note {
+  color: #444;
+  line-height: 1.45;
+  margin: 0 0 12px;
+}
+
+.message {
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+}
+
+.succes {
+  background: #e6f4ee;
+  color: #145e48;
+}
+
+.erreur {
+  background: #fdecea;
+  color: #a12622;
+}
+
+dl {
+  margin: 0 0 12px;
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+  }
+
+  dt {
+    color: #555;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 999px;
+  padding: 0 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.principal {
+  background: #145e48;
+  border: 2px solid #145e48;
+  color: #fff;
+}
+
+.secondaire {
+  background: #fff;
+  border: 2px solid #145e48;
+  color: #145e48;
+}

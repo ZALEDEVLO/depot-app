@@ -116,6 +116,10 @@
             <dt>Total enregistré</dt>
             <dd class="total">{{ montant(commande.total) }} FCFA</dd>
           </div>
+          <div>
+            <dt>Paiement</dt>
+            <dd>{{ commande.paiement?.statut === 'PAYE' ? (commande.paiement?.origine === 'ESPECES' ? 'Payée en espèces' : 'Payée en ligne') : (commande.paiement?.statut === 'EN_ATTENTE' ? 'Paiement en cours' : 'Non payée') }}</dd>
+          </div>
         </dl>
 
         <a class="bouton lien-detail"

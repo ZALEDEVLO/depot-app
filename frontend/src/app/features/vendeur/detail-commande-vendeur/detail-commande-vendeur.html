@@ -41,6 +41,7 @@
       </dl>
     </section>
 
+    <app-paiement-vendeur [commande]="contenu" (miseAJour)="commande.set($event)" />
     <section class="carte traitement" aria-labelledby="titre-traitement">
       <h3 id="titre-traitement">Traiter la commande</h3>
       <div class="contexte-traitement">
