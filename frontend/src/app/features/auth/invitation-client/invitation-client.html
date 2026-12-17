@@ -13,12 +13,12 @@
       <form [formGroup]="formulaireVendeur" (ngSubmit)="creerInvitation()" novalidate>
         <fieldset [disabled]="enCours()">
           <label for="invite-indicatif">Pays et téléphone du client</label>
-          <div class="ligne-telephone">
-            <select id="invite-indicatif" formControlName="indicatif" aria-label="Indicatif du pays" required>
+          <div class="ligne-telephone ligne-telephone-compacte">
+            <div class="champ-indicatif"><span class="indicatif-valeur" aria-hidden="true">+{{ formulaireVendeur.controls.indicatif.value }}</span><select id="invite-indicatif" formControlName="indicatif" aria-label="Indicatif du pays" required>
               @for (pays of indicatifs; track pays.code) {
               <option [value]="pays.code">{{ pays.nom }} +{{ pays.code }}</option>
               }
-            </select>
+            </select></div>
             <input id="invite-telephone" type="tel" autocomplete="off" inputmode="tel" placeholder="Numéro sans l’indicatif" formControlName="telephone" maxlength="30" required />
           </div>
           @if (formulaireVendeur.controls.telephone.touched && formulaireVendeur.controls.telephone.invalid) {

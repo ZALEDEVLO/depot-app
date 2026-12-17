@@ -66,7 +66,7 @@ export class Connexion {
   readonly mode = signal<'email' | 'telephone'>(Connexion.modeInitial());
 
   readonly formulaire = this.formBuilder.nonNullable.group({
-    indicatif: '224',
+    indicatif: '221',
     telephone: '',
     email: [
       '',

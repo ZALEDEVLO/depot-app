@@ -53,7 +53,7 @@ export class InvitationClientPage {
     { code: '32', nom: 'Belgique' },
   ];
   readonly formulaireVendeur = this.fb.group({
-    indicatif: ['224', [Validators.required]],
+    indicatif: ['221', [Validators.required]],
     telephone: ['', [Validators.required, Validators.maxLength(30)]],
   });
   readonly formulaireClient = this.fb.group({

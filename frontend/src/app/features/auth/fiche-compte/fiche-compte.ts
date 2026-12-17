@@ -37,7 +37,7 @@ export class FicheCompte {
     nom: ['', [Validators.required, Validators.maxLength(150)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(254)]],
     telephone: ['', [Validators.required, Validators.maxLength(30)]],
-    indicatif: ['224'],
+    indicatif: ['221'],
     adresse: [''],
     mot_de_passe_actuel: ['', Validators.maxLength(1024)],
   });

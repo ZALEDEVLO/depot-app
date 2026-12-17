@@ -78,10 +78,10 @@
             </div>
             <div class="champ">
               <label for="profil-telephone">Téléphone *</label>
-              <div class="ligne-telephone">
-                <select id="profil-indicatif" formControlName="indicatif" aria-label="Indicatif du pays">
+              <div class="ligne-telephone ligne-telephone-compacte">
+                <div class="champ-indicatif"><span class="indicatif-valeur" aria-hidden="true">+{{ formulaire.controls.indicatif.value }}</span><select id="profil-indicatif" formControlName="indicatif" aria-label="Indicatif du pays">
                   @for (pays of indicatifs; track pays.code) { <option [value]="pays.code">{{ pays.nom }} +{{ pays.code }}</option> }
-                </select>
+                </select></div>
                 <div class="champ-icone"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" /></svg><input id="profil-telephone" formControlName="telephone" type="tel" autocomplete="tel-national" inputmode="tel" maxlength="30" required [attr.aria-invalid]="formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid" aria-describedby="aide-profil-telephone" /></div>
               </div>
               <p class="aide" id="aide-profil-telephone">{{ formulaire.controls.telephone.touched && formulaire.controls.telephone.invalid ? 'Vérifiez ce champ.' : 'Ce numéro vous sert aussi à vous connecter.' }}</p>

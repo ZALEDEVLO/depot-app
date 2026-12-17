@@ -49,12 +49,12 @@
 
         @if (mode() === 'telephone') {
         <label class="visuellement-masque" for="telephone">Pays et téléphone</label>
-        <div class="ligne-telephone">
-          <select id="indicatif" formControlName="indicatif" aria-label="Indicatif du pays">
+        <div class="ligne-telephone ligne-telephone-compacte">
+          <div class="champ-indicatif"><span class="indicatif-valeur" aria-hidden="true">+{{ formulaire.controls.indicatif.value }}</span><select id="indicatif" formControlName="indicatif" aria-label="Indicatif du pays">
             @for (pays of indicatifs; track pays.code) {
             <option [value]="pays.code">{{ pays.nom }} +{{ pays.code }}</option>
             }
-          </select>
+          </select></div>
           <div class="champ-icone">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" /></svg>
             <input
