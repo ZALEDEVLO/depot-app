@@ -202,3 +202,35 @@ class AppelHttpTests(SimpleTestCase):
 
             with self.assertRaises(paydunya.PaydunyaErreur):
                 paydunya._appeler("GET", "x")
+
+
+@override_settings(**REGLAGES)
+class AdressePaiementLocaleTests(SimpleTestCase):
+
+    def reponse(self):
+        return {
+            "response_code": "00",
+            "response_text": "http://127.0.0.1:9000/pay/test_abc",
+            "token": "test_abc",
+        }
+
+    def creer(self):
+        return paydunya.creer_facture(
+            montant=Decimal("1000"),
+            description="x",
+            url_retour="http://127.0.0.1:8000/r",
+            url_annulation="http://127.0.0.1:8000/a",
+            url_ipn="http://127.0.0.1:8000/i",
+        )
+
+    def test_http_local_refuse_avec_un_serveur_distant(self):
+        with patch.object(paydunya, "_appeler", return_value=self.reponse()):
+            with self.assertRaises(paydunya.PaydunyaErreur):
+                self.creer()
+
+    def test_http_local_accepte_avec_le_faux_serveur(self):
+        with self.settings(PAYDUNYA_API_BASE_URL="http://127.0.0.1:9000/sandbox-api/v1"):
+            with patch.object(paydunya, "_appeler", return_value=self.reponse()):
+                facture = self.creer()
+
+        self.assertEqual(facture.token, "test_abc")

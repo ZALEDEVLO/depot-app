@@ -95,6 +95,16 @@ def _appeler(methode, chemin, corps=None):
     return resultat
 
 
+def _adresse_paiement_valide(url):
+    if url.startswith("https://"):
+        return True
+
+    base = str(getattr(settings, "PAYDUNYA_API_BASE_URL", ""))
+    locales = ("http://127.0.0.1", "http://localhost")
+
+    return base.startswith(locales) and url.startswith(locales)
+
+
 def hash_valide(hash_recu) -> bool:
     cle = settings.PAYDUNYA_MASTER_KEY
     if not cle or not isinstance(hash_recu, str):
@@ -141,7 +151,7 @@ def creer_facture(
     if (
             reponse.get("response_code") != "00"
             or not token
-            or not url_paiement.startswith("https://")
+            or not _adresse_paiement_valide(url_paiement)
     ):
         journal.warning(
             "Création de facture PayDunya refusée (code %s).",

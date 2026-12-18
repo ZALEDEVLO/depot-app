@@ -268,3 +268,16 @@ PAYDUNYA_API_BASE_URL = (
     else "https://app.paydunya.com/sandbox-api/v1"
 )
 PAYDUNYA_TIMEOUT_SECONDES = 15
+
+
+# --- PayDunya : essais locaux avec le faux serveur (jamais en production) ---
+PAYDUNYA_URL_SITE = os.environ.get(
+    "PAYDUNYA_URL_SITE",
+    "https://depot-mamadou.pythonanywhere.com",
+).strip()
+
+if PAYDUNYA_MODE == "test" and os.environ.get("PAYDUNYA_FAUX_SERVEUR", "").strip():
+    PAYDUNYA_API_BASE_URL = (
+        os.environ["PAYDUNYA_FAUX_SERVEUR"].strip().rstrip("/")
+        + "/sandbox-api/v1"
+    )
