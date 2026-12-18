@@ -106,6 +106,27 @@ class MiniaturesTests(SimpleTestCase):
         _, miniature = self._ouvrir(resultat)
         self.assertGreaterEqual(min(miniature.getpixel((3, 3))), 250)
 
+    def test_recadre_un_petit_produit_dans_un_grand_fond_etroit(self):
+        image = Image.new("RGB", (500, 1400), (208, 208, 208))
+        ImageDraw.Draw(image).rectangle((220, 640, 290, 730), fill=(230, 200, 60))
+        nom = self._enregistrer(image)
+        resultat = assurer_miniature(ChampFactice(self.stockage, nom))
+        _, miniature = self._ouvrir(resultat)
+        largeur, hauteur = miniature.size
+        self.assertGreater(largeur / hauteur, 0.6)
+        self.assertLess(largeur / hauteur, 1.6)
+        self.assertGreaterEqual(min(miniature.getpixel((2, 2))), 250)
+        rouge, vert, bleu = miniature.getpixel((largeur // 2, hauteur // 2))
+        self.assertGreater(rouge, 200)
+        self.assertLess(bleu, 100)
+
+    def test_ne_recadre_pas_un_produit_qui_remplit_l_image(self):
+        image = Image.new("RGB", (1000, 1000), (255, 255, 255))
+        ImageDraw.Draw(image).rectangle((60, 60, 940, 940), fill=(20, 60, 160))
+        nom = self._enregistrer(image)
+        resultat = assurer_miniature(ChampFactice(self.stockage, nom))
+        self.assertEqual(self._ouvrir(resultat)[1].size, (LARGEUR_MINIATURE, LARGEUR_MINIATURE))
+
     def test_ne_recree_pas_une_miniature_existante(self):
         nom = self._enregistrer()
         champ = ChampFactice(self.stockage, nom)

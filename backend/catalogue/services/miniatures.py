@@ -9,11 +9,14 @@ from PIL import Image, ImageFilter, ImageOps, UnidentifiedImageError
 
 LARGEUR_MINIATURE = 600
 QUALITE_MINIATURE = 85
-VERSION_MINIATURE = "b"
+VERSION_MINIATURE = "c"
 TAILLE_ANALYSE = 200
 TOLERANCE_PAS = 14
 TOLERANCE_FOND = 90
-PART_FOND_MAX = 0.97
+PART_FOND_MAX = 0.997
+MARGE_SUJET = 0.12
+PART_SUJET_MIN = 0.003
+PART_RECADRAGE_MAX = 0.9
 BLANC = (255, 255, 255)
 
 journal = logging.getLogger(__name__)
@@ -71,6 +74,34 @@ def masque_fond(image):
     return Image.frombytes("L", (largeur, hauteur), bytes(vus)).point(lambda v: 255 * v)
 
 
+def recadrer_sur_le_sujet(image):
+    """Recadre autour du produit quand il est petit au milieu d'un grand fond uni."""
+    masque = masque_fond(image)
+    if masque is None:
+        return image
+    sujet = masque.point(lambda v: 0 if v else 255).filter(ImageFilter.MinFilter(3))
+    boite = sujet.getbbox()
+    if boite is None:
+        return image
+    largeur, hauteur = sujet.size
+    x0, y0, x1, y1 = boite
+    if (x1 - x0) * (y1 - y0) < PART_SUJET_MIN * largeur * hauteur:
+        return image
+    if (x1 - x0) >= PART_RECADRAGE_MAX * largeur and (y1 - y0) >= PART_RECADRAGE_MAX * hauteur:
+        return image
+    marge_x = max(2, (x1 - x0) * MARGE_SUJET)
+    marge_y = max(2, (y1 - y0) * MARGE_SUJET)
+    ex = image.size[0] / largeur
+    ey = image.size[1] / hauteur
+    gauche = max(0, int((x0 - marge_x) * ex))
+    haut = max(0, int((y0 - marge_y) * ey))
+    droite = min(image.size[0], int((x1 + marge_x) * ex))
+    bas = min(image.size[1], int((y1 + marge_y) * ey))
+    if droite - gauche < 8 or bas - haut < 8:
+        return image
+    return image.crop((gauche, haut, droite, bas))
+
+
 def uniformiser_fond(image):
     """Remplace le fond d'origine (gris, degrade, ombre) par du blanc pur."""
     masque = masque_fond(image)
@@ -100,6 +131,7 @@ def assurer_miniature(champ_image):
                     image = image.convert("RGBA")
                     image = Image.alpha_composite(Image.new("RGBA", image.size, BLANC + (255,)), image)
                 image = image.convert("RGB")
+                image = recadrer_sur_le_sujet(image)
                 image.thumbnail((LARGEUR_MINIATURE, LARGEUR_MINIATURE), Image.LANCZOS)
                 image = uniformiser_fond(image)
                 tampon = BytesIO()
