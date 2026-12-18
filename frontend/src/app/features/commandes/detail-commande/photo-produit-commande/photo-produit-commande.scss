@@ -2,3 +2,7 @@
 img { position:absolute; inset:0; display:block; width:100%; height:100%; min-width:0; min-height:0; max-width:100%; max-height:100%; object-fit:contain; object-position:center; }
 .remplacement { display:flex; flex-direction:column; justify-content:center; align-items:center; gap:.3rem; height:100%; padding:.2rem; border-radius:.4rem; background:#f4f7f4; color:#617667; text-align:center; font-size:.6rem; line-height:1.3; overflow-wrap:anywhere; }
 svg { width:1.3rem; height:1.3rem; fill:none; stroke:currentColor; stroke-width:1.5; }
+
+/* miniatures v4 : photos recadrees sur fond blanc, fondues dans le cadre. */
+:host{isolation:isolate}
+img{mix-blend-mode:multiply}

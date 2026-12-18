@@ -95,10 +95,10 @@ import { VisuelsProduit } from '../visuels-produit.service';
     .entete{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin:0 0 1rem}
     h2{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
     .galerie{margin:0 0 1rem}
-    .piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.1rem;background:#fff;border:1px solid var(--mobile-border,#dce7df)}
+    .piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:1.1rem;background:#f3f5f4;border:1px solid var(--mobile-border,#dce7df)}
     .piste::-webkit-scrollbar{display:none}
-    .vue{flex:0 0 100%;scroll-snap-align:start;height:16rem}
-    .vue img{display:block;width:100%;height:100%;object-fit:cover}
+    .vue{flex:0 0 100%;scroll-snap-align:start;height:16rem;isolation:isolate;background:#f3f5f4}
+    .vue img{display:block;box-sizing:border-box;width:100%;height:100%;padding:.5rem;object-fit:contain;mix-blend-mode:multiply}
     .sans-photo{display:grid;place-items:center;height:12rem;border-radius:1.1rem;background:#f4f7f4;color:#71877a}
     .sans-photo svg{width:3rem;height:3rem;fill:none;stroke:currentColor;stroke-width:1.5}
     .points{display:flex;justify-content:center;gap:.4rem;margin-top:.55rem}
@@ -152,7 +152,7 @@ export class DetailProduit {
 
   readonly galerie = computed(() => {
     const p = this.produit();
-    return p ? this.visuels.toutes(p) : [];
+    return p ? this.visuels.toutes(p, 'miniature') : [];
   });
   readonly prix = computed(() => formaterPrix(this.produit()?.prix ?? '0'));
   readonly promoActive = computed(() => this.produit()?.promo_active === true && !!this.produit()?.prix_promo);

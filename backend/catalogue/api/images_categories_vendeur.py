@@ -1,6 +1,9 @@
+from types import SimpleNamespace
+
 from django.db.models import OuterRef, Subquery
 
 from catalogue.models import ImageProduit
+from catalogue.services.miniatures import assurer_miniature
 
 
 def images_de_categorie(*, categorie_id, vendeur_id, publies_seulement=False):
@@ -25,7 +28,7 @@ def avec_image_representative(queryset, publies_seulement=False):
     return queryset.annotate(_image_produit_categorie=Subquery(images.values("image")[:1]))
 
 
-def image_representative(categorie, request=None, publies_seulement=False):
+def image_representative(categorie, request=None, publies_seulement=False, miniature=False):
     if hasattr(categorie, "_image_produit_categorie"):
         chemin = categorie._image_produit_categorie
     else:
@@ -35,7 +38,10 @@ def image_representative(categorie, request=None, publies_seulement=False):
         ).values_list("image", flat=True).first()
     if chemin:
         storage = ImageProduit._meta.get_field("image").storage
-        url = storage.url(chemin)
+        nom = chemin
+        if miniature:
+            nom = assurer_miniature(SimpleNamespace(name=chemin, storage=storage)) or chemin
+        url = storage.url(nom)
     elif categorie.image:
         url = categorie.image.url
     else:

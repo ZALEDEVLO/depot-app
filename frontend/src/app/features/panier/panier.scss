@@ -137,3 +137,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1675
 @media (max-width: 480px) {
   .photo{height:6rem}
 }
+
+/* miniatures v4 : photos recadrees sur fond blanc, fondues dans le cadre. */
+.photo{isolation:isolate}
+.photo img{mix-blend-mode:multiply}

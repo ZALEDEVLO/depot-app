@@ -218,7 +218,7 @@ export class Panier {
 
   visuelArticle(article: ArticlePanier): VisuelCatalogue | null {
     const produit = this.detailsProduits()[article.produit_id];
-    return produit ? selectionnerImageCatalogue(produit, this.baseApiVisuelle, this.documentVisuel.baseURI, this.imagesEnEchec()) : null;
+    return produit ? selectionnerImageCatalogue(produit, this.baseApiVisuelle, this.documentVisuel.baseURI, this.imagesEnEchec(), 'miniature') : null;
   }
 
   imageIndisponible(produitId: string, url: string): void {

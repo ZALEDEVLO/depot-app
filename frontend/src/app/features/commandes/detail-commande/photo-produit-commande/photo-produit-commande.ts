@@ -27,7 +27,7 @@ export class PhotoProduitCommande implements OnChanges {
 
   readonly visuel = computed(() => {
     const produit = this.produit();
-    return produit ? selectionnerImageCatalogue(produit, this.api, this.document.baseURI, this.echecs()) : null;
+    return produit ? selectionnerImageCatalogue(produit, this.api, this.document.baseURI, this.echecs(), 'miniature') : null;
   });
 
   ngOnChanges(changements: SimpleChanges): void {

@@ -11,6 +11,7 @@ class CategorieClientSerializer(serializers.ModelSerializer):
     def get_image(self, categorie):
         return image_representative(
             categorie, self.context.get("request"), publies_seulement=True,
+            miniature=True,
         )
 
     class Meta:

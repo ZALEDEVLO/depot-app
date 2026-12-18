@@ -4,6 +4,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Categorie, Produit } from '../../core/catalogue/catalogue.models';
 import { API_BASE_URL } from '../../core/config/api.config';
 import {
+  TailleImageCatalogue,
   VisuelCatalogue,
   cleImageCatalogue,
   selectionnerImageCatalogue,
@@ -31,7 +32,7 @@ export class VisuelsProduit {
     );
   }
 
-  toutes(produit: Produit): VisuelCatalogue[] {
+  toutes(produit: Produit, taille: TailleImageCatalogue = 'original'): VisuelCatalogue[] {
     const images = [...produit.images].sort((a, b) =>
       Number(b.est_principale) - Number(a.est_principale) || a.ordre_affichage - b.ordre_affichage,
     );
@@ -39,7 +40,7 @@ export class VisuelsProduit {
     for (const image of images) {
       const visuel = selectionnerImageCatalogue(
         { ...produit, images: [image] },
-        this.baseApi, this.document.baseURI, this.indisponibles(),
+        this.baseApi, this.document.baseURI, this.indisponibles(), taille,
       );
       if (visuel) {
         visuels.push(visuel);
