@@ -38,7 +38,7 @@ import { AjoutPanier } from '../ajout-panier/ajout-panier';
     .carte{display:flex;flex-direction:column;height:100%;min-width:0;overflow:hidden;border:1px solid var(--mobile-border,#dce7df);border-radius:.9rem;background:#fff;box-shadow:0 2px 8px #17392d0a}
     .lien{display:block;color:inherit;text-decoration:none}
     .lien:focus-visible{outline:3px solid #1675c5;outline-offset:2px;border-radius:.6rem}
-    .photo{position:relative;isolation:isolate;aspect-ratio:4/3;margin:.5rem .5rem .55rem;overflow:hidden;border-radius:.7rem;background:#f3f5f4}
+    .photo{position:relative;isolation:isolate;aspect-ratio:4/3;margin:.5rem .5rem .8rem;overflow:hidden;border-radius:.7rem;background:#f3f5f4}
     .photo img{position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;padding:.15rem;object-fit:contain;mix-blend-mode:multiply}
     .sans-photo{display:grid;place-items:center;width:100%;height:100%;color:#71877a}
     .sans-photo svg{width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.5}
