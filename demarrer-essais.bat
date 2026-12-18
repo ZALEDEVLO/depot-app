@@ -13,6 +13,7 @@ set PAYDUNYA_PRIVATE_KEY=private-local
 set PAYDUNYA_TOKEN=token-local
 set PAYDUNYA_FAUX_SERVEUR=http://127.0.0.1:9000
 set PAYDUNYA_URL_SITE=http://127.0.0.1:8000
+set PAYDUNYA_PAIEMENT_ACTIF=oui
 
 echo Demarrage des trois serveurs dans trois fenetres...
 start "Faux PayDunya (9000)" /D "%RACINE%\backend" cmd /k %PYREL% manage.py paydunya_faux_serveur

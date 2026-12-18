@@ -281,3 +281,10 @@ if PAYDUNYA_MODE == "test" and os.environ.get("PAYDUNYA_FAUX_SERVEUR", "").strip
         os.environ["PAYDUNYA_FAUX_SERVEUR"].strip().rstrip("/")
         + "/sandbox-api/v1"
     )
+
+
+# --- Interrupteur du paiement en ligne (desactive par defaut) ---
+# Pour l'activer : PAYDUNYA_PAIEMENT_ACTIF=oui dans l'environnement du serveur.
+PAYDUNYA_PAIEMENT_ACTIF = os.environ.get(
+    "PAYDUNYA_PAIEMENT_ACTIF", ""
+).strip().lower() in ("1", "true", "oui", "yes")

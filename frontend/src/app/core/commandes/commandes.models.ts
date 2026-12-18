@@ -48,6 +48,7 @@ export interface Commande {
   readonly articles: readonly ArticleCommande[];
 
   readonly paiement?: ResumePaiement | null;
+  readonly paiement_en_ligne?: boolean;
 }
 
 export interface PageCommandes {

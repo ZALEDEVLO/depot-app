@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from commandes.models import ArticleCommande, Commande
-from paiements.services.resume import resume_paiement
+from paiements.services.resume import paiement_en_ligne_actif, resume_paiement
 
 
 class CreerCommandeSerializer(serializers.Serializer):
@@ -56,6 +56,7 @@ class CommandeClientSerializer(serializers.ModelSerializer):
     def to_representation(self, instance):
         donnees = super().to_representation(instance)
         donnees["paiement"] = resume_paiement(instance)
+        donnees["paiement_en_ligne"] = paiement_en_ligne_actif()
         return donnees
 
     articles = ArticleCommandeClientSerializer(

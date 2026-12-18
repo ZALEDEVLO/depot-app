@@ -203,6 +203,14 @@ def demarrer_paiement(
         url_ipn,
         _essai=0,
 ):
+    if not getattr(settings, "PAYDUNYA_PAIEMENT_ACTIF", False):
+        raise ValidationError({
+            "paiement": (
+                "Le paiement en ligne n'est pas encore disponible. "
+                "Vous pouvez payer au retrait."
+            ),
+        })
+
     client = _obtenir_client_actif(acteur=acteur)
     mode = settings.PAYDUNYA_MODE
     a_reutiliser = None

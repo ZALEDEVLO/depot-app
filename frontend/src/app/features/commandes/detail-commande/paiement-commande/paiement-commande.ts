@@ -77,13 +77,29 @@ export class PaiementCommande {
     () => this.statutPaiement() === 'PAYE',
   );
 
+  readonly enLigneDisponible = computed(
+    () => this.commande()?.paiement_en_ligne !== false,
+  );
+
   readonly peutPayer = computed(() => {
     const commande = this.commande();
 
     return (
       commande !== null &&
       STATUTS_PAYABLES.includes(commande.statut) &&
-      !this.estPaye()
+      !this.estPaye() &&
+      this.enLigneDisponible()
+    );
+  });
+
+  readonly paiementAuRetrait = computed(() => {
+    const commande = this.commande();
+
+    return (
+      commande !== null &&
+      STATUTS_PAYABLES.includes(commande.statut) &&
+      !this.estPaye() &&
+      !this.enLigneDisponible()
     );
   });
 

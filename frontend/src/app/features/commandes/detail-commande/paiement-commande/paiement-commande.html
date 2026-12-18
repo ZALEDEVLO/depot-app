@@ -52,5 +52,14 @@
         </button>
       }
     </section>
+  } @else if (paiementAuRetrait()) {
+    <section class="bloc-paiement" aria-labelledby="titre-paiement">
+      <h3 id="titre-paiement">Paiement</h3>
+      <p class="montant">{{ montantAffiche() }}</p>
+      <p class="note">
+        Le paiement en ligne n’est pas encore disponible. Vous réglerez cette
+        commande au retrait, auprès du dépôt.
+      </p>
+    </section>
   }
 }

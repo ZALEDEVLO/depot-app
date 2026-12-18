@@ -1,3 +1,10 @@
+from django.conf import settings
+
+
+def paiement_en_ligne_actif():
+    return bool(getattr(settings, "PAYDUNYA_PAIEMENT_ACTIF", False))
+
+
 def resume_paiement(commande):
     paiements = list(commande.paiements.all())
 

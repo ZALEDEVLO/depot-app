@@ -126,4 +126,17 @@ describe('PaiementCommande', () => {
       window.open = ouvertureOrigine;
     }
   });
+
+  it('annonce le paiement au retrait quand le paiement en ligne est coupé', async () => {
+    const fixture = await afficher(commande({ paiement_en_ligne: false }));
+
+    expect(texte(fixture)).toContain('pas encore disponible');
+    expect(texte(fixture)).not.toContain('Payer 15');
+  });
+
+  it('propose le paiement quand le serveur l’active explicitement', async () => {
+    const fixture = await afficher(commande({ paiement_en_ligne: true }));
+
+    expect(texte(fixture)).toMatch(/Payer\s+15\s*000\s+FCFA/);
+  });
 });

@@ -21,6 +21,7 @@ REGLAGES = {
     "PAYDUNYA_PRIVATE_KEY": "private-test",
     "PAYDUNYA_TOKEN": "token-test",
     "PAYDUNYA_URL_SITE": "https://site.example",
+    "PAYDUNYA_PAIEMENT_ACTIF": True,
 }
 
 URLS = {

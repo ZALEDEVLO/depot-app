@@ -47,6 +47,7 @@ class ParcoursFauxPaydunyaTests(LiveServerTestCase):
             PAYDUNYA_API_BASE_URL=self.faux.url + "/sandbox-api/v1",
             PAYDUNYA_URL_SITE=self.live_server_url,
             PAYDUNYA_TIMEOUT_SECONDES=5,
+            PAYDUNYA_PAIEMENT_ACTIF=True,
         )
         reglages.enable()
         self.addCleanup(reglages.disable)
