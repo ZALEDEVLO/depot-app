@@ -4,12 +4,13 @@ from pathlib import Path
 import re
 
 from django.conf import settings
+from django.core import signing
 from django.http import FileResponse
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import never_cache
 from rest_framework.authentication import SessionAuthentication
 from rest_framework.exceptions import NotFound, PermissionDenied
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.authentication import JWTAuthentication
@@ -79,3 +80,46 @@ class TelechargerApplicationAndroidAPIView(BaseApplicationAndroidAPIView):
         reponse = FileResponse(flux, as_attachment=True, filename='nafore-diama-android.apk', content_type='application/vnd.android.package-archive')
         reponse['X-Content-Type-Options'] = 'nosniff'
         return reponse
+
+
+SEL_TELECHARGEMENT = 'application-android-telechargement'
+DUREE_LIEN_SECONDES = 300
+
+
+def reponse_apk():
+    try:
+        flux = (repertoire_android() / 'application.apk').open('rb')
+    except OSError as erreur:
+        raise NotFound('Le fichier est indisponible.') from erreur
+    reponse = FileResponse(flux, as_attachment=True, filename='nafore-diama-android.apk', content_type='application/vnd.android.package-archive')
+    reponse['X-Content-Type-Options'] = 'nosniff'
+    reponse['Cache-Control'] = 'no-store'
+    return reponse
+
+
+@method_decorator(never_cache, name='dispatch')
+class LienTelechargementApplicationAndroidAPIView(BaseApplicationAndroidAPIView):
+    def get(self, request):
+        version = version_disponible()
+        if not version:
+            raise NotFound('Aucun APK de diffusion disponible.')
+        jeton = signing.dumps({'sha256': version['sha256']}, salt=SEL_TELECHARGEMENT)
+        chemin = request.path.replace('telecharger-lien/', 'telecharger/%s/' % jeton)
+        return Response({'url': request.build_absolute_uri(chemin), 'expire_dans': DUREE_LIEN_SECONDES})
+
+
+@method_decorator(never_cache, name='dispatch')
+class TelechargerApplicationAndroidSigneAPIView(APIView):
+    authentication_classes = []
+    permission_classes = [AllowAny]
+    http_method_names = ['get', 'head', 'options']
+
+    def get(self, request, jeton):
+        try:
+            donnees = signing.loads(jeton, salt=SEL_TELECHARGEMENT, max_age=DUREE_LIEN_SECONDES)
+        except signing.BadSignature as erreur:
+            raise NotFound('Ce lien de téléchargement est invalide ou expiré.') from erreur
+        version = version_disponible()
+        if not isinstance(donnees, dict) or not version or version['sha256'] != donnees.get('sha256'):
+            raise NotFound('Ce lien de téléchargement est invalide ou expiré.')
+        return reponse_apk()

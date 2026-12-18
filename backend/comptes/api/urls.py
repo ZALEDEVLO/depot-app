@@ -1,5 +1,10 @@
 from .views_application_desktop import VersionApplicationDesktopAPIView, TelechargerApplicationDesktopAPIView
-from .views_application_android import VersionApplicationAndroidAPIView, TelechargerApplicationAndroidAPIView
+from .views_application_android import (
+    LienTelechargementApplicationAndroidAPIView,
+    TelechargerApplicationAndroidAPIView,
+    TelechargerApplicationAndroidSigneAPIView,
+    VersionApplicationAndroidAPIView,
+)
 from .views_identite_client import IdentiteDepotClientAPIView
 from django.urls import path
 
@@ -43,6 +48,8 @@ urlpatterns = [
     path("application-desktop/telecharger/", TelechargerApplicationDesktopAPIView.as_view(), name="application-desktop-telecharger"),
     path("application-android/", VersionApplicationAndroidAPIView.as_view(), name="application-android"),
     path("application-android/telecharger/", TelechargerApplicationAndroidAPIView.as_view(), name="application-android-telecharger"),
+    path("application-android/telecharger-lien/", LienTelechargementApplicationAndroidAPIView.as_view(), name="application-android-lien"),
+    path("application-android/telecharger/<str:jeton>/", TelechargerApplicationAndroidSigneAPIView.as_view(), name="application-android-telecharger-signe"),
     path("identite-depot/", IdentiteDepotClientAPIView.as_view(), name="identite-depot-client"),
     path("profil/", MonProfilAPIView.as_view(), name="mon-profil"),
     path("depot/", MonDepotAPIView.as_view(), name="mon-depot"),

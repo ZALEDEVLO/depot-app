@@ -7,6 +7,7 @@ import { NavigationCancel, NavigationCancellationCode, NavigationEnd, Navigation
 import { finalize } from 'rxjs';
 import { AuthService } from './core/auth/auth.service';
 import { ToastService } from './core/notifications/toast.service';
+import { MiseAJourAndroid } from './shared/mise-a-jour-android/mise-a-jour-android';
 
 interface LienNavigation {
   readonly chemin: string;
@@ -17,7 +18,7 @@ interface LienNavigation {
 
 @Component({
   selector: 'app-root',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, DemarrageApplication],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, DemarrageApplication, MiseAJourAndroid],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   host: { '(document:keydown.escape)': 'fermerMenu()' },

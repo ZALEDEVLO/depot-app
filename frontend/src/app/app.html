@@ -118,6 +118,7 @@
 
   <main id="contenu-principal" class="workspace" tabindex="-1">
     @if (!inscriptionSeule() && messageGlobal()) { <p class="message-global" role="alert">{{ messageGlobal() }}</p> }
+    <app-mise-a-jour-android />
     <router-outlet />
   </main>
 

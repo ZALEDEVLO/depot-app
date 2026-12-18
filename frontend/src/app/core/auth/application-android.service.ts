@@ -11,5 +11,6 @@ export class ApplicationAndroidService {
   private readonly url = `${inject(API_BASE_URL).replace(/\/+$/, '')}/comptes/application-android/`;
   consulter(): Observable<VersionAndroid> { return this.http.get<VersionAndroid>(this.url, this.options()); }
   telecharger(): Observable<Blob> { return this.http.get(`${this.url}telecharger/`, { ...this.options(), responseType: 'blob' }); }
+  lienTelechargement(): Observable<{ url: string; expire_dans: number }> { return this.http.get<{ url: string; expire_dans: number }>(`${this.url}telecharger-lien/`, this.options()); }
   private options() { const jeton = this.auth.obtenirJetonAcces(); return { withCredentials: true, headers: new HttpHeaders(jeton ? { Authorization: `Bearer ${jeton}` } : {}) }; }
 }
