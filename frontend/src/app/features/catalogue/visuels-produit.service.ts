@@ -25,6 +25,12 @@ export class VisuelsProduit {
     );
   }
 
+  miniature(produit: Produit): VisuelCatalogue | null {
+    return selectionnerImageCatalogue(
+      produit, this.baseApi, this.document.baseURI, this.indisponibles(), 'miniature',
+    );
+  }
+
   toutes(produit: Produit): VisuelCatalogue[] {
     const images = [...produit.images].sort((a, b) =>
       Number(b.est_principale) - Number(a.est_principale) || a.ordre_affichage - b.ordre_affichage,

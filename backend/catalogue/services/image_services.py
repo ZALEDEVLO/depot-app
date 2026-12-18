@@ -10,6 +10,7 @@ from django.db import transaction
 from catalogue.models import ImageProduit, Produit
 
 from .acces import obtenir_vendeur_actif
+from .miniatures import nom_miniature
 
 
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
@@ -253,6 +254,7 @@ def supprimer_image_produit(*, acteur, produit_id, image_id):
                     image=nom_fichier,
             ).exists():
                 stockage.delete(nom_fichier)
+                stockage.delete(nom_miniature(nom_fichier))
 
         transaction.on_commit(
             supprimer_fichier_apres_commit,

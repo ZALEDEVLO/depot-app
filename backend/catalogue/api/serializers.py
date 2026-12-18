@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from catalogue.models import Categorie, ImageProduit, Produit
+from catalogue.services.miniatures import assurer_miniature
 from .images_categories_vendeur import image_representative
 
 
@@ -42,12 +43,23 @@ class CategorieProduitClientSerializer(serializers.ModelSerializer):
 
 
 class ImageProduitClientSerializer(serializers.ModelSerializer):
+    miniature = serializers.SerializerMethodField()
+
+    def get_miniature(self, image_produit):
+        nom = assurer_miniature(image_produit.image)
+        if not nom:
+            return None
+        url = image_produit.image.storage.url(nom)
+        requete = self.context.get("request")
+        return requete.build_absolute_uri(url) if requete else url
+
     class Meta:
         model = ImageProduit
 
         fields = (
             "id",
             "image",
+            "miniature",
             "texte_alternatif",
             "ordre_affichage",
             "est_principale",

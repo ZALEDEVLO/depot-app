@@ -17,6 +17,7 @@ export interface ImageProduit {
   readonly id: string;
   readonly image: string;
   readonly texte_alternatif: string;
+  readonly miniature?: string | null;
   readonly ordre_affichage: number;
   readonly est_principale: boolean;
 }
