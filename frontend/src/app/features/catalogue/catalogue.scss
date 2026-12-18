@@ -63,5 +63,5 @@ a:focus-visible,button:focus-visible{outline:3px solid #1675c5;outline-offset:3p
 
 /* design v3 : cadres de photos uniformes, photos entieres (sans zoom ni deformation). */
 .carte-categorie{padding:.4rem .4rem 0}
-.vignette{aspect-ratio:3/2;border-radius:.7rem;background:#f3f5f4;isolation:isolate}
-.vignette img{object-fit:contain;padding:.3rem;mix-blend-mode:multiply}
+.vignette{aspect-ratio:4/3;border-radius:.7rem;background:#f3f5f4;isolation:isolate}
+.vignette img{object-fit:contain;padding:.15rem;mix-blend-mode:multiply}

@@ -10,7 +10,7 @@ from django.db import transaction
 from catalogue.models import ImageProduit, Produit
 
 from .acces import obtenir_vendeur_actif
-from .miniatures import nom_miniature
+from .miniatures import assurer_miniature, nom_miniature
 
 
 TAILLE_MAX_IMAGE = 5 * 1024 * 1024
@@ -148,6 +148,8 @@ def ajouter_image_produit(
         if image.image and image.image._committed:
             image.image.storage.delete(image.image.name)
         raise
+
+    assurer_miniature(image.image)
 
     return image
 
