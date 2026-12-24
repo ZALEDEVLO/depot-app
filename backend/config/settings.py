@@ -288,3 +288,14 @@ if PAYDUNYA_MODE == "test" and os.environ.get("PAYDUNYA_FAUX_SERVEUR", "").strip
 PAYDUNYA_PAIEMENT_ACTIF = os.environ.get(
     "PAYDUNYA_PAIEMENT_ACTIF", ""
 ).strip().lower() in ("1", "true", "oui", "yes")
+
+
+NGROK_HOST = "shading-untamed-curtsy.ngrok-free.dev"
+
+if DEBUG:
+    for hote in ("127.0.0.1", "localhost", NGROK_HOST):
+        if hote not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(hote)
+    origine_ngrok = f"https://{NGROK_HOST}"
+    if origine_ngrok not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(origine_ngrok)
