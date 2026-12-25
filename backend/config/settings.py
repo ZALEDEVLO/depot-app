@@ -299,3 +299,7 @@ if DEBUG:
     origine_ngrok = f"https://{NGROK_HOST}"
     if origine_ngrok not in CSRF_TRUSTED_ORIGINS:
         CSRF_TRUSTED_ORIGINS.append(origine_ngrok)
+
+# Jeton API agent (lecture seule)
+import os as _os
+AGENT_API_TOKEN = _os.environ.get('AGENT_API_TOKEN', '')
